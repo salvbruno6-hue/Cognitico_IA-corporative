@@ -192,3 +192,11 @@ def test_independent_review_is_required_on_exact_authorized_commit():
     assert 'jq -e --arg author "$pr_author" --arg sha "${{ steps.pr.outputs.sha }}"' in COORDINATOR
     assert '.author.login != $author' in COORDINATOR
     assert '.commit.oid == $sha' in COORDINATOR
+
+def test_merge_binding_lookup_preserves_encoded_repository_after_grant_query():
+    # Codex P1 regression: dropping repo_encoded broke the binding query with set -u.
+    assert 'binding_id=eq.${binding_id}' in COORDINATOR
+    assert '--get "${binding_url}"' in COORDINATOR
+    assert '--data-urlencode "repository_full_name=eq.${REPOSITORY}"' in COORDINATOR
+    assert '--data-urlencode "active=eq.true"' in COORDINATOR
+    assert 'repo_encoded' not in COORDINATOR
