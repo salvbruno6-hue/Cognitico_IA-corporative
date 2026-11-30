@@ -23,7 +23,7 @@ function GoogleIcon() {
   return <span aria-hidden="true" className="text-base font-bold">G</span>;
 }
 
-export function ELOWebAuthBoundary() {
+export function ELOWebAuthBoundary({ visualPreviewAvailable = false }: { visualPreviewAvailable?: boolean }) {
   const [session, setSession] = useState<Session | null>(null);
   const [authorized, setAuthorized] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -139,12 +139,19 @@ export function ELOWebAuthBoundary() {
     return <main className="grid min-h-screen place-items-center bg-[var(--elo-bg)] text-[var(--elo-ink)]"><div className="text-sm text-slate-500">Inicializando ELO Cognitivo…</div></main>;
   }
 
+  const visualPreviewLink = visualPreviewAvailable ? (
+    <a href="/preview/governanca"
+      className="mt-4 inline-flex w-full items-center justify-center rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 underline-offset-4 hover:bg-slate-50 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
+      Ver nova Governança — prévia somente leitura
+    </a>
+  ) : null;
+
   if (!session || !authorized) {
-    return <main className="grid min-h-screen place-items-center bg-[var(--elo-bg)] p-6 text-[var(--elo-ink)]"><section className="w-full max-w-md rounded-[2rem] border border-slate-200 bg-white p-8 text-center shadow-sm"><div className="mx-auto grid size-14 place-items-center rounded-2xl bg-slate-950 text-xl font-bold text-white">E</div><div className="mt-5 text-[10px] font-bold uppercase tracking-[.22em] text-slate-400">ELO · Inteligência corporativa</div><h1 className="mt-2 text-2xl font-semibold tracking-tight">Acesso ao ELO</h1><p className="mt-3 text-sm leading-6 text-slate-500">Entre com sua conta Google. Depois, o ELO Authorization valida sua identidade e permissões.</p>{error && <div className="mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-left text-sm text-red-700" role="alert"><div className="font-semibold">Não foi possível continuar</div><div className="mt-1 leading-5">{error}</div></div>}<button type="button" onClick={() => session ? window.location.reload() : void beginGoogleOAuth()} disabled={signingIn} className="mt-6 flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60"><GoogleIcon />{signingIn ? "Abrindo Google…" : session ? "Tentar autorização ELO novamente" : "Continuar com Google"}</button></section></main>;
+    return <main className="grid min-h-screen place-items-center bg-[var(--elo-bg)] p-6 text-[var(--elo-ink)]"><section className="w-full max-w-md rounded-[2rem] border border-slate-200 bg-white p-8 text-center shadow-sm"><div className="mx-auto grid size-14 place-items-center rounded-2xl bg-slate-950 text-xl font-bold text-white">E</div><div className="mt-5 text-[10px] font-bold uppercase tracking-[.22em] text-slate-400">ELO · Inteligência corporativa</div><h1 className="mt-2 text-2xl font-semibold tracking-tight">Acesso ao ELO</h1><p className="mt-3 text-sm leading-6 text-slate-500">Entre com sua conta Google. Depois, o ELO Authorization valida sua identidade e permissões.</p>{error && <div className="mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-left text-sm text-red-700" role="alert"><div className="font-semibold">Não foi possível continuar</div><div className="mt-1 leading-5">{error}</div></div>}<button type="button" onClick={() => session ? window.location.reload() : void beginGoogleOAuth()} disabled={signingIn} className="mt-6 flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60"><GoogleIcon />{signingIn ? "Abrindo Google…" : session ? "Tentar autorização ELO novamente" : "Continuar com Google"}</button>{visualPreviewLink}</section></main>;
   }
 
   if (!workspaceOpen) {
-    return <main className="grid min-h-screen place-items-center bg-[var(--elo-bg)] p-6 text-[var(--elo-ink)]"><section className="w-full max-w-xl rounded-[2rem] border border-slate-200 bg-white p-8 text-center shadow-sm"><div className="mx-auto grid size-14 place-items-center rounded-2xl bg-slate-950 text-xl font-bold text-white">E</div><div className="mt-5 text-[10px] font-bold uppercase tracking-[.22em] text-slate-400">WORKSPACE OPERACIONAL</div><h1 className="mt-2 text-2xl font-semibold tracking-tight">Acesso autorizado</h1><p className="mt-3 text-sm leading-6 text-slate-500">Autenticação Google, sessão Supabase e autorização ELO concluídas.</p><button type="button" onClick={() => setWorkspaceOpen(true)} className="mt-6 w-full rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-slate-800">Abrir Workspace Operacional</button></section></main>;
+    return <main className="grid min-h-screen place-items-center bg-[var(--elo-bg)] p-6 text-[var(--elo-ink)]"><section className="w-full max-w-xl rounded-[2rem] border border-slate-200 bg-white p-8 text-center shadow-sm"><div className="mx-auto grid size-14 place-items-center rounded-2xl bg-slate-950 text-xl font-bold text-white">E</div><div className="mt-5 text-[10px] font-bold uppercase tracking-[.22em] text-slate-400">WORKSPACE OPERACIONAL</div><h1 className="mt-2 text-2xl font-semibold tracking-tight">Acesso autorizado</h1><p className="mt-3 text-sm leading-6 text-slate-500">Autenticação Google, sessão Supabase e autorização ELO concluídas.</p><button type="button" onClick={() => setWorkspaceOpen(true)} className="mt-6 w-full rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-slate-800">Abrir Workspace Operacional</button>{visualPreviewLink}</section></main>;
   }
 
   return <EloDashboard accessToken={session.access_token} onSignOut={() => void signOut()} />;
