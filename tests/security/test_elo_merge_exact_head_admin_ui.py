@@ -8,6 +8,9 @@ ROUTE = (ROOT / "apps/elo-web/src/app/api/authorization/route.ts").read_text(enc
 CANDIDATES = (ROOT / "apps/elo-web/src/app/api/governance/merge-candidates/route.ts").read_text(encoding="utf-8")
 COORDINATOR = (ROOT / ".github/workflows/elo-merge-coordinator.yml").read_text(encoding="utf-8")
 DASHBOARD = (ROOT / "apps/elo-web/src/components/elo-dashboard.tsx").read_text(encoding="utf-8")
+VISUAL_PREVIEW = (ROOT / "apps/elo-web/src/app/preview/governanca/page.tsx").read_text(encoding="utf-8")
+WEB_HOME = (ROOT / "apps/elo-web/src/app/page.tsx").read_text(encoding="utf-8")
+WEB_AUTH = (ROOT / "apps/elo-web/src/auth/ELOWebAuthBoundary.tsx").read_text(encoding="utf-8")
 
 
 def test_admin_form_uses_existing_session_and_exact_pr_sha_resource():
@@ -28,7 +31,7 @@ def test_invalid_inputs_and_unconfirmed_review_cannot_request_grant():
     assert '/^[1-9][0-9]*$/.test(pr)' in PANEL
     assert 'SHA_PATTERN.test(sha)' in PANEL
     assert 'duration >= 60 && duration <= 3600 && confirmed' in PANEL
-    assert 'if (!valid || busy || loadingContext || !selected) return;' in PANEL
+    assert 'if (previewMode || !valid || busy || loadingContext || !selected) return;' in PANEL
     assert 'Revisei os gates e confirmei aprovação independente' in PANEL
 
 
@@ -48,7 +51,7 @@ def test_admin_confirmation_cannot_be_reused_for_a_different_target():
     assert "checked={confirmed}" in PANEL
     assert "setConfirmedTarget(e.target.checked ? target : null)" in PANEL
     assert "setConfirmedTarget(null);" in PANEL
-    assert "if (!valid || busy || loadingContext || !selected) return;" in PANEL
+    assert "if (previewMode || !valid || busy || loadingContext || !selected) return;" in PANEL
     assert "duration >= 60 && duration <= 3600 && confirmed" in PANEL
 
 
@@ -86,7 +89,7 @@ def test_admin_binding_is_automatically_loaded_from_canonical_authz():
     assert 'context.repository !== REPOSITORY' in PANEL
     assert 'setBindingId(context.binding_id);' in PANEL
     assert 'onChange={e => { setBindingId(e.target.value);' not in PANEL
-    assert 'disabled={!valid || busy || loadingContext}' in PANEL
+    assert 'disabled={previewMode || !valid || busy || loadingContext}' in PANEL
 
 
 def test_selector_uses_live_github_pr_sha_without_manual_identifiers():
@@ -107,7 +110,7 @@ def test_selector_fails_closed_if_pr_sha_changes_before_issuance():
     assert 'const refreshed = await discoverPRs(accessToken);' in PANEL
     assert 'current.draft || current.sha !== sha' in PANEL
     assert 'setCandidates(refreshed); setPr(""); setSha(""); setConfirmedTarget(null);' in PANEL
-    assert 'if (!valid || busy || loadingContext || !selected) return;' in PANEL
+    assert 'if (previewMode || !valid || busy || loadingContext || !selected) return;' in PANEL
     assert 'onChange={e => setConfirmedTarget(e.target.checked ? target : null)}' in PANEL
     assert 'eligibility: "not_asserted"' in CANDIDATES
     assert 'A lista não representa aprovação' in PANEL
@@ -141,3 +144,30 @@ def test_merge_requires_independent_review_and_head_scoped_bot_pr_ready():
     assert '.author.login == "github-actions[bot]"' in COORDINATOR
     assert 'ELO execution cycle reached PR-ready state. Commit " + $sha + " "' in COORDINATOR
     assert 'ELO Maintenance Coordinator: **APPROVED_FOR_MERGE**' in COORDINATOR
+
+def test_visual_preview_is_restricted_to_vercel_preview_environment():
+    assert 'process.env.VERCEL_ENV !== "preview"' in VISUAL_PREVIEW
+    assert 'notFound()' in VISUAL_PREVIEW
+    assert 'export const dynamic = "force-dynamic"' in VISUAL_PREVIEW
+    assert 'robots: { index: false, follow: false }' in VISUAL_PREVIEW
+    assert 'visualPreviewAvailable={process.env.VERCEL_ENV === "preview"}' in WEB_HOME
+
+
+def test_visual_preview_is_explicitly_read_only_and_never_calls_authz():
+    assert '<ELOAdminGrantPanel accessToken="" previewMode />' in VISUAL_PREVIEW
+    assert 'if (previewMode) return;' in PANEL
+    assert 'const valid = !previewMode && bindingId.trim().length > 0' in PANEL
+    assert 'if (previewMode || !valid || busy || loadingContext || !selected) return;' in PANEL
+    assert 'disabled={previewMode || !valid || busy || loadingContext}' in PANEL
+    assert 'disabled={previewMode || loadingContext || !bindingId || busy}' in PANEL
+    assert 'Somente leitura' in VISUAL_PREVIEW or 'somente leitura' in VISUAL_PREVIEW
+    assert 'issue_authorization_grant' not in VISUAL_PREVIEW
+    assert 'callELOAuthorization' not in VISUAL_PREVIEW
+
+
+def test_visual_preview_link_does_not_bypass_operational_authentication():
+    assert 'visualPreviewAvailable = false' in WEB_AUTH
+    assert 'href="/preview/governanca"' in WEB_AUTH
+    assert '{visualPreviewLink}' in WEB_AUTH
+    assert 'await callELOAuthorization(data.session.access_token, "establish_session");' in WEB_AUTH
+    assert 'return <EloDashboard accessToken={session.access_token}' in WEB_AUTH
