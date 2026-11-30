@@ -187,7 +187,13 @@ jobs:
           issuer="$(jq -r '.issued_by_identity_id' /tmp/grant.json)"
           binding_id="$(jq -r '.binding_id' /tmp/grant.json)"
           binding_url="${SUPABASE_URL%/}/rest/v1/elo_operator_github_bindings"
-          binding="$(curl --fail-with-body --silent --show-error "${headers[@]}"             "${binding_url}?select=binding_id,identity_id,github_user_id,github_login,repository_full_name,active&binding_id=eq.${binding_id}&repository_full_name=eq.${repo_encoded}&active=eq.true&limit=1")"
+          binding="$(curl --fail-with-body --silent --show-error "${headers[@]}" \
+            --get "${binding_url}" \
+            --data-urlencode "select=binding_id,identity_id,github_user_id,github_login,repository_full_name,active" \
+            --data-urlencode "binding_id=eq.${binding_id}" \
+            --data-urlencode "repository_full_name=eq.${REPOSITORY}" \
+            --data-urlencode "active=eq.true" \
+            --data-urlencode "limit=1")"
           jq -e 'length == 1' <<<"$binding" >/dev/null
 
           role_url="${SUPABASE_URL%/}/rest/v1/elo_identity_roles"
