@@ -87,9 +87,13 @@ jobs:
 
           pr_author="$(jq -r '.author.login // empty' /tmp/pr.json)"
           [[ -n "$pr_author" ]] || { echo "PR author unavailable."; exit 1; }
-          jq -e --arg author "$pr_author" '
+          jq -e --arg author "$pr_author" --arg sha "${{ steps.pr.outputs.sha }}" '
             .reviewDecision == "APPROVED" and
-            ([.reviews[]? | select(.state == "APPROVED" and .author.login != null and .author.login != $author)] | length > 0)
+            ([.reviews[]? | select(
+              .state == "APPROVED" and
+              .author.login != null and .author.login != $author and
+              .commit.oid == $sha
+            )] | length > 0)
           ' /tmp/pr.json >/dev/null
 
       - name: Verify PR-ready evidence
@@ -143,9 +147,20 @@ jobs:
 
           authz_url="${SUPABASE_URL%/}/rest/v1/elo_authorization_grants"
           headers=(-H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}")
-          repo_encoded="$(python -c 'import os,urllib.parse; print(urllib.parse.quote(os.environ["REPOSITORY"], safe=""))')"
-
-          grants="$(curl --fail-with-body --silent --show-error "${headers[@]}"             "${authz_url}?select=grant_id,binding_id,identity_id,authorization_state,operation,repository_full_name,issued_by_identity_id,issued_at,expires_at,revoked_at,metadata&authorization_state=eq.elo-merge-authorized&repository_full_name=eq.${repo_encoded}&revoked_at=is.null&limit=20")"
+          now_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          grants="$(curl --fail-with-body --silent --show-error "${headers[@]}" \
+            --get "${authz_url}" \
+            --data-urlencode "select=grant_id,binding_id,identity_id,authorization_state,operation,repository_full_name,issued_by_identity_id,issued_at,expires_at,revoked_at,metadata" \
+            --data-urlencode "authorization_state=eq.elo-merge-authorized" \
+            --data-urlencode "repository_full_name=eq.${REPOSITORY}" \
+            --data-urlencode "operation=eq.merge_pr:${PR_NUMBER}:${HEAD_SHA}" \
+            --data-urlencode "metadata->>resource_id=eq.${HEAD_SHA}" \
+            --data-urlencode "metadata->>issuer_role=eq.CANONICAL_ADMIN" \
+            --data-urlencode "revoked_at=is.null" \
+            --data-urlencode "expires_at=gt.${now_iso}" \
+            --data-urlencode "issued_at=lte.${now_iso}" \
+            --data-urlencode "order=issued_at.desc" \
+            --data-urlencode "limit=100")"
 
           valid_grant=""
           while IFS= read -r row; do
