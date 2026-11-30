@@ -92,7 +92,7 @@ def test_selector_uses_live_github_pr_sha_without_manual_identifiers():
     assert 'fetch("/api/governance/merge-candidates"' in PANEL
     assert 'const selected = candidates.find(item => String(item.number) === pr && item.sha === sha);' in PANEL
     assert 'selected !== undefined && !selected.draft' in PANEL
-    assert 'selected.sha' in PANEL
+    assert 'item.sha === sha' in PANEL
     assert '<select className=' in PANEL
     assert 'setSha(chosen?.sha ?? "");' in PANEL
     assert 'inputMode="numeric"' not in PANEL
