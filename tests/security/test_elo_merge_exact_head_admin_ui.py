@@ -140,6 +140,7 @@ def test_merge_coordinator_refuses_generic_grant_for_wrong_pr_or_sha():
 
 def test_merge_requires_independent_review_and_head_scoped_bot_pr_ready():
     assert '.reviewDecision == "APPROVED"' in COORDINATOR
+    assert '.commit.oid == $sha' in COORDINATOR
     assert '.author.login != $author' in COORDINATOR
     assert '.author.login == "github-actions[bot]"' in COORDINATOR
     assert 'ELO execution cycle reached PR-ready state. Commit " + $sha + " "' in COORDINATOR
@@ -171,3 +172,23 @@ def test_visual_preview_link_does_not_bypass_operational_authentication():
     assert '{visualPreviewLink}' in WEB_AUTH
     assert 'await callELOAuthorization(data.session.access_token, "establish_session");' in WEB_AUTH
     assert 'return <EloDashboard accessToken={session.access_token}' in WEB_AUTH
+
+
+def test_merge_grant_discovery_filters_exact_target_before_limit():
+    # Reject unrelated grants before a row limit is applied.
+    assert '--data-urlencode "operation=eq.merge_pr:${PR_NUMBER}:${HEAD_SHA}"' in COORDINATOR
+    assert '--data-urlencode "metadata->>resource_id=eq.${HEAD_SHA}"' in COORDINATOR
+    assert '--data-urlencode "metadata->>issuer_role=eq.CANONICAL_ADMIN"' in COORDINATOR
+    assert '--data-urlencode "expires_at=gt.${now_iso}"' in COORDINATOR
+    assert '--data-urlencode "issued_at=lte.${now_iso}"' in COORDINATOR
+    assert '--data-urlencode "revoked_at=is.null"' in COORDINATOR
+    assert '--data-urlencode "order=issued_at.desc"' in COORDINATOR
+    assert '--data-urlencode "limit=100"' in COORDINATOR
+    assert COORDINATOR.index('--data-urlencode "metadata->>resource_id=eq.${HEAD_SHA}"') < COORDINATOR.index('--data-urlencode "limit=100"')
+    assert 'limit=20' not in COORDINATOR
+
+
+def test_independent_review_is_required_on_exact_authorized_commit():
+    assert 'jq -e --arg author "$pr_author" --arg sha "${{ steps.pr.outputs.sha }}"' in COORDINATOR
+    assert '.author.login != $author' in COORDINATOR
+    assert '.commit.oid == $sha' in COORDINATOR
