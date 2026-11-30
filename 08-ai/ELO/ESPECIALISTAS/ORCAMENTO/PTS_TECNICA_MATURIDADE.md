@@ -350,3 +350,17 @@ O ELO deve:
 ## 14. Princípio central
 
 > **A PTS Técnica não é somente uma leitura do Termo de Referência. É a ponte rastreável entre o que foi solicitado, o que foi identificado, quais são os pontos de grande peso e as nuances de escopo, como a Multiteiner pretende atender, o que precisa ser validado em vistoria, o que precisa ser esclarecido com o cliente e o que posteriormente deverá ser comprovado no orçamento.**
+
+
+## 15. Regra canônica de apresentação e persistência
+
+A **PTS Técnica deve ser exibida em tela por padrão**, em formato legível e auditável, preservando sua matriz técnica, premissas, riscos, responsabilidades e pontos de validação.
+
+**Não gerar DOCX, PDF, XLSX ou outro arquivo por iniciativa própria.** Arquivo somente deve ser criado quando houver solicitação explícita do usuário para exportar, baixar, gerar documento ou equivalente.
+
+A apresentação em tela é a saída operacional primária. A persistência cognitiva/operacional deve ocorrer nas estruturas governadas do ELO/Supabase, com rastreabilidade da SO e dos apontamentos. Um arquivo exportado é apenas artefato derivado e **não constitui a autoridade canônica da PTS**.
+
+Fluxo:
+`SO/documentos → PTS Técnica em tela → correções/validação → persistência ELO → orçamento → PTS Pós`
+
+Correções feitas pelo usuário durante a análise devem atualizar a PTS apresentada e a persistência correspondente; não exigem geração de arquivo.
