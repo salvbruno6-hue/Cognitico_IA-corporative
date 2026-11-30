@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   // are checked by the existing elo-authz authority, not by GitHub or the UI.
   let contextResponse: Response;
   try {
-    contextResponse = await fetch("${supabaseUrl}" + "/functions/v1/elo-authz", {
+    contextResponse = await fetch(`${supabaseUrl}/functions/v1/elo-authz`, {
       method: "POST", cache: "no-store",
       headers: { Authorization: authorization, "Content-Type": "application/json", "x-elo-request-id": crypto.randomUUID() },
       body: JSON.stringify({ action: "get_merge_authorization_context", repository: REPOSITORY }),
