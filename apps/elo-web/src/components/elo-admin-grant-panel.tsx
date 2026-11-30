@@ -22,11 +22,13 @@ async function discoverPRs(accessToken: string): Promise<Candidate[]> {
     item.url.startsWith(`https://github.com/${REPOSITORY}/pull/`));
 }
 
-export function ELOAdminGrantPanel({ accessToken }: { accessToken: string }) {
+type Props = { accessToken: string; previewMode?: boolean };
+
+export function ELOAdminGrantPanel({ accessToken, previewMode = false }: Props) {
   const [bindingId, setBindingId] = useState("");
   const [githubLogin, setGithubLogin] = useState("");
-  const [loadingContext, setLoadingContext] = useState(true);
-  const [contextError, setContextError] = useState("");
+  const [loadingContext, setLoadingContext] = useState(!previewMode);
+  const [contextError, setContextError] = useState(previewMode ? "Prévia visual: faça login no ELO para consultar autorizações reais." : "");
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [pr, setPr] = useState("");
   const [sha, setSha] = useState("");
@@ -37,11 +39,13 @@ export function ELOAdminGrantPanel({ accessToken }: { accessToken: string }) {
   const target = `${bindingId.trim()}|${pr}|${sha.toLowerCase()}|${duration}`;
   const confirmed = confirmedTarget !== null && confirmedTarget === target;
   const selected = candidates.find(item => String(item.number) === pr && item.sha === sha);
-  const valid = bindingId.trim().length > 0 && /^[1-9][0-9]*$/.test(pr) &&
+  const valid = !previewMode && bindingId.trim().length > 0 && /^[1-9][0-9]*$/.test(pr) &&
     SHA_PATTERN.test(sha) && selected !== undefined && !selected.draft &&
     duration >= 60 && duration <= 3600 && confirmed;
 
   useEffect(() => {
+    // A visual-only preview must never call elo-authz or GitHub with a missing session.
+    if (previewMode) return;
     let active = true;
     setBindingId(""); setGithubLogin(""); setCandidates([]);
     setPr(""); setSha(""); setConfirmedTarget(null);
@@ -69,10 +73,10 @@ export function ELOAdminGrantPanel({ accessToken }: { accessToken: string }) {
       })
       .finally(() => { if (active) setLoadingContext(false); });
     return () => { active = false; };
-  }, [accessToken]);
+  }, [accessToken, previewMode]);
 
   async function issueGrant() {
-    if (!valid || busy || loadingContext || !selected) return;
+    if (previewMode || !valid || busy || loadingContext || !selected) return;
     setBusy(true); setResult("");
     try {
       // Re-read the real GitHub HEAD before requesting a SHA-bound grant.
@@ -101,7 +105,7 @@ export function ELOAdminGrantPanel({ accessToken }: { accessToken: string }) {
   return (
     <section className="rounded-2xl border border-slate-200 bg-[var(--elo-panel)] p-5 shadow-sm" aria-label="Autorização administrativa canônica">
       <h2 className="font-semibold">Autorização administrativa de merge</h2>
-      <p className="mt-2 text-sm text-slate-500">Selecione uma PR real do GitHub. Apenas CANONICAL_ADMIN com sessão e vínculo ativos pode solicitar o grant. A lista não representa aprovação, PR-ready V2 ou conclusão dos gates.</p>
+      <p className="mt-2 text-sm text-slate-500">{previewMode ? "Prévia da interface: campos ilustram o fluxo, mas nenhuma PR, identidade ou autorização é consultada neste modo." : "Selecione uma PR real do GitHub. Apenas CANONICAL_ADMIN com sessão e vínculo ativos pode solicitar o grant. A lista não representa aprovação, PR-ready V2 ou conclusão dos gates."}</p>
       <div className="mt-4 space-y-3">
         <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm" role="status">
           <div className="font-medium">Vínculo GitHub administrativo</div>
@@ -110,7 +114,7 @@ export function ELOAdminGrantPanel({ accessToken }: { accessToken: string }) {
         </div>
         <label className="block text-sm">Selecionar PR aberta no GitHub
           <select className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-3" value={pr}
-            disabled={loadingContext || !bindingId || busy}
+            disabled={previewMode || loadingContext || !bindingId || busy}
             onChange={event => {
               const value = event.target.value;
               const chosen = candidates.find(item => String(item.number) === value);
@@ -133,10 +137,11 @@ export function ELOAdminGrantPanel({ accessToken }: { accessToken: string }) {
         <input type="checkbox" checked={confirmed} disabled={!selected || selected.draft || busy} onChange={e => setConfirmedTarget(e.target.checked ? target : null)} />
         Revisei os gates e confirmei aprovação independente para este SHA específico.
       </label>
-      <button type="button" disabled={!valid || busy || loadingContext} onClick={() => void issueGrant()}
+      <button type="button" disabled={previewMode || !valid || busy || loadingContext} onClick={() => void issueGrant()}
         className="mt-4 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
-        {busy ? "Validando no ELO…" : "Autorizar PR (emitir grant)"}
+        {previewMode ? "Autorizar PR — indisponível na prévia" : busy ? "Validando no ELO…" : "Autorizar PR (emitir grant)"}
       </button>
+      {previewMode && <p role="status" className="mt-3 text-sm text-slate-600">Somente leitura. Para operar, use o Workspace autenticado após os gates e o deploy de produção.</p>}
       {result && <p role="status" className="mt-3 break-words text-sm">{result}</p>}
       <p className="mt-3 text-xs text-slate-500">A consulta de PRs é somente leitura; a emissão passa exclusivamente pelo elo-authz. O grant expira em cinco minutos e não executa merge. A aprovação somente deve ocorrer após verificações independentes de segurança, PR-ready e CI.</p>
     </section>
