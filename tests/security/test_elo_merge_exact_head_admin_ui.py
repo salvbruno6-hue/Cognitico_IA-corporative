@@ -3,6 +3,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PANEL = (ROOT / "apps/elo-web/src/components/elo-admin-grant-panel.tsx").read_text(encoding="utf-8")
+AUTHZ = (ROOT / "supabase/functions/elo-authz/index.ts").read_text(encoding="utf-8")
+ROUTE = (ROOT / "apps/elo-web/src/app/api/authorization/route.ts").read_text(encoding="utf-8")
 DASHBOARD = (ROOT / "apps/elo-web/src/components/elo-dashboard.tsx").read_text(encoding="utf-8")
 
 
@@ -24,7 +26,7 @@ def test_invalid_inputs_and_unconfirmed_review_cannot_request_grant():
     assert '/^[1-9][0-9]*$/.test(pr)' in PANEL
     assert 'SHA_PATTERN.test(sha)' in PANEL
     assert 'duration >= 60 && duration <= 3600 && confirmed' in PANEL
-    assert 'if (!valid || busy) return;' in PANEL
+    assert 'if (!valid || busy || loadingContext) return;' in PANEL
     assert 'Revisei os gates e confirmei aprovação independente' in PANEL
 
 
@@ -44,13 +46,12 @@ def test_admin_confirmation_cannot_be_reused_for_a_different_target():
     assert "checked={confirmed}" in PANEL
     assert "setConfirmedTarget(e.target.checked ? target : null)" in PANEL
     assert "setConfirmedTarget(null);" in PANEL
-    assert "if (!valid || busy) return;" in PANEL
+    assert "if (!valid || busy || loadingContext) return;" in PANEL
     assert "duration >= 60 && duration <= 3600 && confirmed" in PANEL
 
 
 def test_all_grant_target_changes_explicitly_clear_review_confirmation():
     for value_change in (
-        "setBindingId(e.target.value); setConfirmedTarget(null);",
         "setPr(e.target.value); setConfirmedTarget(null);",
         "setSha(e.target.value.trim()); setConfirmedTarget(null);",
         "setDuration(Number(e.target.value)); setConfirmedTarget(null);",
@@ -69,3 +70,19 @@ def test_governance_consolidates_authorization_centre_without_fake_inbox():
     assert 'O login no Workspace não autoriza merge.' in DASHBOARD
     assert 'ELOAdminGrantPanel accessToken={accessToken}' in DASHBOARD
     assert "Aprovar merge — indisponível" not in DASHBOARD
+
+
+def test_admin_binding_is_automatically_loaded_from_canonical_authz():
+    assert 'action==="get_merge_authorization_context"' in AUTHZ
+    assert 'auth.roles.includes("CANONICAL_ADMIN")' in AUTHZ
+    assert '.eq("identity_id",auth.identity.identity_id)' in AUTHZ
+    assert '.eq("repository_full_name",repository).eq("active",true).limit(2)' in AUTHZ
+    assert 'bindings.length!==1' in AUTHZ
+    assert 'canonical_admin_self_binding_verified' in AUTHZ
+    assert '"get_merge_authorization_context"' in ROUTE
+    assert 'callELOAuthorization(accessToken, "get_merge_authorization_context"' in PANEL
+    assert 'context.authorization_authority !== "elo-authz"' in PANEL
+    assert 'context.repository !== REPOSITORY' in PANEL
+    assert 'setBindingId(context.binding_id);' in PANEL
+    assert 'onChange={e => { setBindingId(e.target.value);' not in PANEL
+    assert 'disabled={!valid || busy || loadingContext}' in PANEL
