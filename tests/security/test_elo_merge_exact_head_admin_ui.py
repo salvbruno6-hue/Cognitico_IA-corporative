@@ -6,16 +6,17 @@ PANEL = (ROOT / "apps/elo-web/src/components/elo-admin-grant-panel.tsx").read_te
 AUTHZ = (ROOT / "supabase/functions/elo-authz/index.ts").read_text(encoding="utf-8")
 ROUTE = (ROOT / "apps/elo-web/src/app/api/authorization/route.ts").read_text(encoding="utf-8")
 CANDIDATES = (ROOT / "apps/elo-web/src/app/api/governance/merge-candidates/route.ts").read_text(encoding="utf-8")
+COORDINATOR = (ROOT / ".github/workflows/elo-merge-coordinator.yml").read_text(encoding="utf-8")
 DASHBOARD = (ROOT / "apps/elo-web/src/components/elo-dashboard.tsx").read_text(encoding="utf-8")
 
 
 def test_admin_form_uses_existing_session_and_exact_pr_sha_resource():
     assert 'callELOAuthorization(accessToken, "issue_authorization_grant"' in PANEL
     assert 'authorization_state: "elo-merge-authorized"' in PANEL
-    assert 'operation: "merge"' in PANEL
-    assert 'resource_id: `pr:${pr}@${sha.toLowerCase()}`' in PANEL
-    assert 'operation: `merge_pr:' not in PANEL
-    assert 'resource_id: sha.toLowerCase()' not in PANEL
+    assert 'operation: `merge_pr:${pr}:${sha.toLowerCase()}`' in PANEL
+    assert 'resource_id: sha.toLowerCase()' in PANEL
+    assert 'operation: "merge"' not in PANEL
+    assert 'resource_id: `pr:' not in PANEL
     assert 'expires_in_seconds: duration' in PANEL
     assert 'ELOAdminGrantPanel accessToken={accessToken}' in DASHBOARD
     assert 'activeNav === "Governança"' in DASHBOARD
@@ -124,3 +125,19 @@ def test_github_discovery_adapter_enforces_canonical_admin_session_and_no_write(
     assert 'service_role' not in CANDIDATES
     assert 'issue_authorization_grant' not in CANDIDATES
     assert 'gh pr merge' not in CANDIDATES
+
+
+def test_merge_coordinator_refuses_generic_grant_for_wrong_pr_or_sha():
+    assert 'HEAD_SHA: ${{ steps.pr.outputs.sha }}' in COORDINATOR
+    assert '--arg op "merge_pr:${PR_NUMBER}:${HEAD_SHA}"' in COORDINATOR
+    assert '--arg resource "${HEAD_SHA}"' in COORDINATOR
+    assert '.operation == $op and .metadata.resource_id == $resource' in COORDINATOR
+    assert '--match-head-commit "${{ steps.pr.outputs.sha }}"' in COORDINATOR
+
+
+def test_merge_requires_independent_review_and_head_scoped_bot_pr_ready():
+    assert '.reviewDecision == "APPROVED"' in COORDINATOR
+    assert '.author.login != $author' in COORDINATOR
+    assert '.author.login == "github-actions[bot]"' in COORDINATOR
+    assert 'ELO execution cycle reached PR-ready state. Commit " + $sha + " "' in COORDINATOR
+    assert 'ELO Maintenance Coordinator: **APPROVED_FOR_MERGE**' in COORDINATOR
