@@ -5,6 +5,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PANEL = (ROOT / "apps/elo-web/src/components/elo-admin-grant-panel.tsx").read_text(encoding="utf-8")
 AUTHZ = (ROOT / "supabase/functions/elo-authz/index.ts").read_text(encoding="utf-8")
 ROUTE = (ROOT / "apps/elo-web/src/app/api/authorization/route.ts").read_text(encoding="utf-8")
+CANDIDATES = (ROOT / "apps/elo-web/src/app/api/governance/merge-candidates/route.ts").read_text(encoding="utf-8")
 DASHBOARD = (ROOT / "apps/elo-web/src/components/elo-dashboard.tsx").read_text(encoding="utf-8")
 
 
@@ -52,9 +53,8 @@ def test_admin_confirmation_cannot_be_reused_for_a_different_target():
 
 def test_all_grant_target_changes_explicitly_clear_review_confirmation():
     for value_change in (
-        "setPr(e.target.value); setConfirmedTarget(null);",
-        "setSha(e.target.value.trim()); setConfirmedTarget(null);",
-        "setDuration(Number(e.target.value)); setConfirmedTarget(null);",
+        "setPr(value); setSha(chosen?.sha ?? \"\"); setConfirmedTarget(null);",
+        "setPr(\"\"); setSha(\"\"); setConfirmedTarget(null);",
     ):
         assert value_change in PANEL
     assert "setConfirmedTarget(null);" in PANEL
@@ -86,3 +86,41 @@ def test_admin_binding_is_automatically_loaded_from_canonical_authz():
     assert 'setBindingId(context.binding_id);' in PANEL
     assert 'onChange={e => { setBindingId(e.target.value);' not in PANEL
     assert 'disabled={!valid || busy || loadingContext}' in PANEL
+
+
+def test_selector_uses_live_github_pr_sha_without_manual_identifiers():
+    assert 'fetch("/api/governance/merge-candidates"' in PANEL
+    assert 'const selected = candidates.find(item => String(item.number) === pr && item.sha === sha);' in PANEL
+    assert 'selected !== undefined && !selected.draft' in PANEL
+    assert 'selected.sha' in PANEL
+    assert '<select className=' in PANEL
+    assert 'setSha(chosen?.sha ?? "");' in PANEL
+    assert 'inputMode="numeric"' not in PANEL
+    assert 'placeholder="40 caracteres' not in PANEL
+    assert 'UUID do vínculo existente' not in PANEL
+    assert 'const duration = 300;' in PANEL
+    assert 'Revisei os gates e confirmei aprovação independente' in PANEL
+
+
+def test_selector_fails_closed_if_pr_sha_changes_before_issuance():
+    assert 'const refreshed = await discoverPRs(accessToken);' in PANEL
+    assert 'current.draft || current.sha !== sha' in PANEL
+    assert 'setCandidates(refreshed); setPr(""); setSha(""); setConfirmedTarget(null);' in PANEL
+    assert 'if (!valid || busy || loadingContext || !selected) return;' in PANEL
+    assert 'onChange={e => setConfirmedTarget(e.target.checked ? target : null)}' in PANEL
+    assert 'eligibility: "not_asserted"' in CANDIDATES
+    assert 'A lista não representa aprovação' in PANEL
+
+
+def test_github_discovery_adapter_enforces_canonical_admin_session_and_no_write():
+    assert '"get_merge_authorization_context"' in CANDIDATES
+    assert 'Authorization: authorization' in CANDIDATES
+    assert 'verified.authorization_authority !== "elo-authz"' in CANDIDATES
+    assert 'verified.repository !== REPOSITORY' in CANDIDATES
+    assert 'https://api.github.com/repos/' in CANDIDATES
+    assert 'item.state !== "open" || item.base?.ref !== "main"' in CANDIDATES
+    assert 'SHA_PATTERN.test(item.head.sha)' in CANDIDATES
+    assert 'cache: "no-store"' in CANDIDATES
+    assert 'service_role' not in CANDIDATES
+    assert 'issue_authorization_grant' not in CANDIDATES
+    assert 'gh pr merge' not in CANDIDATES
