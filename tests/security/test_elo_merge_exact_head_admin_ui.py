@@ -28,7 +28,7 @@ def test_invalid_inputs_and_unconfirmed_review_cannot_request_grant():
     assert '/^[1-9][0-9]*$/.test(pr)' in PANEL
     assert 'SHA_PATTERN.test(sha)' in PANEL
     assert 'duration >= 60 && duration <= 3600 && confirmed' in PANEL
-    assert 'if (!valid || busy || loadingContext) return;' in PANEL
+    assert 'if (!valid || busy || loadingContext || !selected) return;' in PANEL
     assert 'Revisei os gates e confirmei aprovação independente' in PANEL
 
 
@@ -48,7 +48,7 @@ def test_admin_confirmation_cannot_be_reused_for_a_different_target():
     assert "checked={confirmed}" in PANEL
     assert "setConfirmedTarget(e.target.checked ? target : null)" in PANEL
     assert "setConfirmedTarget(null);" in PANEL
-    assert "if (!valid || busy || loadingContext) return;" in PANEL
+    assert "if (!valid || busy || loadingContext || !selected) return;" in PANEL
     assert "duration >= 60 && duration <= 3600 && confirmed" in PANEL
 
 
