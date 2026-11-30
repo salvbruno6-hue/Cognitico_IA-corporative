@@ -77,8 +77,8 @@ export function EloDashboard({ onSignOut, accessToken }: Props) {
                 <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">O merge exige sessão CANONICAL_ADMIN, vínculo GitHub, PR-ready V2 autêntico e gates válidos para o SHA atual. O login no Workspace não autoriza merge.</p>
               </header>
               <div role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
-                <h3 className="font-semibold">Solicitações indisponíveis nesta interface</h3>
-                <p className="mt-2 leading-6">Não existe consulta administrativa de pendências validada neste painel. Nenhuma contagem ou estado de solicitação é presumido. A emissão de grants ocorre exclusivamente pelo elo-authz.</p>
+                <h3 className="font-semibold">PRs abertas no GitHub — consulta informativa</h3>
+                <p className="mt-2 leading-6">O seletor abaixo consulta PRs reais quando sua sessão administrativa estiver validada. Uma PR listada não está necessariamente pronta para aprovação. Nenhuma contagem ou estado de solicitação é presumido. A emissão de grants ocorre exclusivamente pelo elo-authz.</p>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-[var(--elo-panel)] p-5 text-sm text-slate-600">
                 <h3 className="font-semibold text-slate-900">Autorização individual — não é merge</h3>
