@@ -1,0 +1,122 @@
+# Forge — M01 3×6 m — SO 255.26
+
+Referência orçamentária de 2026-12-01. Área nominal 18 m². Variante M01-3X6 separada do M01 padrão, não liberada para BOM, MRP ou compras. Fonte: tabelas do Analista e elétrica padrão Supabase. Estrutura reutilizável após validação de compatibilidade.
+
+## Estrutura metálica
+| ITEM | COD_PRODUT matéria-prima | Descrição | Qtd | Peso un kg | Peso total kg | R$/kg | R$/peça | Total |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| COL01 | 3200600075 | Coluna esquerda 2,66m | 2 | 27 | 54.97 | 8.03 | 220.64 | 441.29 |
+| COL02 | 3200600075 | Coluna direita 2,66m | 2 | 27 | 54.97 | 8.03 | 220.64 | 441.29 |
+| PRZ01 | 3200600075 | Perfil Z lateral 5,64m | 2 | 10.96 | 21.93 | 8.68 | 95.17 | 190.34 |
+| PRZ02 | 3200600075 | Perfil Z frontal 2,67m | 2 | 5.19 | 10.38 | 8.68 | 45.05 | 90.11 |
+| SPT01 | 3200600075 | Suporte travessa | 18 | 0.19 | 3.43 | 8.92 | 1.70 | 30.59 |
+| LGIL06 | 3200600288 | Longarina lateral inferior 6m | 2 | 36.78 | 73.56 | 8.12 | 298.65 | 597.31 |
+| LGIF0244 | 3200600289 | Longarina frontal inferior 3m | 2 | 15.33 | 30.66 | 8.12 | 124.48 | 248.96 |
+| RFLI01 | 3200600289 | Reforço inferior 1,15m | 8 | 5.88 | 47.01 | 8.12 | 47.72 | 381.74 |
+| RFLI02 | 3200600289 | Reforço inferior 1,18m | 2 | 6.03 | 12.06 | 8.12 | 48.96 | 97.92 |
+| TRV01 | 3200600289 | Travessa piso 2,90m | 9 | 14.82 | 133.37 | 8.03 | 119 | 1070.97 |
+| LGSL06 | 3200600335 | Longarina lateral superior 6m | 2 | 32.40 | 64.80 | 8.12 | 263.09 | 526.18 |
+| LGSF244 | 3200600335 | Longarina frontal superior 3m | 2 | 16.20 | 32.40 | 8.12 | 131.54 | 263.09 |
+| PRTH01 | 3200600291 | Travessa telha 2,88m | 7 | 7.63 | 53.42 | 8.12 | 61.97 | 433.80 |
+| PRTL01 | 3200600239 | Perfil T lateral 5,66m | 2 | 10.60 | 21.19 | 8.68 | 91.97 | 183.94 |
+| PRTF02 | 3200600239 | Perfil T frontal 2,67m | 2 | 5 | 10 | 8.68 | 43.38 | 86.77 |
+| CNU01 | 3200600260 | Conector U um furo | 4 | 0.32 | 1.29 | 6 | 1.93 | 7.72 |
+| CNUC01 | 3200600260 | Cantoneira maior | 8 | 0.28 | 2.27 | 6 | 1.71 | 13.65 |
+| CNUC02 | 3200600260 | Cantoneira maior base | 4 | 0.28 | 1.14 | 6 | 1.71 | 6.82 |
+| CNUC03 | 3200600260 | Conector U dois furos | 4 | 0.42 | 1.67 | 6 | 2.50 | 10.01 |
+| CNUC04 | 3200600260 | Triângulo içamento | 4 | 2.44 | 9.76 | 6 | 14.64 | 58.56 |
+| CNUC05 | 3200600260 | Cantoneira menor | 8 | 0.22 | 1.79 | 6 | 1.35 | 10.77 |
+| CNUC06 | 3200600260 | Cantoneira menor base | 4 | 0.22 | 0.90 | 6 | 1.35 | 5.38 |
+
+Subtotal 5197,21.
+
+## Perdas
+| COD_PRODUT | Material | Peças | Compra kg | Uso kg | Perda kg | Perda % | R$/kg | Total |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3200600291 | UDC 3 | PRTH01 | 56.589 | 53.420 | 3.169 | 5.60 | 8.12 | 25.73 |
+| 3200600289 | UDC 5 | LGIF0244 RFLI01 RFLI02 TRV01 | 223.100 | 223.100 | 0 | GAP | 8.12 | 0 |
+| 3200600288 | UDC 6 | LGIL06 | 73.560 | 73.560 | 0 | GAP | 8.12 | 0 |
+| 3200600335 | UDC 8 | LGSL06 LGSF244 | 115.712 | 97.200 | 18.512 | 16.00 | 8.12 | 150.32 |
+| 3200600075 | Chapa 2,70 | COL01 COL02 PRZ01 PRZ02 SPT01 | 152.097 | 145.690 | 6.407 | 4.21 | 7.78 | 49.85 |
+| 3200600239 | Chapa 1,95 | PRTL01 PRTF02 | 60.297 | 31.190 | 29.107 | 48.27 | 8.78 | 255.56 |
+| 3200600260 | Chapa 6,35 | CNU01 CNUC01–06 | 27.942 | 18.820 | 9.122 | 32.65 | 6 | 54.73 |
+| 3200600100 | Primer branca 0,50 | ACAB_COLUNA | 28.800 | 10.030 | 18.770 | 65.17 | 12 | 225.24 |
+| 3200600124 | Primer stucco 0,50 | ACAB_TETO | 2.880 | 2.250 | 0.630 | 21.88 | 21.21 | 13.36 |
+| 3200600065 | Chapa 1,55 | PRZ_EXT_2080 PRZ_EXT_2820 | 44.640 | 28.335 | 16.305 | 36.53 | 8 | 130.44 |
+
+Subtotal 905,23; 102,022 kg / 785,617 kg = 12,99%. UDC 5/6 GAP, provisão zero. Complementos mantidos provisoriamente. Compra estimada = uso/(1-taxa positiva). Não compensar negativos.
+
+## Montagem
+| COD_ITEM | COD_PRODUT | Descrição | UN | Qtd | Unitário | Total | Curva | Obrigatoriedade | Finalidade |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ACT02 |  | Acabamento coluna chapa prime branca | KG | 4 | 37.20 | 148.80 |  | O* | Arremate coluna |
+| ACT01 | 3200600124 | Acabamento teto chapa prime branca | KG | 1 | 48.70 | 48.70 |  | O* | Arremate teto |
+| PIN003 | 2400300021 | Catalisador PU 5011 900ml | ML | 0.9 | 36.52 | 32.87 | A | O* | Catalisação |
+| PIN004 | 2400300022 | Diluente PU 5003 5L | ML | 550 | 0.02 | 11.88 | B | O* | Diluição |
+| VED006 | 2600400004 | Espuma vedação telha | UN | 7 | 3 | 21 | C | O* | Vedação |
+| PEND-M01-020 |  | Janela ar-condicionado Salomão 410×690mm | UN | 1 | 978.68 | 978.68 | B | O* | Esquadria |
+| PEND-M01-019 |  | Janela Salomão 900×1200mm | UN | 2 | 1325.72 | 2651.44 | A | O* | Esquadrias |
+| MON004 | 3200600105 | Painel Frigo PIR AP 40mm RAL9003 2650mm | UN | 15 | 489 | 7335 | A | O* | Paredes |
+| PEND-M01-018 | 3200600295 | Painel PIR 32mm | UN | 5 | 467.01 | 2335.03 | A | O* | Forro |
+| MON002 | 3200900003 | Painel Wall 30mm | UN | 5 | 320.64 | 1603.20 | A | O* | Base piso |
+| EMP11 | 2400300017 | Base preparadora Decorlit 18kg | KG | 5 | 14.44 | 72.20 |  |  | Preparação |
+| VED014 | 2400200005 | Massa Única Flex 25kg Decorlit | KG | 7 | 13.83 | 96.80 | C |  | Regularização |
+| MO-M01-MONT-FECH |  | M.O. montagem paredes piso vinílico esquadrias | UN | 1 | 165.49 | 165.49 |  |  | Montagem |
+| FIX038 | 3500800028 | Parafuso 1/2 × 1.1/2 com porca arruela | UN | 24 | 3.20 | 76.80 | C | O* | Fixação estrutural |
+| FIX033 | 3500800008 | Parafuso autobrocante | UN | 60 | 0.05 | 3 | C | O* | Fixação |
+| M30 | M30 | Perfil U 40×42×40×2650mm | UN | 10 | 19.63 | 196.30 | B | O* | Travamento |
+| PEND-M01-024 |  | Perfil Z externo frontal 74×2080×1,55mm | UN | 6 | 26.53 | 159.18 | B | O* | Travamento |
+| PEND-M01-025 |  | Perfil Z externo lateral 74×2820×1,55mm | UN | 8 | 34.68 | 277.44 | B | O* | Travamento |
+|  |  | Perfil soleira 1000×100×0,5mm | UN | 1 | 8.84 | 8.84 |  |  | 1 por porta |
+|  |  | Perfil U batente 950×92×1,95mm | UN | 1 | 17.23 | 17.23 |  |  | 1 por porta |
+|  |  | Porta Salomão 800×2100mm | UN | 1 | 1131.41 | 1131.41 | A | O* | Esquadria |
+| VED016 | 2600003 | Selante silicone PU40 branco | UN | 1 | 29.99 | 29.99 | C | O* | Vedação |
+| PIN050 | 2400300020 | Tinta PU PDA 514 Easy Clean RAL9003 2,7L | UN | 1.9 | 178.36 | 338.88 | A | O* | Pintura |
+| HID002 | 2500200194 | Tubo PVC esgoto 50mm × 6000mm | M | 12 | 7.37 | 88.46 | C | O* | Drenagem |
+| MO-EST-MONT |  | M.O. montagem estrutura metálica | VB | 1 | 110.33 | 110.33 |  | O estrutura | Montagem |
+| MON003 | 3201400002 | Piso vinílico | m² | 18 | 57.27 | 1030.86 | A |  | Revestimento |
+| EMP31 |  | Telha fibra formato bacia 6×2,44m | m² | 18 | 114.02 | 2052.36 | A | O* | Cobertura |
+| MO-EST-PINT |  | M.O. pintura PU estrutura | UN | 1 | 127.94 | 127.94 |  | O | Pintura |
+| EMP24 |  | Insumos pintura | VB | 1 | 45.37 | 45.37 | C | O* | Consumíveis |
+
+Subtotal 21195,48. Valores informados, arredondamentos preservados. PIR 32: MON005 144/m² na Lista-Mãe; inclusão tributária não comprovada, quantidade de placas e dimensão a validar.
+
+## Elétrica
+| COD_ITEM | COD_PRODUT | Descrição | UN | Qtd | Unitário | Total | Curva | Obrigatoriedade |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ELE024 | 3300300024 | BARRAMENTO   BIFÁSICO 80A 440V 57 PÓLOS DE 1000MM - STECK REF.: S2F1000B | PÇ | 1 | 10.28 | 10.28 | B | O |
+| ELE025 | 3300300002 | BARRAMENTO NEUTRO 11 TERMINAIS | un | 1 | 15 | 15 | B | O |
+| ELE027 | 3300300058 | BARRAMENTO TERRA 11 TERMINAIS | un | 1 | 15 | 15 | B | O |
+| ELE052 | 3300200003 | CABO   FLEXÍVEL SINGELO 750V 70° 2,5MM² PRETO | MT | 56.1 | 2.01 | 112.76 | A | O |
+| ELE051 | 3300200004 | CABO FLEXÍVEL SINGELO 750V 70°   2,5MM² AZUL | MT | 23.1 | 2.01 | 46.43 | A | O |
+| ELE053 | 3300200002 | CABO FLEXÍVEL SINGELO 750V 70°   2,5MM² VERDE | MT | 33 | 2.01 | 66.33 | A | O |
+| ELE168 | 3300200167 | CABO PP   750V 4 X 2,5MM PRETO | MT | 1.1 | 7.66 | 8.43 | — | O |
+| ELE151 | 3300700131 | CAIXA CONDULETE E 3/4 | PÇ | 1 | 0 | 0 | — | O |
+| ELE002 | 3301100011 | CAIXA EM   PVC PARA DUTOPOP 105X60X40MM CREME - CÓD. D300 | PÇ | 14 | 7.87 | 110.18 | C | P |
+| ELE004 | 3301101452 | CANALETA   EM PVC RECORTE FECHADO 30X30X2000MM CREME - CÓD. 109.071 | MT | 1 | 20.53 | 20.53 | — | O |
+| ELE140 | 4000100195 | CONECTOR RJ45 MACHO BLINDADO VAZADO | PÇ | 1 | 1.49 | 1.49 | — | — |
+| ELE005 | 2700100339 | DUTOPOP EM PVC 16X16X2000MM COM   ADESIVO CREME - CÓD. 512195.2FT | PÇ | 10 | 19.11 | 191.1 | C | P |
+| ELE122 | 3301100008 | ESPELHO   EM PVC PARA DUAS TECLAS SIMPLES COD D300-G | PÇ | 1 | 0 | 0 | C | O |
+| ELE123 | 3301101453 | ESPELHO CEGO PVC CREME COD D300-A | un | 10 | 1.46 | 14.6 | C | O |
+| ELE124 | 3301100009 | ESPELHO EM PVC PARA RJ45 DUPLO COR BRANCA - CÓD. D300J | PÇ | 1 | 1.46 | 1.46 | — | — |
+| PEND-M01-013 | 3301100013 | ESPELHO EM PVC TOMADA NOVO PADRAO COR BRANCA COD D300K | un | 4 | 1.7 | 6.8 | C | O |
+| ELE098 | 3300700009 | LUMINÁRIA   DE LED 36W/BIVOLT LUZ BRANCA 6500K 1000X74MM - AVANT ELEGANCE FIT | PÇ | 3 | 19.73 | 59.19 | B | O |
+| ELE085 | 3300900034 | MINI DISJUNTOR CURVA C - MONOPOLAR 1P 16A | un | 1 | 8.44 | 8.44 | C | O |
+| ELE170 | 3300900051 | MINI DISJUNTOR CURVA C 1P X 10A 230/400V | PÇ | 1 | 13.8 | 13.8 | — | O |
+| ELE141 | 3300900004 | MINI DISJUNTOR CURVA C 2P X 10A 230/400V | PÇ | 1 | 13.8 | 13.8 | — | — |
+| PEND-M01-007 | 3300900005 | MINI DISJUNTOR CURVA C 2P X 16A 230/400V | un | 1 | 34.52 | 34.52 | C | O |
+| ELE078 | 3300900029 | MINI DISJUNTOR CURVA C 2P X 25A 230/400V | un | 1 | 23.68 | 23.68 | C | O |
+| ELE032 | 3300900009 | QUADRO   DE DISTRIBUIÇÃO DE SOBREPOR EM PVC PARA 8 DISJ IP40 | PÇ | 1 | 39.33 | 39.33 | A | O |
+| ELE013 | 3300200082 | SPIRADUTO DE 1/2'' - ORGANIZADOR   DE CABOS | MT | 2 | 4.03 | 8.06 | — | O |
+| ELE169 | 3300700031 | TAMPA   DE ALUMINIO CEGA PARA CONDULETE MULTIPLO 1 | PÇ | 1 | 3.14 | 3.14 | — | O |
+| ELE136 | 3300200059 | TERMINAL   AGULHA PRE ISOLADO 1,5 - 2,5MM² AZUL | PÇ | 10 | 0.19 | 1.9 | C | O |
+| ELE137 | 3300200019 | TERMINAL AGULHA PRE ISOLADO   AMARELO 4,0 A 6MM | PÇ | 20 | 0.22 | 4.4 | — | O |
+| ELE139 | 3300300032 | TERMINAL/SPATA DE COBRE / APERTO   A PRESSÃO 35MM² | PÇ | 1 | 32.63 | 32.63 | B | O |
+| ELE132 | 3300700007 | TOMADA   DE EMBUTIR NOVO PADRÃO 2P+T 20A/250V REDONDA PRETA | PÇ | 1 | 4.21 | 4.21 | B | O |
+| ELE131 | 3300700008 | TOMADA DE EMBUTIR NOVO PADRÃO   2P+T 10A/250V REDONDA PRETA | PÇ | 3 | 4 | 12 | B | O |
+| MO-ELETRICA-M01 | — | M.O. montagem elétrica | VB | 1 | 127.94 | 127.94 | — | — |
+
+Subtotal 1007,43. Cabos ELE052/051/053/168 +10%; demais itens mantidos. Dois preços zero e conflito luminária. M.O. 127,94: 1 profissional + 1 ajudante, 4 módulos/9h.
+
+## Total
+28305,35 BRL por módulo, 113221,40 para 4 módulos. Sem BDI, frete e adequação integral TR. Persistência referencial em modelos/kits/kit_itens inativos, sem alterar Lista-Mãe nem M01 padrão. Campos físicos por linha em observação. Não promover ao Core.
