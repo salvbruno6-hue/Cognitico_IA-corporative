@@ -120,3 +120,10 @@ Subtotal 1007,43. Cabos ELE052/051/053/168 +10%; demais itens mantidos. Dois pre
 
 ## Total
 28305,35 BRL por módulo, 113221,40 para 4 módulos. Sem BDI, frete e adequação integral TR. Persistência referencial em modelos/kits/kit_itens inativos, sem alterar Lista-Mãe nem M01 padrão. Campos físicos por linha em observação. Não promover ao Core.
+
+
+## Descritivo simples — MLT.M01 Módulo Habitacional 20 pés Amplo — 3 × 6 m
+
+Módulo habitacional metálico pré-fabricado, medindo 3,00 × 6,00 m, com área nominal de 18 m², estrutura metálica com pintura PU, fechamento em painéis termoisolantes PIR de 40 mm, forro em painéis PIR de 32 mm, piso em painel Wall de 30 mm revestido em vinílico, cobertura em telha de fibra, 01 porta de 800 × 2100 mm, 02 janelas de 900 × 1200 mm, 01 janela para ar-condicionado de 410 × 690 mm e instalação elétrica composta por quadro de distribuição, disjuntores, 03 luminárias LED de 36 W e 04 tomadas, sendo 03 de 10 A e 01 de 20 A.
+
+Escopo: modelo individual referencial M01-3X6; não inclui fornecimento de aparelho de ar-condicionado, acoplamento ou adequações de SO. Área nominal, não área útil; altura útil/externa e compatibilidade da cobertura dependem de validação de engenharia. Descritivo não libera BOM/MRP/produção e não altera quantitativos, custos ou status. Destino: public.modelos.descricao, codigo M01-3X6.
