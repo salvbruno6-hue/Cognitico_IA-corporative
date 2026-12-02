@@ -139,3 +139,38 @@ Lista hierárquica referencial por unidade: estrutura 22 registros, montagem 29 
 - MO001 gás MIG 1 m³ R$ 167,65; MO002 arame MIG 5 kg R$ 105,00; MO003 insumos de soldagem 1 vb R$ 18,87; MO-EST-CD corte/dobra R$ 152,63; MO-EST-SP solda/preparação/furação R$ 827,46; EMP13 parafuso 6,3×50 1 un R$ 0,17; EMP28 parafuso telha 30 un R$ 6,90; PIN024 redutor 2 L R$ 30,00. Total histórico adicional potencial R$ 1.308,68, não aplicado. MO001/002 têm códigos ERP informados na tabela mas nulos na Lista-Mãe; PIN024 Lista-Mãe R$ 3.100/L e descrição embalagem 200 kg vs R$ 15/L na tabela: GAP de unidade/embalagem. Verificar absorção nos componentes/custos de processo e dimensionamento antes de adicionar. Não duplicar operações existentes.
 - ELE122 R$ 1,68 no anexo e zero na Lista-Mãe; ELE151 zero. Não considerar custo nulo como confirmado. M30 Lista-Mãe R$ 16/m versus referência 19,63/peça de 2,65 m: GAP de unidade/preço. MON005 cadastro 1130×2310 mm vs memória 1130×2870 mm, conferir fornecedor, área e tributos; 5 placas na memória cobrem apenas 16,2155 m² nominais. Piso Wall 5 peças e telha 18 m² exigem plano de corte/cobertura.
 - Fixadores, espessuras, alturas e soldagem dependem de projeto; revisar códigos, unidade, vínculo único à Lista-Mãe, preços, fatores de perda e corte. Nenhum dos 92 registros referenciais tem lista_mae_id preenchido. mt_versoes_bom e mt_bom_itens são o destino operacional canônico; mt_bom_itens exige lista_mae_id não nulo. Não criar BOM operacional parcial nem ativar kits/modelo sem reconciliação e validação engenharia/PCP. Estado: BOM_REFERENCIAL_R01, NÃO LIBERADA MRP/COMPRAS. Não criar tabela/view paralela nem duplicar a composição existente.
+
+
+## BOM referencial R02 — composição por etapas industriais — 02/12/2026
+
+Decisão do Analista: refazer a lista por etapa de mão de obra seguindo o M01 2,44 × 6 m e salvar nas tabelas relacionadas aos módulos. A R02 mantém os 92 registros R01 e inclui os oito complementos descritos abaixo como provisões explícitas. Fonte dimensional: M01-3X6 R01; não transferir abatimentos da SO para a base. Valores históricos, não custo homologado. Preservar R01 nesta fonte e snapshot da composição na memória 172 antes de atualizar os quatro kits existentes; não criar modelo, kit ou tabela paralela.
+
+| Fase | Grupo/centro | Material e perdas | M.O. | Total R$ |
+|---|---|---:|---:|---:|
+| 01 — Corte e dobra | Estrutura | 6102,44 | 152,63 | 6255,07 |
+| 02 — Soldagem e preparação | Soldagem | 291,52 | 827,46 | 1118,98 |
+| 03 — Montagem estrutural | Estrutura | 76,80 | 110,33 | 187,13 |
+| 04 — Pintura | Pintura | 459,00 | 127,94 | 586,94 |
+| 05 — Fechamento e acabamento | Montagem | 18124,27 | 165,49 | 18289,76 |
+| 06 — Cobertura e drenagem | Cobertura | 2168,72 | GAP | 2168,72 |
+| 07 — Instalação elétrica | Elétrica | 879,49 | 127,94 | 1007,43 |
+| Total conhecido | | 28102,24 | 1511,79 | 29614,03 |
+
+### Inclusões R02 (quantidade por módulo; preços referenciais, sem duplicação de custo comprovado)
+| Kit existente | Fase | COD_ITEM | COD_PRODUT | Descrição | UN | Qtd | Unitário | Total |
+|---|---|---|---|---|---|---:|---:|---:|
+| EST | 01 | MO-EST-CD | — | M.O. corte e dobra | VB | 1 | 152,63 | 152,63 |
+| EST | 02 | MO001 | — | Gás de proteção MIG | m³ | 1 | 167,65 | 167,65 |
+| EST | 02 | MO002 | — | Arame MIG ER70S-6 | kg | 5 | 21,00 | 105,00 |
+| EST | 02 | MO003 | — | Insumos de soldagem | VB | 1 | 18,87 | 18,87 |
+| EST | 02 | MO-EST-SP | — | M.O. solda, preparação e furação | VB | 1 | 827,46 | 827,46 |
+| MONT | 04 | PIN024 | 2400300008 | Redutor acabamento | L | 2 | 15,00 | 30,00 |
+| MONT | 05 | EMP13 | 3500800024 | Parafuso Philips 6,3 × 50 mm | UN | 1 | 0,17 | 0,17 |
+| MONT | 06 | EMP28 | 3500800058 | Parafuso telha 1/4 × 1" | UN | 30 | 0,23 | 6,90 |
+
+Total adicional R$ 1.308,68. R02: 100 registros (84 materiais/componentes, 10 perdas, 6 operações com custo), R$ 29.614,03/un e R$ 118.456,12/4 un, antes de GAPs. Kit EST 27 linhas R$ 6.468,82; MONT 32 linhas R$ 21.232,55; ELE 31 linhas R$ 1.007,43; PERDA 10 linhas R$ 905,23. Atribuir fase e centro_custo aos registros existentes sem duplicá-los. MONT: ordens R01 14,25 → 03; 3,4,23,28,29 → 04; 5,24,27 → 06; demais → 05. EST e PERDA existentes → 01; ELE → 07. Manter ordem original por kit; ordenação humana por fase, ordem. Corrigir interpretação de PIN003 para 0,9 lata de 900 ml; PIN004 R$107,98/5000 ml = R$0,021596/ml, parcial R$11,88 preservado; PIN050 unidade lata. ELE137 COD_PRODUT 3300200019 confirmado na Lista-Mãe e kit; RFLI02 R$48,96/peça. Nenhum custo histórico alterado. A descrição de fase não constitui aprovação de produtividade.
+
+### Memória de M.O. e bloqueios
+- Corte/dobra: 138 min profissional + 188 min ajudante por referência 20 pés; diárias R$275,82 e R$235,92/540 min; R$152,63 conforme view de resumo (arredondamento de etapas). Soldagem: Lista-Mãe R$827,46, provisão adotada; view atual R$551,64 = teto 137,91 + fundo 137,91 + preparação 275,82 (2 profissionais por operação, 4 tetos/4 fundos/2 módulos por jornada), produtividade atualizada 23/11/2026; não somar os dois cenários. Montagem estrutura 4 profissionais/10 estruturas R$110,33; pintura R$127,94 (referência sem detalhamento de equipe confirmado); fechamento 6 profissionais/10 módulos R$165,49 (Lista-Mãe 55,16 divergente); elétrica 1 profissional + 1 ajudante/4 módulos R$127,94. Jornada 9 h. Produtividade 3×6 não homologada.
+- Cobertura/drenagem: M.O. não individualizada, verificar absorção nas operações existentes; GAP, não zero. Inspeção e testes finais: GAP. Custos extras incorporados referencialmente a pedido do Analista, não confirmação de ausência de sobreposição; validar consumos, fixadores, corte, piso Wall, PIR32, telha, M30, PIN024 e códigos elétricos antes de homologar. Não usar valores zerados como custo confirmado.
+- Persistência: atualizar apenas kits e kit_itens inativos vinculados ao modelo M01-3X6, versão dos kits/itens R02; preservar IDs existentes, versão cadastral do modelo e valor_total do modelo (não atribuir custo referencial a preço de venda). Não ativar registros, não alterar Lista-Mãe, M01 padrão, mt_versoes_bom ou mt_bom_itens. Vinculação inequívoca à Lista-Mãe e aprovação Engenharia/PCP continuam como gate. Estado R02 REFERENCIAL NÃO LIBERADA.
