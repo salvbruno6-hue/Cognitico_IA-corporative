@@ -200,3 +200,15 @@ O gate `public.vw_elo_m01_bom_controle` passa a exigir: 6 linhas de M.O., 6 cód
 GAPs de origem preservados, sem dupla soma: `MO-EST-SP` permanece R$827,46 na BOM enquanto a tabela operacional de solda/preparação calcula R$551,64 após a produtividade atualizada em 23/11/2026; os dois cenários não podem ser somados. `MO-M01-MONT-FECH` vale R$165,49 na BOM/kit, enquanto a Lista-Mãe ainda contém R$55,16; essa divergência cadastral precisa de reconciliação própria e não altera o valor BOM validado.
 
 As finalidades corretas são: `MO-EST-CD` = corte e dobra; `MO-EST-ELE` = instalações elétricas completas; `MO-EST-SP` = solda + preparação/furação. As descrições/finalidades trocadas em apresentações anteriores são erro de classificação textual, não custos adicionais.
+
+
+## Lista-Mãe — cadastro integral dos códigos da BOM (03/12/2026)
+
+**Decisão do Analista:** todos os 89 itens do read-model `vw_elo_m01_bom_reconciliada` devem possuir uma correspondência única na `public.lista_mae`, com `cod_item`, `aplicacao`, `modelos_aplicaveis`, `curva` e `obrigatoriedade`. O valor BOM permanece **R$26.818,15**; cadastrar uma peça **não cria custo adicional**.
+
+**Resultado operacional:** 89/89 códigos da BOM conciliados à Lista-Mãe, zero duplicidades de `cod_item`, zero valores obrigatórios nulos. São 55 curvas A/B/C documentadas, 6 operações de M.O. com `NAO_APLICAVEL` e 28 entradas com `PENDENTE_ABC` (não classificar artificialmente). Operações e peças fabricadas preservam seu próprio `cod_item` e **não reutilizam `cod_produt` da matéria-prima**, impedindo compras repetidas. `PEND-M01-018` é alias não comprável de `MON005`. A porta usa o `cod_item` preexistente `PEND-M01-028` vinculado por FK, mas **há GAP de equivalência técnica**: Salomão 800x2100 na BOM x PIR 800x2100 na Lista-Mãe; não confirmar equivalência sem evidência técnica.
+
+A classificação `O` para itens padrão sem metadados anteriores indica presença no M01 BOM, não autorização de requisição duplicada; `P` e `PADRAO` preexistentes foram preservados. Preços e unidades anteriores da Lista-Mãe não foram sobrescritos, pois conversões por kg/m²/peça têm identidade própria. A BOM é autoridade do custo consolidado do modelo, não uma lista de compras bruta.
+
+**Migration:** `20261203162131_m01_lista_mae_completude_codigo_aplicabilidade_curva_obrig_20261203.sql`.
+**Regressão:** `supabase/tests/m01_lista_mae_bom_completude.sql`.
