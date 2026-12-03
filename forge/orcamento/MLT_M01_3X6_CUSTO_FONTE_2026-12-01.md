@@ -223,3 +223,12 @@ A classificação `O` para itens padrão sem metadados anteriores indica presen�
 **SO 256.26:** 3 M01 = **R$80.557,77** (anterior R$80.454,45); 20 painéis internos abatidos × R$491,46 = **R$9.829,20** (anterior R$9.780,00). Cenário parcial da SO com retiradas indicadas = **R$59.844,25**; continua **NÃO HOMOLOGADO**: seis janelas padrão ainda referenciadas pelo preço completo e não apenas kit de alumínio, quarto kit de janela AC não reconciliado, tributação/frete de MON004 sem confirmação.
 
 **Evidência e governança:** migração `20261203171704_m01_mon004_valor_placa_lista_mae_20261203.sql`; teste `supabase/tests/m01_lista_mae_bom_completude.sql`. Alteração apenas na fonte canônica da BOM e seus valores derivados; não cria nova autoridade, não altera preço por m² da Lista-Mãe, nem presume tributos.
+
+
+## Atualização adicional PIR 32 mm — 03/12/2026
+
+Após revisão MON004 40 mm, o painel PIR 32 mm da BOM MLT.M01 (alias **PEND-M01-018**, cinco placas) foi reconciliado com o mestre de compra **MON005**, COD_PRODUT 3200600295. Dimensão 1,13 × 2,31 m = **2,6103 m²/placa**; Lista-Mãe **R$144,00/m²**; preço convertido **R$375,88/placa** (antes R$372,93). Cinco placas = **R$1.879,40** (antes R$1.864,65), incremento **R$14,75/módulo**. A linha alias não é nova compra; não adicionar MON005 uma segunda vez à BOM.
+
+**BOM padrão MLT.M01 após PIR 40 mm e PIR 32 mm corrigidos:** **89 itens**, **R$26.867,34 por módulo**; 6 linhas M.O. **R$1.511,79**. 3 módulos SO 256.26: **R$80.602,02**. Os 20 painéis internos de PIR 40 mm continuam abatidos por R$9.829,20, sem abater PIR 32 mm do forro. Cenário SO 256.26 **R$59.888,50**, provisório devido a GAP da composição só de alumínio das seis janelas padrão e vínculo do quarto kit AC. Condição fiscal de ambos os painéis não comprovada.
+
+Migração incremental **20261203172400_m01_pir32_valor_placa_mon005_20261203.sql**; teste **supabase/tests/m01_lista_mae_bom_completude.sql** com novo total. Valores históricos anteriores nesta fonte são snapshots e não devem substituir a BOM vigente. Alteração específica de MLT.M01; não modifica variante 3×6.
