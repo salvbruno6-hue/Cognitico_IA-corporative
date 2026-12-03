@@ -253,3 +253,19 @@ Após PIR 40 mm e PIR 32 mm, foram auditadas as 89 linhas do MLT.M01 contra a Li
 **Itens ainda não substituídos automaticamente:** PIN024 (preço recipiente de 200 kg versus consumo em litros; densidade não comprovada); MON002 (m² versus placa e geometria da placa); MON003 (R$280,05/caixa de 4,89 m² já convertido aproximadamente para R$57,27/m²); PIN004 (R$107,98 por lata de 5 L já convertido a R$0,021596/mL); VED014 (R$345,70 por 25 kg já convertido a R$13,828/kg); FIX038 (conjunto com porca/arruela versus peça isolada); VED006 (espuma vedação de telha versus spray expansivo 500mL); ELE025 (R$216,26 cadastrado frente a R$15,00 no kit, variação anômala); ELE027, ELE078, ELE085, ELE122 (zeros/identidade técnica em aberto); MO-M01-MONT-FECH (memória de M.O. distinta); EMP31 (arredondamento subcentésimo por m², sem mudança de base); MON004 (convertido para placa pela revisão anterior). **Não substituir um conjunto pelo preço de um componente, nem preço zero por ausência de cotação.**
 
 Fonte: Supabase `vw_elo_m01_bom_reconciliada`, `lista_mae`, `kit_itens`. Migração **20261203174000_m01_precos_diretos_lista_mae_7_itens_20261203.sql**. Teste de regressão da Lista-Mãe `supabase/tests/m01_lista_mae_bom_completude.sql`. Condição de impostos/frete permanece GAP fiscal.
+
+
+## Regra do Analista — manter o maior preço comparável na Lista-Mãe (03/12/2026)
+
+**Critério governado:** quando o mesmo componente, unidade e escopo têm dois preços documentados, manter no mestre o **maior preço**. Não comparar custo de conjunto montado com preço de parafuso avulso, embalagem com consumo em unidades diferentes, nem transferir valor de equipamento 1P para cadastro 3P. Ausência de cotação/tributos não autoriza arbitragem. A regra não significa que preço maior esteja validado fiscalmente.
+
+| Código | Lista-Mãe antes | Referência maior existente na BOM/Memória | Lista-Mãe após | BOM após |
+|---|---:|---:|---:|---:|
+| ACT01 (kg) | R$45,07 | R$48,70 (valor histórico da BOM antes PR #1272) | R$48,70 | R$48,70 |
+| ELE027 (pç) | R$0,00 (lacuna cadastral) | R$15,00 na BOM, mesmo código/SKU | R$15,00 | R$15,00 |
+| ELE122 (pç) | R$0,00 (lacuna cadastral) | R$1,68 na BOM, mesmo código/SKU | R$1,68 | R$1,68 |
+| MO-M01-MONT-FECH (un) | R$55,16 | R$165,49 na BOM; memória: 6 × R$275,82 ÷ 10 = R$165,49 | R$165,49 | R$165,49 |
+
+**BOM canônica revisada:** R$26.916,47 por M01 (+R$3,63 face a R$26.912,84), **89 linhas**, M.O. (6 códigos) **R$1.511,79**, sem linha ou compra duplicada. Três M01 SO 256.26 = **R$80.749,41**; cenário preliminar com retiradas = **R$60.035,89** (não homologado).
+
+**GAPs não promovidos:** ELE078 sem identidade mestre SKU homologada; ELE085 (1P x 3P) incompatível; FIX038 kit parafuso+porca+arruela versus apenas parafuso; MON002 e embalagens requerem conversão; preços fiscais/frete ainda sem comprovação. Histórico ACT01 R$45,07 permanece nas migrations anteriores como evidência, mas não é mais o preço vigente do mestre. Migração: `20261203174800_m01_lista_mae_maior_valor_comparavel_20261203.sql`. Gate e testes atualizados.
