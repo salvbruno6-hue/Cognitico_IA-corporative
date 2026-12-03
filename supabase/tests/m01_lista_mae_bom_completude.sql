@@ -38,13 +38,16 @@ begin
   from public.lista_mae lm
   where lm.cod_item='PEND-M01-018' and
    (lm.cod_produt is not null or lm.aplicacao not ilike '%MON005%');
+  if (select count(*) from public.lista_mae where cod_item='PEND-M01-018' and ativo) <> 1 then
+    raise exception 'GAP_M01_ALIAS_PIR32_AUSENTE';
+  end if;
   select count(*) into n_porta_errada
   from public.vw_elo_m01_bom_reconciliada v
   where v.descricao ilike '%PORTA SALOM%' and v.cod_item is distinct from 'PEND-M01-028';
 
   if n_bom<>89 or n_correspondentes<>89 or n_sem_metadados<>0 or n_curva_invalida<>0
      or n_cod_duplicado<>0 or n_produto_duplicado<>0
-     or n_fabricados_errados<>0 or n_alias_errado<>1 or n_porta_errada<>0
+     or n_fabricados_errados<>0 or n_alias_errado<>0 or n_porta_errada<>0
      or valor<>26818.15 then
     raise exception 'GAP_M01_LISTA_MAE: BOM %, vinculados %, sem meta %, curva invalida %, cod dup %, prod dup %, fabricados %, alias %, porta %, total %',
       n_bom,n_correspondentes,n_sem_metadados,n_curva_invalida,n_cod_duplicado,
