@@ -232,3 +232,24 @@ Após revisão MON004 40 mm, o painel PIR 32 mm da BOM MLT.M01 (alias **PEND-M01
 **BOM padrão MLT.M01 após PIR 40 mm e PIR 32 mm corrigidos:** **89 itens**, **R$26.867,34 por módulo**; 6 linhas M.O. **R$1.511,79**. 3 módulos SO 256.26: **R$80.602,02**. Os 20 painéis internos de PIR 40 mm continuam abatidos por R$9.829,20, sem abater PIR 32 mm do forro. Cenário SO 256.26 **R$59.888,50**, provisório devido a GAP da composição só de alumínio das seis janelas padrão e vínculo do quarto kit AC. Condição fiscal de ambos os painéis não comprovada.
 
 Migração incremental **20261203172400_m01_pir32_valor_placa_mon005_20261203.sql**; teste **supabase/tests/m01_lista_mae_bom_completude.sql** com novo total. Valores históricos anteriores nesta fonte são snapshots e não devem substituir a BOM vigente. Alteração específica de MLT.M01; não modifica variante 3×6.
+
+
+## Reconciliação parcial dos demais itens da Lista-Mãe — 03/12/2026
+
+Após PIR 40 mm e PIR 32 mm, foram auditadas as 89 linhas do MLT.M01 contra a Lista-Mãe. **Sete itens** com correspondência de código, identidade de produto e unidade foram atualizados diretamente (sem nova linha nem somar o KIT-M01 operacional):
+
+| Código | Qtde M01 | Preço BOM anterior | Preço mestre | Variação por M01 |
+|---|---:|---:|---:|---:|
+| ACT01 | 1 kg | R$48,70 | R$45,07 | -R$3,63 |
+| FIX033 | 60 pç | R$0,05 | R$0,08 | +R$1,80 |
+| ELE051 | 21 m | R$2,01 | R$2,43 | +R$8,82 |
+| ELE052 | 51 m | R$2,01 | R$2,43 | +R$21,42 |
+| ELE053 | 30 m | R$2,01 | R$2,43 | +R$12,60 |
+| ELE131 | 3 pç | R$4,00 | R$4,85 | +R$2,55 |
+| ELE132 | 1 pç | R$4,21 | R$6,15 | +R$1,94 |
+
+**Impacto:** R$45,50 por módulo. **BOM padrão vigente:** 89 linhas, **R$26.912,84 por M01**, M.O. 6 linhas **R$1.511,79** preservada. **Grupos:** estrutura R$6.842,73; montagem/fechamento R$19.034,94; elétrica R$1.035,17. Três módulos SO 256.26: **R$80.738,52** antes dos abatimentos. Cenário parcial das retiradas anteriormente indicadas: **R$60.025,00** (não preço final e não homologado por GAPs das esquadrias).
+
+**Itens ainda não substituídos automaticamente:** PIN024 (preço recipiente de 200 kg versus consumo em litros; densidade não comprovada); MON002 (m² versus placa e geometria da placa); MON003 (R$280,05/caixa de 4,89 m² já convertido aproximadamente para R$57,27/m²); PIN004 (R$107,98 por lata de 5 L já convertido a R$0,021596/mL); VED014 (R$345,70 por 25 kg já convertido a R$13,828/kg); FIX038 (conjunto com porca/arruela versus peça isolada); VED006 (espuma vedação de telha versus spray expansivo 500mL); ELE025 (R$216,26 cadastrado frente a R$15,00 no kit, variação anômala); ELE027, ELE078, ELE085, ELE122 (zeros/identidade técnica em aberto); MO-M01-MONT-FECH (memória de M.O. distinta); EMP31 (arredondamento subcentésimo por m², sem mudança de base); MON004 (convertido para placa pela revisão anterior). **Não substituir um conjunto pelo preço de um componente, nem preço zero por ausência de cotação.**
+
+Fonte: Supabase `vw_elo_m01_bom_reconciliada`, `lista_mae`, `kit_itens`. Migração **20261203174000_m01_precos_diretos_lista_mae_7_itens_20261203.sql**. Teste de regressão da Lista-Mãe `supabase/tests/m01_lista_mae_bom_completude.sql`. Condição de impostos/frete permanece GAP fiscal.
