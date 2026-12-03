@@ -187,3 +187,16 @@ Total adicional R$ 1.308,68. R02: 100 registros (84 materiais/componentes, 10 pe
 - Corte/dobra: 138 min profissional + 188 min ajudante por referência 20 pés; diárias R$275,82 e R$235,92/540 min; R$152,63 conforme view de resumo (arredondamento de etapas). Soldagem: Lista-Mãe R$827,46, provisão adotada; view atual R$551,64 = teto 137,91 + fundo 137,91 + preparação 275,82 (2 profissionais por operação, 4 tetos/4 fundos/2 módulos por jornada), produtividade atualizada 23/11/2026; não somar os dois cenários. Montagem estrutura 4 profissionais/10 estruturas R$110,33; pintura R$127,94 (referência sem detalhamento de equipe confirmado); fechamento 6 profissionais/10 módulos R$165,49 (Lista-Mãe 55,16 divergente); elétrica 1 profissional + 1 ajudante/4 módulos R$127,94. Jornada 9 h. Produtividade 3×6 não homologada.
 - Cobertura/drenagem: M.O. não individualizada, verificar absorção nas operações existentes; GAP, não zero. Inspeção e testes finais: GAP. Custos extras incorporados referencialmente a pedido do Analista, não confirmação de ausência de sobreposição; validar consumos, fixadores, corte, piso Wall, PIR32, telha, M30, PIN024 e códigos elétricos antes de homologar. Não usar valores zerados como custo confirmado.
 - Persistência: atualizar apenas kits e kit_itens inativos vinculados ao modelo M01-3X6, versão dos kits/itens R02; preservar IDs existentes, versão cadastral do modelo e valor_total do modelo (não atribuir custo referencial a preço de venda). Não ativar registros, não alterar Lista-Mãe, M01 padrão, mt_versoes_bom ou mt_bom_itens. Vinculação inequívoca à Lista-Mãe e aprovação Engenharia/PCP continuam como gate. Estado R02 REFERENCIAL NÃO LIBERADA.
+
+
+## Gate de mão de obra da Lista BOM padrão — 03/12/2026
+
+Correção de interpretação validada pelo Analista: a Lista BOM é o consolidado de todos os custos do MLT.M01 padrão. A presença de um custo em uma tabela-fonte e novamente na Lista BOM **não é duplicidade**; duplicidade ocorre somente quando o mesmo custo/código é contabilizado mais de uma vez dentro da BOM consolidada.
+
+A BOM padrão deve conter exatamente uma ocorrência de cada operação: `MO-EST-CD = R$152,63`, `MO-EST-ELE = R$127,94`, `MO-EST-MONT = R$110,33`, `MO-EST-PINT = R$127,94`, `MO-EST-SP = R$827,46` e `MO-M01-MONT-FECH = R$165,49`. Total de M.O. esperado: **R$1.511,79**.
+
+O gate `public.vw_elo_m01_bom_controle` passa a exigir: 6 linhas de M.O., 6 códigos distintos, zero códigos duplicados e total de R$1.511,79. Estado verificado em 03/12/2026: `ALINHADO`.
+
+GAPs de origem preservados, sem dupla soma: `MO-EST-SP` permanece R$827,46 na BOM enquanto a tabela operacional de solda/preparação calcula R$551,64 após a produtividade atualizada em 23/11/2026; os dois cenários não podem ser somados. `MO-M01-MONT-FECH` vale R$165,49 na BOM/kit, enquanto a Lista-Mãe ainda contém R$55,16; essa divergência cadastral precisa de reconciliação própria e não altera o valor BOM validado.
+
+As finalidades corretas são: `MO-EST-CD` = corte e dobra; `MO-EST-ELE` = instalações elétricas completas; `MO-EST-SP` = solda + preparação/furação. As descrições/finalidades trocadas em apresentações anteriores são erro de classificação textual, não custos adicionais.
