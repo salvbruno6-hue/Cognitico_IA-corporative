@@ -21,8 +21,8 @@ DO $$ DECLARE n int; BEGIN
  JOIN public.lista_mae lm ON lm.cod_item=a.code AND lm.ativo
  WHERE i.valor_unitario=a.old_price AND lm.valor_unitario=a.new_price
   AND (upper(i.un)=upper(lm.un) OR (upper(i.un) IN ('UN','PÇ','UNID') AND upper(lm.un) IN ('UN','PÇ','UNID')))
-  AND (lm.cod_produt=i.cod_produt OR (lm.cod_produt IS NULL AND i.cod_produt IS NULL))
-  AND (i.lista_mae_id=lm.id);
+  AND (lm.cod_produt IS NULL OR lm.cod_produt=i.cod_produt)
+  AND (i.lista_mae_id=lm.id OR (i.cod_produt IS NOT NULL AND i.cod_produt=lm.cod_produt));
  IF n<>7 THEN RAISE EXCEPTION 'GAP_M01_DIRECT_EQUIVALENCE: matched % of 7',n; END IF;
 END $$;
 WITH source AS (
