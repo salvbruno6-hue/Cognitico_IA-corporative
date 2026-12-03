@@ -1,5 +1,18 @@
 # Forge — M01 3×6 m — SO 255.26
 
+## Reconciliação canônica do M01 padrão — 03/12/2026
+
+**Decisão expressa do Analista:** para o **MLT.M01 padrão**, a Lista BOM validada em 03/12/2026 é a autoridade de composição e custo. Ela possui **89 linhas** e total de **R$ 26.818,15 por módulo**. Tabelas auxiliares não podem concorrer com esse total: devem corresponder a subconjuntos/fontes da BOM, sem dupla soma.
+
+Estrutura organizada do read-model: **Estrutura/Fabricação = 34 linhas, R$ 6.842,73; Montagem/Fechamento = 24 linhas, R$ 18.987,58; Elétrica = 31 linhas, R$ 987,84; total = R$ 26.818,15**. A view `public.vw_elo_m01_bom_reconciliada` consolida essas fontes e `public.vw_elo_m01_bom_controle` exige 89 linhas e R$ 26.818,15. O campo `public.modelos.valor_total` do M01 deve corresponder a esse total.
+
+**Fronteiras:** `KIT-M01` é agregador legado/operacional e não deve ser somado ao `KIT-MONTAGEM-M01`; `KIT-MONTAGEM-M01` é apenas montagem/fechamento; a elétrica é lida pelo subconjunto elétrico e sua M.O.; `estrutura_metalica_20_componentes` representa peças fabricadas; `vw_estrutura_modular_20_completa` é uma **variação/composição estrutural 20 pés sem paredes e esquadrias** e não substitui a BOM completa do M01. Peças fabricadas não devem ser cadastradas como compras apenas para satisfazer `mt_bom_itens`.
+
+As composições R01/R02 de M01-3X6 abaixo permanecem como **histórico/variante de estudo**. Seus totais de R$ 28.305,35 e R$ 29.614,03 **não são o custo do M01 padrão** e não podem substituir a Lista BOM validada. Abatimentos ou customizações de uma SO também não alteram a BOM padrão; são tratados na composição da SO.
+
+**Rastreabilidade:** migration Supabase `20261203152545_reconcilia_m01_lista_bom_20261203`; fonte operacional validada pelo Analista; nenhuma promoção ao Core.
+
+
 Referência orçamentária de 2026-12-01. Área nominal 18 m². Variante M01-3X6 separada do M01 padrão, não liberada para BOM, MRP ou compras. Fonte: tabelas do Analista e elétrica padrão Supabase. Estrutura reutilizável após validação de compatibilidade.
 
 ## Estrutura metálica
