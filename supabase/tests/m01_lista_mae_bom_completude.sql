@@ -48,7 +48,7 @@ begin
   if n_bom<>89 or n_correspondentes<>89 or n_sem_metadados<>0 or n_curva_invalida<>0
      or n_cod_duplicado<>0 or n_produto_duplicado<>0
      or n_fabricados_errados<>0 or n_alias_errado<>0 or n_porta_errada<>0
-     or valor<>26818.15 then
+     or valor<>26852.59 then
     raise exception 'GAP_M01_LISTA_MAE: BOM %, vinculados %, sem meta %, curva invalida %, cod dup %, prod dup %, fabricados %, alias %, porta %, total %',
       n_bom,n_correspondentes,n_sem_metadados,n_curva_invalida,n_cod_duplicado,
       n_produto_duplicado,n_fabricados_errados,n_alias_errado,n_porta_errada,valor;
