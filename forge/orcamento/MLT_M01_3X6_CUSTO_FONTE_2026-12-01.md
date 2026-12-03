@@ -212,3 +212,14 @@ A classificação `O` para itens padrão sem metadados anteriores indica presen�
 
 **Migration:** `20261203162131_m01_lista_mae_completude_codigo_aplicabilidade_curva_obrig_20261203.sql`.
 **Regressão:** `supabase/tests/m01_lista_mae_bom_completude.sql`.
+
+
+## Revisão canônica de preço MON004 — 03/12/2026
+
+**Decisão do Analista:** atualizar a Lista BOM padrão integral MLT.M01 a partir do preço cadastrado na Lista-Mãe de **MON004** (PIR AP 40 mm; COD_PRODUT **3200600105**). Medida exata de uma placa: **1,13 × 2,65 = 2,9945 m²**. Preço Lista-Mãe **R$164,12/m²**. Valor convertido e arredondado à placa: **R$491,46/un** (anterior **R$489,00/un**, calculado com R$163/m² × 3,00m²). O kit fonte canônico **KIT-MONTAGEM-M01** contém **14 placas**, cujo subtotal foi atualizado de **R$6.846,00** para **R$6.880,44** (+R$34,44).
+
+**BOM completa:** 89 linhas, **R$26.852,59/módulo** (+R$34,44), M.O. 6 operações **R$1.511,79** inalteradas. `public.modelos` M01 e `public.vw_elo_m01_bom_controle` sincronizados; status `ALINHADO`. `KIT-M01` legado e variante inativa `KIT-M01-3X6-MONT` não são fontes da BOM padrão e não foram atualizados: não somar em duplicidade nem atualizar variantes silenciosamente. Referências antigas de R$26.818,15 neste documento são **histórico até esta revisão**, não valores vigentes.
+
+**SO 256.26:** 3 M01 = **R$80.557,77** (anterior R$80.454,45); 20 painéis internos abatidos × R$491,46 = **R$9.829,20** (anterior R$9.780,00). Cenário parcial da SO com retiradas indicadas = **R$59.844,25**; continua **NÃO HOMOLOGADO**: seis janelas padrão ainda referenciadas pelo preço completo e não apenas kit de alumínio, quarto kit de janela AC não reconciliado, tributação/frete de MON004 sem confirmação.
+
+**Evidência e governança:** migração `20261203171704_m01_mon004_valor_placa_lista_mae_20261203.sql`; teste `supabase/tests/m01_lista_mae_bom_completude.sql`. Alteração apenas na fonte canônica da BOM e seus valores derivados; não cria nova autoridade, não altera preço por m² da Lista-Mãe, nem presume tributos.
