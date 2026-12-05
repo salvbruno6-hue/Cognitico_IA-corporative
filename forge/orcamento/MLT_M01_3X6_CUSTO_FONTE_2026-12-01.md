@@ -1,3 +1,28 @@
+# Leitura canônica atual — M01 padrão (05/12/2026)
+
+**Decisão do Analista:** o custo-base integral do **M01 padrão** é **R$ 25.628,08**, reconciliado em `public.vw_elo_m01_bom_reconciliada`, com **89 linhas**. A versão de 03/12/2026 abaixo é **histórico** e não substitui o estado atual. Toda consulta a kit, BOM e modelo deve identificar o **escopo** do preço antes de comparar, somar ou responder.
+
+| Grupo canônico | Linhas na BOM | Custo (R$) | Fonte |
+|---|---:|---:|---|
+| Estrutura/fabricação | 34 | 6.842,73 | componentes estruturais, insumos, perdas e M.O. |
+| Montagem/fechamento | 24 | 17.750,18 | `KIT-MONTAGEM-M01` / `vw_kit_montagem_m01_completo` |
+| Elétrica | 31 | 1.035,17 | materiais e M.O. elétricos |
+| **Total M01 padrão** | **89** | **25.628,08** | `vw_elo_m01_bom_reconciliada` |
+
+**Contratos de leitura persistidos:**
+- `public.modelos` (`codigo='M01'`): `valor_total=25628.08`.
+- `public.vw_elo_m01_bom_controle`: 89 linhas; `total=total_esperado=25628.08`; mão de obra 6 linhas, R$ 1.511,79; `status='ALINHADO'` e `status_mao_obra='ALINHADO'`.
+- `public.vw_kit_montagem_m01_completo`: preserva 24 linhas e R$ 17.750,18 **somente montagem/fechamento**, com campos adicionais `custo_total_bom_m01=25628.08`, `custo_total_kit_montagem=17750.18`, `escopo_da_view='SUBCONJUNTO_MONTAGEM_FECHAMENTO'` e `regra_totalizacao`.
+- `public.vw_elo_modelo_kit_bom_consolidado`: retorna `m01_custo_bom_integral`, `m01_subtotal_montagem` apenas para o kit de montagem, `m01_escopo_custo` e `m01_total_repetido_nao_somar`; esses totais são metadados repetidos por linha, **não agregá-los via SUM**.
+- `KIT-M01` = agregador **legado** com linhas sobrepostas, não constitui custo completo e **não pode ser somado** ao `KIT-MONTAGEM-M01`.
+- `public.vw_kit_montagem_m01_completo_legacy` = leitura histórica do **mesmo** subconjunto (R$ 17.750,18), não uma fonte somável adicional.
+
+**Esquadrias por M01, sem painel PIR duplicado:** 2 janelas padrão 800×1200 mm × R$ 962,45; 1 janela de ar 410×690 mm × R$ 588,24; 1 porta 800×2100 mm × R$ 960,00. Cada linha é **esquadria base + abertura de vão + M.O. de confecção**. As 14 placas `MON004` × R$ 491,46 (R$ 6.880,44) são independentes. `MO-M01-MONT-FECH` R$ 165,49 é **instalação das esquadrias prontas no módulo junto com paredes/piso**, etapa diferente da confecção. Para detalhe por esquadria, usar campos `custo_esquadria_base`, `custo_abertura_vao`, `custo_confeccao`, `fonte_memoria_composicao` e `status_memoria_composicao` da view de montagem.
+
+**Restrições de governança:** os EXCs 045/046 permanecem inativos como referência de composição; cadastros históricos `PEND-M01` de painéis-janelas completos não substituem os preços atuais de esquadria da BOM; conferência do ERP ESQ004 ainda pendente. O custo **SO 256.26 acoplado** não é igual ao custo-base padrão M01: seus abatimentos, novas esquadrias e união dos módulos são tratados à parte. Não promover cenários parciais como preço fechado.
+
+---
+
 # Forge — M01 3×6 m — SO 255.26
 
 ## Reconciliação canônica do M01 padrão — 03/12/2026
