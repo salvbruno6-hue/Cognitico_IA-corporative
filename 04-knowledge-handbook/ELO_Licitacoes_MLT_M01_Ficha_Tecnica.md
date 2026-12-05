@@ -43,7 +43,7 @@ Para o MLT.M01, a área útil deve ser tratada como **13,62 m²**, conforme regr
 | Item | Quantidade / dimensão |
 |---|---|
 | Porta de acesso | 01 unidade — 800 × 2100 mm — painel PIR |
-| Janelas | 02 unidades — correr, alumínio anodizado, com grade metálica externa |
+| Janelas | 02 unidades — correr, alumínio branco, 800 × 1200 mm, vidro 4 mm, com grade metálica externa (ESQ004; revisão do Analista de 05/12/2026) |
 | Abertura para ar-condicionado de janela | 01 unidade — 410 × 690 mm |
 
 A abertura de 410 × 690 mm é infraestrutura para equipamento de janela. O equipamento de ar-condicionado não deve ser considerado padrão salvo se expressamente previsto na composição/orçamento do modelo.
