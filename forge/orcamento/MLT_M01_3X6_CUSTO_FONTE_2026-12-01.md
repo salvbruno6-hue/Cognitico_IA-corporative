@@ -269,3 +269,20 @@ Fonte: Supabase `vw_elo_m01_bom_reconciliada`, `lista_mae`, `kit_itens`. Migraç
 **BOM canônica revisada:** R$26.916,47 por M01 (+R$3,63 face a R$26.912,84), **89 linhas**, M.O. (6 códigos) **R$1.511,79**, sem linha ou compra duplicada. Três M01 SO 256.26 = **R$80.749,41**; cenário preliminar com retiradas = **R$60.035,89** (não homologado).
 
 **GAPs não promovidos:** ELE078 sem identidade mestre SKU homologada; ELE085 (1P x 3P) incompatível; FIX038 kit parafuso+porca+arruela versus apenas parafuso; MON002 e embalagens requerem conversão; preços fiscais/frete ainda sem comprovação. Histórico ACT01 R$45,07 permanece nas migrations anteriores como evidência, mas não é mais o preço vigente do mestre. Migração: `20261203174800_m01_lista_mae_maior_valor_comparavel_20261203.sql`. Gate e testes atualizados.
+
+
+## Regra ELO — VW das esquadrias no M01, decisão de 05/12/2026
+
+**Decisão do Analista (SO 256.26):** a Lista-Mãe conserva exclusivamente o custo do kit/esquadria de alumínio (ex.: ESQ001 porta social = R$ 850,00), enquanto o custo composto do kit M01 agrega **abertura de vão + mão de obra de confecção**, sem adicionar placa PIR. A operação `MO-M01-MONT-FECH` (R$ 165,49 por módulo) cobre montagem de paredes, piso vinílico e **instalação/encaixe de esquadrias prontas no módulo**; não é custo de confecção.
+
+**View existente atualizada no Supabase:** `public.vw_kit_montagem_m01_completo`. Foram preservadas as colunas anteriores, acrescentando `custo_esquadria_base`, `custo_abertura_vao`, `custo_confeccao`, `valor_unitario_reconstituido`, `acrescimo_sobre_esquadria`, `fonte_memoria_composicao`, `status_memoria_composicao` e `fronteira_custo`. Não criar nova autoridade ou somar a composição duas vezes. A view reconstrói o valor a partir de Lista-Mãe/EXC onde existentes e sinaliza divergência `GAP_COMPOSICAO_PRECO`. Para itens não esquadria, esses campos ficam nulos.
+
+| Linha da BOM | Esquadria isolada | Abertura | Confecção | Preço composto unitário | Fonte da base |
+| --- | ---: | ---: | ---: | ---: | --- |
+| PEND-M01-028 porta 800×2100 | R$ 850,00 | R$ 25,00 | R$ 85,00 | **R$ 960,00** | ESQ001 e decisão do Analista |
+| PEND-M01-019 janela 800×1200 | R$ 891,80 | R$ 25,59 | R$ 45,06 | **R$ 962,45** | ESQ004 + EXC-046 inativo |
+| PEND-M01-020 janela ar 410×690 | R$ 520,00 | R$ 25,59 | R$ 42,65 | **R$ 588,24** | EXC-045 inativo |
+
+A Lista-Mãe ESQ004 foi corrigida para **800×1200 mm**, preservando R$ 891,80. O código ERP precisa de conferência documental. **EXC-045 e EXC-046 continuam inativos**: aritmética reconciliada não significa homologação de suas fontes. A base completa M01 permanece em **89 linhas, R$ 25.628,08**, com M.O. total R$ 1.511,79; `vw_elo_m01_bom_controle` ALINHADO. O custo de instalação no módulo não deve reaparecer na composição de confecção.
+
+**Risco de governança:** os três vínculos antigos `lista_mae_id` nas linhas do KIT-MONTAGEM-M01 apontam para registros históricos PEND-M01 de conjunto completo, mas o preço da esquadria isolada é obtido explicitamente da fonte ESQ001/ESQ004/EXC-045. A view declara essa origem, sem assumir equivalência histórica silenciosa. Recalcular os abatimentos da SO 256.26 em etapa separada, sem desconto duplicado.
