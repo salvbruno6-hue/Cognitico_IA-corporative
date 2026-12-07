@@ -8,6 +8,8 @@ O ELO **não é apenas um chatbot** e não pretende substituir ERP, CRM, MES ou 
 
 Este repositório é sua **fonte operacional canônica**: reúne arquitetura, código, testes, contratos e evolução versionada. **Código implementado, teste aprovado, serviço implantado e funcionalidade disponível em produção são estados distintos.**
 
+**Privacidade da apresentação pública:** exemplos e fluxos usam somente categorias genéricas de processos, produtos, atividades e custos. Não identificam clientes, empresas de aplicação, modelos comerciais, famílias de produtos, códigos internos, documentos particulares, quantidades ou condições comerciais reais. A documentação apresenta **a lógica do ELO**, não os dados de uma operação privada.
+
 **Navegação:** [Propósito](#1-propósito) · [Capacidades](#2-capacidades-e-evidências) · [Comportamento](#3-como-o-elo-se-comporta) · [Dez fluxos](#4-dez-fluxos-do-sistema) · [ChatGPT](#5-chatgpt-e-outras-plataformas) · [Arquitetura](#6-arquitetura-canônica) · [RAG e experiências](#8-rag-e-experiências-empresariais) · [Governança](#10-segurança-e-autorização) · [Estado atual](#13-estado-atual-e-limitações)
 
 ## 1. Propósito
@@ -36,8 +38,8 @@ A tabela apresenta capacidades ou componentes encontrados no repositório e no r
 | **Validação e evolução** | Executa testes, workflows e gates de mudança | [GitHub Actions](.github/workflows/) e [testes](tests/); CI verde não é merge |
 | **Conhecimento e aprendizado** | Organiza referências, experiências e candidatos a aprendizado | [Plataforma cognitiva](05-cognitive-platform/) e [memória](memory/); promoção automática universal não comprovada |
 | **RAG e recuperação** | Recupera informações relevantes, preserva fontes e pode se abster por falta de evidência | [`GovernedRetriever`](src/elo/knowledge/rag.py) e [SQLite lexical](src/elo/memory/persistent.py); mecanismo de referência implementado, sem prova de RAG vetorial empresarial geral |
-| **PCP** | Compara demanda e capacidade e identifica lacunas quando há dados confiáveis | [Análise de PCP](src/elo/cognitive/pcp_control.py) e [tools MCP](supabase/functions/elo-mcp/README.md); condicionadas a acesso e registros |
-| **Orçamento** | Consulta experiências e cálculos passados preservando premissas e proveniência | [Recuperação de orçamento](src/elo/core/budgeting_retrieval.py) e [roteamento especializado](docs/cognitive/ELO_BUDGET_LEARNING_ROUTING.md); não reaproveita valores sem validação |
+| **Planejamento e controle da produção** | Verifica se a demanda cabe na capacidade e identifica quais registros faltam para analisar uma operação | [Mecanismos analíticos](src/elo/cognitive/pcp_control.py) e [consulta governada](supabase/functions/elo-mcp/README.md); dependem de fontes e permissões |
+| **Orçamento e formação de custos** | Compara premissas e métodos de cálculos anteriores, sem presumir que se aplicam ao novo caso | [Recuperação com proveniência](src/elo/core/budgeting_retrieval.py); valores e critérios precisam de confirmação na fonte atual |
 
 **Estados:** *implementado/testado* = código e evidência de testes; *serviço ativo* = componente implantado; *operacional comprovado* = comportamento observado na aplicação real; *em validação* = PR ou prévia; *planejado* = proposta sem implementação suficiente.
 
@@ -118,7 +120,7 @@ flowchart TD
 
 ### 4.5 Consulta e análise de dados empresariais
 
-**Pergunta → localizar fontes → verificar escopo → consultar → comparar → explicar.** No PCP, pode envolver demanda, planos e capacidade; no orçamento, premissas, composições e cálculos anteriores. Um registro recuperado é referência contextual, não um fato atual sem validação. Para analisar um atraso, por exemplo, são necessários registros adequados do processo. Na ausência de evidências suficientes, o ELO deve informar quais dados faltam, e não inventar causas.
+**Pergunta → localizar fontes → verificar escopo → consultar → comparar → explicar.** No planejamento operacional, pode envolver volume de trabalho, disponibilidade e capacidade; na elaboração de orçamentos, critérios de composição, premissas de custo e referências anteriores. Um registro recuperado é referência contextual, não um fato atual sem validação. Para analisar um atraso, por exemplo, são necessários registros adequados do processo. Na ausência de evidências suficientes, o ELO deve informar quais dados faltam, e não inventar causas.
 
 ### 4.6 Execução com autorização
 
@@ -217,7 +219,7 @@ O Core executável está em [`src/elo/core/`](src/elo/core/). Veja também o [ma
 
 **RAG** (*Retrieval-Augmented Generation*) é uma forma de **buscar informações relevantes antes de formular uma resposta**. Em vez de tratar toda informação como conhecimento do modelo de IA, o ELO pode consultar referências empresariais autorizadas, observar de onde vieram e usá-las como apoio à análise.
 
-Exemplo simples: uma experiência de fabricação pode ajudar a investigar um atraso atual, mas só depois de confirmar que os produtos, condições e dados são comparáveis. **Recuperar não significa validar, copiar ou autorizar.**
+Exemplo simples: uma experiência operacional anterior pode ajudar a investigar um desvio atual, mas só depois de confirmar que o contexto, as condições e as fontes são comparáveis. **Recuperar não significa validar, copiar ou autorizar.**
 
 O [`GovernedRetriever`](src/elo/knowledge/rag.py) busca registros por organização e domínio, produz um contexto delimitado (`RAGContext`), preserva identificadores de evidência e pode se abster de responder com base em resultados insuficientes, desatualizados, conflitantes ou fora do escopo.
 
@@ -244,23 +246,23 @@ flowchart TD
 
 *O diagrama relaciona contratos existentes. Não significa que todas as etapas estejam conectadas e disponíveis em toda sessão.*
 
-### PCP — planejamento e controle da produção
+### Planejamento e controle da produção — lógica de análise
 
 **Pergunta ilustrativa:** “A demanda do próximo período é compatível com a capacidade disponível?”
 
-O fluxo analítico pode reunir fontes autorizadas de demanda, plano, capacidade e etapas produtivas, confrontar planejado e realizado e apontar falta de informação ou desequilíbrio possível. O [módulo PCP](src/elo/cognitive/pcp_control.py) contém cálculos determinísticos que não inventam entradas ausentes; a [governança de PCP](06-knowledge-engineering/PCP_INSTRUCOES_GERAIS_GOVERNANCA.md) prevê solicitar dados bloqueantes de forma didática.
+O fluxo de análise busca fontes autorizadas sobre **necessidade, capacidade disponível, sequência de atividades e restrições**. Em seguida, compara o planejado com o realizado ou confronta demanda e recursos para identificar diferenças, limitações e dados ausentes. Os [mecanismos de análise](src/elo/cognitive/pcp_control.py) preservam a distinção entre dados fornecidos e informações não localizadas; as regras de governança orientam a coleta de dados faltantes sem preencher lacunas por suposição.
 
-O [ELO-MCP](supabase/functions/elo-mcp/README.md) expõe ferramentas para acompanhar demanda, dados pendentes, indicadores e diálogo de coleta. Existem no banco views de demanda/capacidade e lacunas de PCP, mas **a existência da estrutura não confirma que todos os dados estejam completos, que toda consulta esteja autorizada ou que todo indicador seja um KPI formal**.
+O [serviço de consulta governada](supabase/functions/elo-mcp/README.md) oferece mecanismos para ler estados de demanda, dados pendentes e indicadores autorizados. A existência de estruturas de dados não confirma que a informação esteja completa nem que uma métrica tenha sido aprovada como indicador oficial. **O ELO deve apresentar o que foi comprovado e o que permanece desconhecido.**
 
 **Comportamento correto:** se a capacidade do período não foi comprovada, explicar o que falta antes de calcular uma conclusão. **Valor buscado:** apoiar um planejamento rastreável sem esconder incertezas.
 
-### Orçamento — recuperar critérios, premissas e cálculos
+### Orçamento — lógica de recuperação e comparação de premissas
 
 **Pergunta ilustrativa:** “Há uma experiência semelhante que ajude a preparar este orçamento?”
 
-O ELO pode recuperar referências e experiências anteriores, comparar escopo, materiais, unidades, medidas, composição de preços, premissas e fórmulas, e apontar o que pode ser reutilizado como **método** ou **referência consultiva**.
+O ELO pode recuperar **métodos, premissas, critérios de composição e experiências anteriores**, comparar suas condições de aplicação com a nova necessidade e indicar quais relações são úteis apenas como **referência consultiva**. A recuperação não transfere automaticamente valores, quantidades ou características de um caso para outro.
 
-A implementação [`budgeting_retrieval.py`](src/elo/core/budgeting_retrieval.py) preserva a proveniência ao estruturar entradas recuperadas. O [contrato de aprendizado de orçamento](docs/cognitive/ELO_BUDGET_LEARNING_ROUTING.md) distingue conhecimento documental especializado no GitHub e memória consultiva de cálculos/evidências no Supabase. O banco contém tabelas de memória, associação e evidências de cálculo de orçamento; isso **não comprova geração automática e confiável de orçamentos completos**.
+O [componente de recuperação para orçamento](src/elo/core/budgeting_retrieval.py) conserva a origem das referências ao estruturar entradas. O modelo separa **conhecimento metodológico**, **registros de cálculo** e **evidências do caso atual**, preservando as responsabilidades do repositório e da memória persistente. As estruturas existentes **não comprovam geração automática de orçamentos completos**.
 
 **Regra fundamental:** preço, quantidade ou premissa de outro orçamento **não são dados confirmados do orçamento atual** apenas porque foram encontrados na memória. É preciso validar aplicabilidade e fonte.
 
@@ -280,8 +282,8 @@ A Simbionte pode avaliar relações, qualidade de evidências e oportunidades de
 | Mecanismo / domínio | Evidência existente | Limite |
 | --- | --- | --- |
 | Recuperação lexical RAG | Código `GovernedRetriever` e `PersistentMemoryStore` | Referência implementada; pipeline vetorial universal não comprovado |
-| PCP | Módulos analíticos, views e ferramentas MCP específicas | Exige dados de origem e autorização; não garante cálculo para toda demanda |
-| Orçamento | Contratos de orçamento, estruturas persistentes de cálculos e aprendizado | Referências antigas não são fatos do orçamento atual |
+| Planejamento operacional | Mecanismos de comparação e consulta governada | Exige dados atuais e permissão; não presume capacidade ou resultado |
+| Composição de custos | Regras de recuperação e evidências de cálculos anteriores | Valores anteriores não são fatos da nova solicitação |
 | Memória empresarial | Estruturas de experiências, relações e conhecimento | Armazenamento não é aprovação cognitiva |
 | ChatGPT e ELO Web | Superfícies de interface e integração | Cada conexão e encadeamento RAG precisam ser verificados |
 
@@ -399,8 +401,8 @@ O ELO busca aperfeiçoar a continuidade entre solicitações, resultados e apren
 | [Orquestração](src/elo/application/use_cases/orchestrator.py) | Ciclo cognitivo e encaminhamentos |
 | [ELO Web](apps/elo-web/README.md) | Interface e fronteiras de uso |
 | [RAG e memória](docs/architecture/ELO_007_008_PERSISTENT_KNOWLEDGE_RAG_LEARNING.md) | Recuperação lexical, evidências e limites |
-| [PCP](06-knowledge-engineering/README_PCP.md) | Conhecimento e governança de planejamento |
-| [Orçamento](docs/cognitive/ELO_BUDGET_LEARNING_ROUTING.md) | Referências e aprendizado de orçamento |
+| [Planejamento](06-knowledge-engineering/README_PCP.md) | Contratos e governança de análise operacional |
+| [Análise de custos](docs/cognitive/ELO_BUDGET_LEARNING_ROUTING.md) | Referências e aprendizado metodológico |
 | [Testes](tests/) | Evidência executável |
 | [Workflows](.github/workflows/) | Validação e governança de PRs |
 
@@ -410,7 +412,7 @@ O ELO busca aperfeiçoar a continuidade entre solicitações, resultados e apren
 | --- | --- | --- |
 | **1–3**: intenção, análise e especialistas | Orquestrador Python, Intelligence Router, Core e Forge | Invocação depende da rota; não presumir presença na Web |
 | **4**: ChatGPT e plataformas | Mapa MCP, adaptadores e Web | Conexão do cliente deve ser verificada |
-| **5**: dados empresariais | `elo-mcp`, `elo-data-gateway` e mecanismos PCP | Dependem de registros e fontes autorizadas |
+| **5**: dados empresariais | Serviços de leitura governada e módulos de análise por domínio | Dependem de registros e fontes autorizadas |
 | **6**: execução | `elo-authz` e contratos | Autorização técnica obrigatória |
 | **7**: memória e RAG | `src/elo/knowledge/rag.py`, memória e contexto governado | Busca lexical de referência; RAG vetorial amplo não comprovado |
 | **8**: evolução | Simbionte, ADR-0020, CI e Evolution Gate | Avaliação por evento não autoriza merge |
