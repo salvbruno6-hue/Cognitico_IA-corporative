@@ -374,7 +374,7 @@ Cada tecnologia possui um papel específico. Nenhuma delas substitui a autoridad
 | `elo-authz` | Edge Function ativa, versão 15 | Novas ações em PR podem não estar implantadas |
 | `elo-data-gateway` | Edge Function ativa, versão 3 | Não prova acesso a qualquer fonte empresarial |
 | ELO Web | Interface Next.js implementada | Preview não é igual à produção |
-| Central de Autorizações | [PR #1234](https://github.com/salvbruno6-hue/Cognitico_IA-corporative/pull/1234) ainda aberta | Não publicada na `main` |
+| Central de Autorizações | Implementação em validação | Disponibilidade produtiva depende de integração e gates comprovados |
 | Aprendizado autônomo irrestrito | Não comprovado | Evidências e governança necessárias |
 | Merge governado | Workflows versionados | Depende de PR-ready, revisão, grant e gates |
 
@@ -401,8 +401,8 @@ O ELO busca aperfeiçoar a continuidade entre solicitações, resultados e apren
 | [Orquestração](src/elo/application/use_cases/orchestrator.py) | Ciclo cognitivo e encaminhamentos |
 | [ELO Web](apps/elo-web/README.md) | Interface e fronteiras de uso |
 | [RAG e memória](docs/architecture/ELO_007_008_PERSISTENT_KNOWLEDGE_RAG_LEARNING.md) | Recuperação lexical, evidências e limites |
-| [Planejamento](06-knowledge-engineering/README_PCP.md) | Contratos e governança de análise operacional |
-| [Análise de custos](docs/cognitive/ELO_BUDGET_LEARNING_ROUTING.md) | Referências e aprendizado metodológico |
+| [Análise de capacidade](src/elo/cognitive/pcp_control.py) | Comparações com dados informados, sem preenchimento artificial de lacunas |
+| [Recuperação com proveniência](src/elo/core/budgeting_retrieval.py) | Uso de premissas recuperadas como referências, sujeito à validação |
 | [Testes](tests/) | Evidência executável |
 | [Workflows](.github/workflows/) | Validação e governança de PRs |
 
