@@ -378,6 +378,8 @@ Cada tecnologia possui um papel específico. Nenhuma delas substitui a autoridad
 
 **Maturidade:** *operacional comprovada* = execução real observada; *implementada/testada* = código e testes; *parcial* = apenas alguns caminhos validados; *em validação* = PR/preview; *planejada* = objetivo arquitetural; *não comprovada* = evidência ausente.
 
+**Como comprovar um fluxo em produção:** verificar a versão implantada, executar a solicitação por uma interface autenticada, identificar as fontes consultadas e a proveniência retornada, confirmar as permissões aplicadas e conservar evidência do resultado. Uma passagem de CI ou a existência de tabelas e serviços não substitui essa verificação.
+
 ## 14. Visão de evolução
 
 O ELO busca aperfeiçoar a continuidade entre solicitações, resultados e aprendizado; reduzir duplicações; ampliar integrações autorizadas; e aumentar a rastreabilidade. Estas são **direções de evolução**, não funcionalidades prometidas como já entregues.
