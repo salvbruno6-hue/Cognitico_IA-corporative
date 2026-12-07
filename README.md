@@ -1,340 +1,308 @@
-# Cognitico_IA-corporative
+# ELO — Inteligência Cognitiva Empresarial
 
-Fonte operacional oficial do ecossistema ELO.
+> **Conectar informações, processos, conhecimento, especialistas e sistemas para apoiar decisões com contexto, evidências e governança.**
 
-## Diretriz atual
+O **ELO** é uma plataforma de inteligência cognitiva empresarial em evolução. Seu objetivo é ajudar organizações a compreender situações complexas, relacionar informações dispersas, preservar experiências e transformar análises em recomendações rastreáveis — sem substituir a decisão humana.
 
-O repositório é a base documental e operacional do **ELO Enterprise Integration Platform (EIP)**, preservando a separação entre arquitetura canônica, implementação executável, conhecimento, dados, governança, agentes e integrações.
+O ELO **não é apenas um chatbot** e não pretende substituir ERP, CRM, MES ou qualquer sistema de registro. Ele organiza uma camada de inteligência, contexto e coordenação capaz de trabalhar com interfaces conversacionais, serviços, bancos de dados, especialistas e plataformas externas, conforme integrações e permissões disponíveis.
 
-O objetivo é evoluir o ELO de uma base cognitiva governada para uma plataforma capaz de receber contexto empresarial, evidências e experiências de múltiplos domínios, raciocinar sobre relações entre setores e orientar decisões humanas sem substituir a autoridade do gestor.
+Este repositório é sua **fonte operacional canônica**: reúne arquitetura, código, testes, contratos e evolução versionada. **Código implementado, teste aprovado, serviço implantado e funcionalidade disponível em produção são estados distintos.**
 
-## Estado arquitetural consolidado
+**Navegação:** [Propósito](#1-propósito) · [Capacidades](#2-capacidades-e-evidências) · [Comportamento](#3-como-o-elo-se-comporta) · [Dez fluxos](#4-dez-fluxos-do-sistema) · [ChatGPT](#5-chatgpt-e-outras-plataformas) · [Arquitetura](#6-arquitetura-canônica) · [Governança](#9-segurança-e-autorização) · [Estado atual](#12-estado-atual-e-limitações)
 
-A evolução deve preservar:
+## 1. Propósito
 
-- Cognitive Core e contratos canônicos;
-- Context, Knowledge, Evidence e Memory;
-- Reasoning, Critique, Scenario Intelligence e Decision Support;
-- agentes governados e integração com fontes externas;
-- provenance, validação, segurança e auditoria;
-- Persistent Memory, RAG/Knowledge e Learning/Experience quando implementados e comprovados pelos gates;
-- tenant isolation e governança específica por empresa;
-- integração empresarial sem transformar o ELO em substituto de ERP, MES, CRM ou outros sistemas de registro;
-- separação entre recomendação do ELO e decisão humana autorizada.
+Em uma organização, o conhecimento está distribuído entre setores, documentos, sistemas e pessoas. Sem contexto e rastreabilidade, análises se repetem, experiências se perdem e decisões podem parecer seguras mesmo com evidências insuficientes.
 
-## ELO Cognitivo, Core e Forge — fronteira canônica
+O ELO busca **aproximar a informação da decisão**, combinando compreensão da solicitação, recuperação do contexto, seleção de mecanismos, correlação de fontes, identificação de lacunas e apresentação de recomendações fundamentadas.
 
-O ELO possui uma separação estrutural que deve permanecer explícita mesmo quando pastas históricas ou variantes documentais forem consolidadas:
+Seu modelo valoriza **visão integrada**, **continuidade**, **especialização contextual**, **confiabilidade** e **evolução controlada**. A responsabilidade pelo dado de origem permanece no sistema correspondente; a decisão empresarial pertence ao gestor autorizado.
 
-```text
-                 ELO COGNITIVO / SOUL
-          identidade • cânone • autoridade
-       invariantes • limites • evolução governada
-                         │
-                         ▼
-                  ┌─────────────┐
-                  │  ELO CORE   │
-                  │              │
-                  │ faculdade   │
-                  │ cognitiva   │
-                  │ compartilhada│
-                  └──────┬──────┘
-                         │
-          ┌──────────────┼──────────────┐
-          ▼              ▼              ▼
-      Context       Reasoning       Decision
-      Knowledge     Relations       Evidence
-      Memory        Generalization  Audit
-          │              │              │
-          └──────────────┼──────────────┘
-                         ▼
-                      FORGE
-          especialistas • skills • técnicas
-        experiências • contexto • construção
-                         │
-                         ▼
-                    APPLICATION
-              interfaces e fluxos de uso
-                         │
-                         ▼
-                  INFRASTRUCTURE
-          banco • APIs • providers • runtime
+## 2. Capacidades e evidências
+
+A tabela apresenta capacidades ou componentes encontrados no repositório e no runtime. Não significa que todas as combinações estejam prontas para uso irrestrito.
+
+| Capacidade | Comportamento empresarial | Evidência e maturidade |
+| --- | --- | --- |
+| **Orquestração cognitiva** | Coordena etapas de análise e encaminhamento sem criar nova autoridade | [Orquestrador](src/elo/application/use_cases/orchestrator.py) implementado; integração varia por rota |
+| **Roteamento de inteligência** | Seleciona caminhos e adaptadores de modelos | [Intelligence Router](src/elo/cognitive/routing/intelligence_router.py) implementado; requer provider configurado |
+| **Core compartilhado** | Oferece mecanismos cognitivos gerais reutilizáveis | [`src/elo/core/`](src/elo/core/) |
+| **Forge e especialistas** | Mantém skills, experiências e técnicas contextuais | [Forge](forge/) e [engenharia do conhecimento](06-knowledge-engineering/); maturidade por especialista |
+| **Consulta MCP** | Expõe consultas e read-models sob autorização | [`elo-mcp`](supabase/functions/elo-mcp/) ativo no Supabase; acesso depende da sessão |
+| **Autorização e auditoria** | Verifica identidade, sessão, escopo e grants | [`elo-authz`](supabase/functions/elo-authz/) ativo; nem toda evolução em PR está implantada |
+| **Gateway de dados** | Disponibiliza fronteira de integração com dados | [`elo-data-gateway`](supabase/functions/elo-data-gateway/) ativo; fontes dependem de contrato e permissão |
+| **ELO Web** | Interface para navegação, autenticação e solicitações | [Aplicação Next.js](apps/elo-web/README.md); versão produtiva pode diferir da prévia |
+| **Validação e evolução** | Executa testes, workflows e gates de mudança | [GitHub Actions](.github/workflows/) e [testes](tests/); CI verde não é merge |
+| **Conhecimento e aprendizado** | Organiza referências, experiências e candidatos a aprendizado | [Plataforma cognitiva](05-cognitive-platform/) e [memória](memory/); promoção automática universal não comprovada |
+
+**Estados:** *implementado/testado* = código e evidência de testes; *serviço ativo* = componente implantado; *operacional comprovado* = comportamento observado na aplicação real; *em validação* = PR ou prévia; *planejado* = proposta sem implementação suficiente.
+
+## 3. Como o ELO se comporta
+
+O comportamento depende da intenção, do contexto, das evidências e das permissões. **Responder, recomendar e executar são operações diferentes.**
+
+```mermaid
+flowchart TD
+    A[Pessoa ou sistema faz solicitação] --> B[Interface ou integração]
+    B --> C[Identificar intenção e contexto]
+    C --> D{Informação suficiente?}
+    D -->|Não| E[Registrar GAP e fontes faltantes]
+    E --> F[Explicar limites e próximos passos]
+    D -->|Sim| G[Selecionar capacidades e fontes permitidas]
+    G --> H[Core, Forge ou integração]
+    H --> I[Analisar fatos, hipóteses e evidências]
+    I --> J{Resultado necessário?}
+    J -->|Consulta| K[Resposta contextualizada]
+    J -->|Recomendação| L[Alternativas para decisão humana]
+    J -->|Ação protegida| M{Autorização e gates válidos?}
+    M -->|Não| N[Bloquear e registrar motivo]
+    M -->|Sim| O[Executor governado]
+    O --> P[Verificar resultado e registrar evidências]
+    K --> Q[Encerrar ou continuar objetivo]
+    L --> Q
+    F --> Q
+    N --> Q
+    P --> Q
 ```
 
-### Localização do Core
+*Fluxo conceitual: suas etapas estão sujeitas à implementação e aos dados realmente disponíveis. Não equivale a uma prova de operação end-to-end.*
 
-O **Core canônico executável** está em:
+## 4. Dez fluxos do sistema
 
-`src/elo/core/`
+### 4.1 Recebimento e interpretação
 
-Essa pasta não é uma variante documental nem um segundo Core. Ela materializa a faculdade cognitiva compartilhada do ELO e seus contratos reutilizáveis.
+**Entrada → intenção → contexto → classificação → encaminhamento.** Uma pergunta pode exigir leitura, análise, especialista ou execução. Se houver ambiguidade, deve ser esclarecida; não se presume acesso a dados ou autorização.
 
-O Core deve permanecer:
+### 4.2 Raciocínio e construção da resposta
 
-- provider-neutral;
-- reutilizável entre empresas e domínios;
-- separado de regras específicas da Multiteiner ou de qualquer outro tenant;
-- responsável por mecanismos cognitivos gerais, relações, padrões, heurísticas, parâmetros gerais validados e capacidades compartilhadas;
-- integrado por contratos com Context, Knowledge, Memory, Evidence, Reasoning, Decision, Policy e Provenance.
+**Problema → fontes → relações → evidências → conclusão com limites.** O ELO organiza fatos e relações, compara alternativas e registra incertezas. Uma hipótese não deve ser apresentada como fato comprovado.
 
-### O que pertence a cada camada
+### 4.3 Orquestração e especialistas
 
-| Camada | Responsabilidade | Não deve conter |
-|---|---|---|
-| **ELO Cognitivo / Soul** | identidade, cânone, autoridade, invariantes, governança e evolução | implementação específica de especialista |
-| **Core** | faculdade cognitiva compartilhada, relações, generalização, raciocínio, auditoria e conhecimento geral validado | regras de negócio exclusivas de empresa/domínio |
-| **Forge** | especialistas, skills, técnicas, experiências, parâmetros contextuais e construção/validação | segundo Core ou autoridade canônica paralela |
-| **Application** | interfaces e fluxos que consomem capacidades do ELO | redefinição de contratos cognitivos |
-| **Infrastructure** | bancos, APIs, providers, runtime e meios substituíveis | identidade ou autoridade do ELO |
+**Necessidade → Core → Forge ou adaptador → resultado → consolidação.** O Core fornece mecanismos reutilizáveis, e o Forge preserva especializações e experiências. Nenhum especialista, modelo ou provider externo se transforma em autoridade canônica.
 
-Uma experiência contextual do Forge **não entra diretamente no Core**. Para promoção, ela deve passar por evidência, generalização, testes e Evolution Gate. A experiência de origem permanece preservada no Forge.
+### 4.4 Interação com ChatGPT
 
-### Regra especial para orçamento e Lista-Mãe
+**Usuário → ChatGPT ou ELO Web → integração disponível → ELO → resposta.** ChatGPT pode ser a interface conversacional quando existe conexão configurada e autenticada. A disponibilidade do MCP não comprova, por si só, que uma sessão específica esteja conectada.
 
-O módulo de orçamento, a taxonomia MLT, os modelos M01/M02 etc., composições, valores, mão de obra e relações específicas da empresa não devem ser transformados automaticamente em conhecimento geral do Core.
+### 4.5 Consulta e análise de dados empresariais
 
-O fluxo canônico é:
+**Pergunta → localizar fontes → verificar escopo → consultar → comparar → explicar.** Para analisar um atraso, por exemplo, são necessários registros adequados do processo. Na ausência de evidências suficientes, o ELO deve informar quais dados faltam, e não inventar causas.
 
-```text
-Lista-Mãe / documento / orçamento
-              ↓
-          FORGE / especialista
-              ↓
-     classificação + relações
-              ↓
-     auditoria + evidência
-              ↓
-       generalização válida?
-          ↙           ↘
-        NÃO            SIM
-         ↓              ↓
- experiência       Evolution Gate
- contextual             ↓
-    Forge              Core
+### 4.6 Execução com autorização
+
+**Pedido de alteração → identidade → escopo → grant e gates → execução → auditoria.** Alterações protegidas exigem autorização técnica explícita. Uma instrução em linguagem natural não substitui identidade autenticada nem um grant válido.
+
+### 4.7 Memória, conhecimento e experiências
+
+**Informação → origem → contexto → classificação → consulta → uso justificado.** Experiências anteriores são referências, não necessariamente dados do caso atual. O conhecimento específico do Forge não é promovido diretamente ao Core.
+
+### 4.8 Aprimoramento do ELO
+
+**Diagnóstico → evidência → correção → testes → Evolution Gate → revisão → autorização → merge.** Os workflows dão suporte à evolução, mas a integração só é concluída depois da aprovação e da verificação de `main`.
+
+### 4.9 Tratamento de erros e GAPs
+
+**Entrada → validação → contradição ou falta de dados → investigação ou bloqueio.** Se duas fontes divergem, o ELO deve indicar o conflito e preservar a proveniência. A ausência de prova não deve ser substituída por uma afirmação segura.
+
+### 4.10 Continuidade de objetivos
+
+**Objetivo → etapa → evidência → checkpoint → retomada → conclusão comprovada.** Há contratos e componentes de continuidade, mas o funcionamento depende de persistência, executores e integrações. Isso não significa memória ilimitada ou execução contínua em qualquer interface.
+
+## 5. ChatGPT e outras plataformas
+
+O ELO foi concebido para colaborar com tecnologias distintas **sem delegar sua identidade e governança** a elas.
+
+```mermaid
+flowchart LR
+    U[Usuário] --> G[ChatGPT quando conectado]
+    U --> W[ELO Web]
+    G --> I[Conector ou API autorizada]
+    W --> I
+    I --> E[ELO Cognitivo]
+    E --> C[Core e orquestração]
+    C --> F[Forge e especialistas]
+    E --> M[MCP e consultas permitidas]
+    M --> S[Supabase e fontes autorizadas]
+    F --> R[Resposta com evidências]
+    S --> R
+    C --> R
+    R --> I
+    I --> G
+    I --> W
 ```
 
-Assim, o Core pode fornecer mecanismos para correlacionar, classificar, comparar, auditar e generalizar, enquanto o Forge mantém o conhecimento contextual do especialista e da empresa.
+| Plataforma | Papel | Limite |
+| --- | --- | --- |
+| **ChatGPT / modelos externos** | Conversação e recursos de IA, se integrados | Não recebem autoridade sobre Core, dados ou merge |
+| **GitHub** | Código, PRs, versões, revisões e CI | Permissões e gates controlam alterações |
+| **Supabase / PostgreSQL** | Serviços e persistência | Não promove conhecimento ou decisão autonomamente |
+| **ELO Web** | Interface e jornada de utilização | Não cria permissão administrativa por si só |
+| **Forge / executores** | Especialização e execução delimitada | Não são segundo Core nem nova governança |
+| **Sistemas empresariais** | Dados ou operações quando conectados | Cada fonte mantém a autoridade de registro |
 
-## Loop de Conclusão — diretriz permanente de manutenção arquitetural
+O serviço [ELO-MCP](05-cognitive-platform/MCP_CANONICAL_MAP.md) expõe uma fronteira de leitura documentada e implantada. Para ser usado por ChatGPT ou outro cliente, é preciso haver conexão e autenticação adequadas.
 
-O **Loop de Conclusão** é um método permanente do ELO. Ele governa consolidação de pastas, migração de artefatos, resolução de duplicidades, aposentadoria de legado e qualquer manutenção estrutural que possa alterar a autoridade arquitetural.
+## 6. Arquitetura canônica
 
-```text
-DETECTAR
-  ↓
-AUDITAR
-  ↓
-CLASSIFICAR ARQUIVO A ARQUIVO
-  ↓
-DEFINIR OWNER CANÔNICO
-  ↓
-ABSORVER SEMANTICAMENTE
-  ↓
-REORGANIZAR PARA FLUXO E COERÊNCIA
-  ↓
-RECONCILIAR artifact_id / legacy_path / aliases / referências / consumidores
-  ↓
-ATUALIZAR README / ÍNDICES / MAPAS / EVIDÊNCIAS
-  ↓
-TESTAR RESOLUÇÃO E INTEGRIDADE
-  ↓
-EXECUTAR GATES
-  ↓
-GATES APROVADOS → REMOÇÃO FÍSICA DO LEGADO
-  ↓
-VALIDAÇÃO PÓS-REMOÇÃO
-  ↓
-CONFIRMAR ZERO ÓRFÃOS / ZERO PERDA SEMÂNTICA / ZERO REFERÊNCIA LEGADA INDEVIDA
-  ↓
-MERGE
-  ↓
-VALIDAR MAIN
-  ↓
-REVARrer A ÁRVORE
-  ↓
-NOVA PENDÊNCIA? → VOLTAR AO INÍCIO
-  ↓
-NENHUMA PENDÊNCIA → ENCERRAR CICLO
+```mermaid
+flowchart TD
+    A["ELO Cognitivo / Soul: identidade, cânone e limites"] --> B["Core: inteligência compartilhada"]
+    B --> C[Contexto e conhecimento]
+    B --> D[Raciocínio e roteamento]
+    B --> E[Decisão e evidência]
+    C --> F["Forge: especialistas e experiências"]
+    D --> F
+    E --> F
+    F --> G["Application: ELO Web e APIs"]
+    G --> H["Infrastructure: bancos, serviços e providers"]
 ```
 
-### Regra de saída
+*Este diagrama apresenta fronteiras de responsabilidade, não uma sequência literal obrigatória de chamadas.*
 
-O ELO **não declara um ciclo concluído** enquanto existir uma etapa necessária pendente. A remoção física do legado faz parte do próprio loop e somente ocorre depois da absorção semântica e da aprovação dos gates. Após a remoção, os testes e a varredura estrutural são executados novamente.
+| Camada | Responsabilidade | Não deve se tornar |
+| --- | --- | --- |
+| **ELO Cognitivo / Soul** | Identidade, princípios e autoridade canônica | Implementação particular de especialista |
+| **Core** | Faculdades cognitivas e contratos reutilizáveis | Depósito automático de experiências privadas |
+| **Forge** | Técnicas, especialistas, contexto e construção | Segundo Core ou governança paralela |
+| **Application** | Interfaces e fluxos do usuário | Autoridade de segurança independente |
+| **Infrastructure** | Banco, APIs, runtime e ferramentas | Novo centro de autoridade cognitiva |
 
-Critérios mínimos:
+O Core executável está em [`src/elo/core/`](src/elo/core/). Veja também o [mapa canônico do repositório](02-architecture-library/ELO_REPOSITORY_CANONICAL_STRUCTURE_MAP.md).
 
-1. conteúdo relevante classificado;
-2. conteúdo válido absorvido no owner canônico;
-3. arquivos internos organizados com fluxo e sentido;
-4. referências, consumidores, aliases, `artifact_id` e `legacy_path` reconciliados quando aplicáveis;
-5. README, índices e evidências atualizados;
-6. testes e gates verdes;
-7. legado fisicamente removido somente após os gates;
-8. validação pós-remoção sem órfãos ou regressões;
-9. merge realizado e `main` validado;
-10. nova varredura concluída.
+## 7. Aplicações empresariais ilustrativas
 
-A diretriz normativa está registrada em [`ELO_REPOSITORY_NAVIGATION_RULES.md`](ELO_REPOSITORY_NAVIGATION_RULES.md).
+**Analisar um atraso:** um gestor pergunta por que uma entrega mudou de prazo. O ELO procura fontes autorizadas, compara registros e apresenta possíveis causas com suas evidências. Se faltarem dados, informa o GAP.
 
-## Consolidação documental validada
+**Apoiar uma decisão:** uma equipe compara alternativas. O ELO pode organizar critérios, premissas, riscos e consequências; a escolha permanece com o responsável autorizado.
 
-A reconciliação das variantes documentais foi executada por auditoria de conteúdo, classificação semântica, definição de owner, absorção, reconciliação de referências, validação e remoção física controlada.
+**Consultar pelo ChatGPT:** uma pessoa formula uma pergunta. Se a integração estiver habilitada, a interface pode consultar dados permitidos e apresentar a resposta do ELO. Uma ação de escrita exige autorização adicional.
 
-### Famílias consolidadas
+*Esses cenários são exemplos de aplicação, não casos produtivos, métricas ou resultados comprovados.*
 
-| Família | Owner canônico | Resultado |
-|---|---|---|
-| `00` | `00-enterprise-manifest/` | variante portuguesa absorvida e removida |
-| `05` | `05-cognitive-platform/` | variante portuguesa absorvida e removida |
-| `07` | `07-data-engineering/` | conteúdo técnico absorvido e variante portuguesa removida |
-| `09` | `09-governance/` | governance master absorvido e variante portuguesa removida |
-| `11` | `11-models-library/` | master legado removido |
-| `12` | `12-system-engineering/` | master legado removido |
-| `14` | `14-roadmap/` | master legado removido |
+## 8. Memória e aprendizado governado
 
-Os masters legados de `07`, `11`, `12` e `14` foram deprecados e removidos no ciclo anterior. As famílias `00`, `05`, `07` e `09` passaram pela regra de absorção semântica antes da remoção das variantes.
+Dado, contexto, evidência, experiência e conhecimento validado são conceitos diferentes. Uma observação particular não deve virar regra geral sem generalização e validação.
 
-### Família 07 — conteúdo absorvido
-
-O conteúdo técnico anteriormente existente em `07-engenharia-de dados/` foi preservado no owner canônico `07-data-engineering/`:
-
-- `01_Modelo_Logico.md`
-- `02_Dicionario_Dados.md`
-- `03_SQLite.md`
-- `04_APIs.md`
-- `05_Eventos.md`
-
-A pasta histórica foi então removida.
-
-### Família 09 — conteúdo absorvido
-
-`09-governança/GOVERNANCE_MASTER.md` foi preservado em `09-governance/GOVERNANCE_MASTER.md` e a variante histórica foi removida.
-
-A remoção não foi baseada apenas no nome. O conteúdo foi avaliado e incorporado ao owner operacional correspondente.
-
-## Estado estrutural atual
-
-A árvore canônica atual utiliza uma única pasta operacional por família numerada:
-
-- `00-enterprise-manifest/` — fundamentos empresariais e manifesto operacional
-- `01-meta-architecture/` — meta-arquitetura operacional
-- `02-architecture-library/` — biblioteca de arquitetura
-- `03-process-library/` — biblioteca de processos
-- `04-knowledge-handbook/` — conhecimento e manuais
-- `05-cognitive-platform/` — plataforma cognitiva operacional
-- `06-knowledge-engineering/` — engenharia do conhecimento
-- `07-data-engineering/` — engenharia de dados operacional e owner canônico; inclui modelo do tenant Multiteiner
-- `08-ai/` — arquitetura e governança de IA
-- `09-governance/` — governança corporativa
-- `10-adr/` — decisões arquiteturais
-- `11-models-library/` — biblioteca de modelos
-- `12-system-engineering/` — engenharia de sistemas
-- `13-reference-architecture/` — arquitetura de referência
-- `14-roadmap/` — roadmap
-- `15-assets/` — ativos reutilizáveis
-- `Docs/` — documentação evolutiva e registros de migração
-- `automation/` — automações
-- `forge/` — plano construtor/executável governado
-- `src/elo/` — implementação executável do ELO; o Core canônico está em `src/elo/core/`
-- `tests/` — testes e evidências executáveis
-- `runtime/` — componentes de runtime
-- `memory/` — estruturas de memória e aprendizado governado
-- `platform/` — utilidades de plataforma
-- `scripts/` — scripts operacionais
-- `prompts/` — prompts e contratos auxiliares
-- `members/` — modelos/artefatos de membros e domínios
-- `frontend/` — interface
-
-A existência de uma pasta não determina, sozinha, sua autoridade. A autoridade deve ser determinada pelas regras de navegação, manifestos, ADRs, contratos canônicos, governança e evidências.
-
-## Regra de duplicidade
-
-Antes de adicionar um conceito, pesquisar:
-
-- nome exato;
-- sinônimos;
-- abreviações;
-- contrato equivalente;
-- ADR equivalente;
-- implementação existente;
-- teste existente;
-- item de roadmap existente.
-
-Classificar como `REUSE`, `EXTEND`, `RELOCATE`, `CONSOLIDATE`, `NEW` ou `CONFLICT`. `NEW` somente é permitido depois de rejeitadas as demais classificações.
-
-Não criar nova pasta paralela para obter simetria entre português e inglês. Conteúdo histórico deve ser auditado antes de qualquer remoção.
-
-## Regra de maturidade
-
-Uma capacidade não deve ser descrita como pronta apenas porque existe documentação ou código. A cadeia é:
-
-```text
-requisito
-→ arquitetura
-→ contrato
-→ implementação
-→ teste
-→ evidência
-→ status operacional
+```mermaid
+flowchart TD
+    A[Informação ou experiência] --> B[Identificar origem e contexto]
+    B --> C[Classificar e validar evidência]
+    C --> D[Consulta contextual]
+    D --> E{Resultado observado?}
+    E -->|Não| F[Manter como referência ou hipótese]
+    E -->|Sim| G[Experiência no Forge]
+    G --> H{Pode generalizar com testes?}
+    H -->|Não| I[Preservar no contexto de origem]
+    H -->|Sim| J[Evolution Gate e governança]
+    J --> K{Promoção autorizada?}
+    K -->|Não| I
+    K -->|Sim| L[Conhecimento geral validado]
 ```
 
-Use os estados definidos em `ELO_REPOSITORY_NAVIGATION_RULES.md`: `PROPOSED`, `DRAFT`, `NORMATIVE`, `IMPLEMENTED`, `TESTED`, `VERIFIED`, `EXPERIMENTAL`, `DEPRECATED`, `SUPERSEDED`, `ROADMAP` e `BLOCKED`.
+O gráfico descreve o **modelo de aprendizagem**, não uma afirmação de persistência ou promoção automática. O Supabase fornece memória consultiva dentro dos contratos; o ELO preserva a autoridade cognitiva.
 
-## Multiteiner como Tenant Corporativo de Validação
+## 9. Segurança e autorização
 
-A Multiteiner deve ser tratada como **tenant empresarial de validação**, e não como parte do Cognitive Core.
+**Responder não é executar.** Consultas, análises e alterações possuem requisitos distintos.
 
-O contexto empresarial pode incluir Comercial, Engenharia, Compras, Financeiro, RH, Produção, Montagem, Manutenção, Qualidade, Logística, Segurança, processos, documentos, conversas, eventos, agentes, especialistas e fontes de dados.
-
-A Lista-Mãe é uma fonte comercial/técnica de referência para orçamento, consulta e composição de produtos. Ela não é, isoladamente, a autoridade sobre estoque, compras, produção, financeiro ou realidade operacional. O ELO deve cruzá-la com outras fontes autorizadas e preservar a proveniência.
-
-## Modelo de interação empresarial
-
-```text
-fonte/sistema/conversa/agente
-        ↓
-recebimento e quarentena quando aplicável
-        ↓
-contextualização
-        ↓
-evidência + proveniência
-        ↓
-correlação entre domínios
-        ↓
-fato / hipótese / lacuna / contradição
-        ↓
-consulta a especialista ou nova fonte
-        ↓
-cenários e impactos
-        ↓
-recomendação
-        ↓
-decisão humana autorizada
-        ↓
-resultado observado
-        ↓
-experiência e aprendizado governado
+```mermaid
+flowchart TD
+    A[Solicitação] --> B{Somente leitura?}
+    B -->|Sim| C[Verificar acesso à consulta]
+    C --> D[Responder ou negar acesso]
+    B -->|Não| E[Validar identidade e sessão]
+    E --> F{Papel e escopo válidos?}
+    F -->|Não| Z[Bloquear e registrar motivo]
+    F -->|Sim| G{Grant e gates aplicáveis válidos?}
+    G -->|Não| Z
+    G -->|Sim| H[Executar pelo caminho governado]
+    H --> I[Verificar efeito e auditar]
 ```
 
-O ciclo cognitivo canônico é `OBSERVE → CONTEXTUALIZE → ANALYZE → FORMULATE → DECIDE → EXECUTE → MONITOR → LEARN → FOLLOW-UP → REASSESS`. A passagem de leitura para escrita/executação exige autorização explícita e execução governada.
+**Falha fechada (fail closed):** se permissão ou evidência obrigatória não estiver comprovada, a alteração não acontece. A segurança também exige proveniência, isolamento por contexto empresarial e revisão independente em operações protegidas.
 
-## Governança de navegação e IA
+Consulte o [padrão de autorização](09-governance/contracts/standards/ELO_AUTHORIZATION_ENFORCEMENT_STANDARD.md).
 
-Antes de criar ou alterar qualquer artefato, consulte:
+## 10. Evolução e conclusão governada
 
-1. [`AGENTS.md`](AGENTS.md) — regras operacionais para agentes de IA;
-2. [`ELO_REPOSITORY_NAVIGATION_RULES.md`](ELO_REPOSITORY_NAVIGATION_RULES.md) — mapa semântico, autoridade e Loop de Conclusão;
-3. [`ELO_ARTIFACT_METADATA_STANDARD.md`](09-governance/contracts/standards/ELO_ARTIFACT_METADATA_STANDARD.md) — identidade, autoridade e maturidade de artefatos;
-4. [`ELO_AI_AGENT_WORKING_RULES.md`](ELO_AI_AGENT_WORKING_RULES.md) — protocolo detalhado de continuidade entre IAs.
+```mermaid
+flowchart LR
+    A[Diagnosticar] --> B[Evidenciar]
+    B --> C[Corrigir]
+    C --> D[Testar]
+    D --> E[Validar]
+    E --> F[Evolution Gate]
+    F --> G{Aprovação e grant válidos?}
+    G -->|Não| H[Aguardar ou bloquear]
+    G -->|Sim| I[Merge governado]
+    I --> J[Verificar main e produção]
+    J --> K[Aprendizado governado]
+```
 
-Esses documentos orientam navegação, classificação, execução e revisão. Não substituem arquitetura normativa ou ADRs aprovados.
+O **Loop de Conclusão** orienta consolidações: inventariar, classificar, identificar owner, preservar significado, reconciliar referências, testar, validar, integrar e confirmar ausência de órfãos. A regra de evolução é **inspecionar → reutilizar → fortalecer → refatorar → criar somente quando indispensável**.
 
-## Próximo estado
+O [ADR-0020](10-adr/ADR-0020-end-to-end-cycle.md) descreve o ciclo de implementação. CI aprovado ou `READY_FOR_ELO_REVIEW` **não significa** que uma alteração está em `main` ou em produção.
 
-O ciclo de consolidação das variantes duplicadas atualmente identificadas foi concluído para as famílias auditadas. A partir deste ponto, qualquer nova duplicidade deve ser tratada pelo **Loop de Conclusão**, sem remoção automática e sem criação de novas variantes.
+## 11. Ecossistema tecnológico
 
-A próxima evolução arquitetural somente deve começar após a confirmação de que a árvore permanece coerente e que novos artefatos possuem owner canônico explícito.
+O projeto utiliza **Python** para componentes cognitivos e testes; **TypeScript / Next.js** para interfaces; **Supabase / PostgreSQL** para serviços e persistência; **MCP e APIs** para interoperabilidade; **GitHub Actions** para validação; **Vercel** para a interface Web; e adaptadores para modelos e executores externos.
 
-## Ferramentas
+Cada tecnologia possui um papel específico. Nenhuma delas substitui a autoridade do ELO Cognitivo.
 
-- [PTS — Diretrizes e Geradores](08-ai/ELO/DIRETRIZES/PTS/README.md) — owner canônico da PTS Técnica, PTS Pós-Orçamento e validação do fluxo Técnica → Orçamento → Pós → Validação.
+## 12. Estado atual e limitações
+
+**Referência documental: 7 de dezembro de 2026.** Revalidar o estado após novos commits, merges ou implantações.
+
+| Componente | Estado observado | Limitação |
+| --- | --- | --- |
+| Core e orquestração | Código na `main` | Nem todo fluxo do modelo está comprovado end-to-end |
+| Roteamento de IA | Implementação e contratos | Depende de providers e configuração |
+| Forge | Mecanismos e especialistas por domínio | Maturidade variável; promoção governada |
+| `elo-mcp` | Edge Function ativa no Supabase | Leitura sob autorização; conexão do cliente não presumida |
+| `elo-authz` | Edge Function ativa, versão 15 | Novas ações em PR podem não estar implantadas |
+| `elo-data-gateway` | Edge Function ativa, versão 3 | Não prova acesso a qualquer fonte empresarial |
+| ELO Web | Interface Next.js implementada | Preview não é igual à produção |
+| Central de Autorizações | [PR #1234](https://github.com/salvbruno6-hue/Cognitico_IA-corporative/pull/1234) ainda aberta | Não publicada na `main` |
+| Aprendizado autônomo irrestrito | Não comprovado | Evidências e governança necessárias |
+| Merge governado | Workflows versionados | Depende de PR-ready, revisão, grant e gates |
+
+**Maturidade:** *operacional comprovada* = execução real observada; *implementada/testada* = código e testes; *parcial* = apenas alguns caminhos validados; *em validação* = PR/preview; *planejada* = objetivo arquitetural; *não comprovada* = evidência ausente.
+
+## 13. Visão de evolução
+
+O ELO busca aperfeiçoar a continuidade entre solicitações, resultados e aprendizado; reduzir duplicações; ampliar integrações autorizadas; e aumentar a rastreabilidade. Estas são **direções de evolução**, não funcionalidades prometidas como já entregues.
+
+## 14. Documentação técnica e rastreabilidade
+
+| Referência | Papel |
+| --- | --- |
+| [`AGENTS.md`](AGENTS.md) | Regras de atuação e mudança para agentes |
+| [`ELO_REPOSITORY_NAVIGATION_RULES.md`](ELO_REPOSITORY_NAVIGATION_RULES.md) | Navegação canônica e Loop de Conclusão |
+| [Mapa da estrutura](02-architecture-library/ELO_REPOSITORY_CANONICAL_STRUCTURE_MAP.md) | Responsabilidade arquitetural das camadas |
+| [Plataforma cognitiva](05-cognitive-platform/) | Contratos de conhecimento e inteligência |
+| [Mapa MCP](05-cognitive-platform/MCP_CANONICAL_MAP.md) | Integrações e limites de autoridade |
+| [Governança](09-governance/contracts/standards/ELO_AUTHORIZATION_ENFORCEMENT_STANDARD.md) | Segurança, identidade, escopo e permissões |
+| [ADR-0020](10-adr/ADR-0020-end-to-end-cycle.md) | Evolução, gates e merge |
+| [Core](src/elo/core/) | Mecanismos cognitivos compartilhados |
+| [Orquestração](src/elo/application/use_cases/orchestrator.py) | Ciclo cognitivo e encaminhamentos |
+| [ELO Web](apps/elo-web/README.md) | Interface e fronteiras de uso |
+| [Testes](tests/) | Evidência executável |
+| [Workflows](.github/workflows/) | Validação e governança de PRs |
+
+### Comprovação resumida dos dez fluxos
+
+| Fluxos | Fonte principal | Limite |
+| --- | --- | --- |
+| **1–3**: intenção, análise e especialistas | Orquestrador, Intelligence Router, Core e Forge | Integração variável por rota |
+| **4**: ChatGPT e plataformas | Mapa MCP, adaptadores e Web | Conexão do cliente deve ser verificada |
+| **5**: dados empresariais | `elo-mcp` e `elo-data-gateway` | Fontes sob escopo |
+| **6**: execução | `elo-authz` e contratos | Autorização técnica obrigatória |
+| **7**: memória | Plataforma cognitiva e `memory/` | Promoção governada |
+| **8**: evolução | ADR-0020, CI e Evolution Gate | Teste não equivale a merge |
+| **9**: GAPs | Contratos de evidência e governança | Depende do mecanismo disponível |
+| **10**: continuidade | Orquestração e contratos de ciclo | Executor e persistência condicionais |
+
+---
+
+**Princípio central:** uma fonte canônica por responsabilidade, informação com proveniência, execução apenas quando autorizada e evolução baseada em evidências.
