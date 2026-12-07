@@ -24,10 +24,11 @@ A tabela apresenta capacidades ou componentes encontrados no repositório e no r
 
 | Capacidade | Comportamento empresarial | Evidência e maturidade |
 | --- | --- | --- |
-| **Orquestração cognitiva** | Coordena etapas de análise e encaminhamento sem criar nova autoridade | [Orquestrador](src/elo/application/use_cases/orchestrator.py) implementado; integração varia por rota |
+| **Orquestrador canônico (Python)** | Coordena encaminhamentos, consultas ao Forge e decisões sobre execução | [GovernedOrchestrator](src/elo/application/use_cases/orchestrator.py) usado em rotas específicas do [CognitiveCore](src/elo/cognitive/_core.py); não comprovado em toda mensagem Web |
 | **Roteamento de inteligência** | Seleciona caminhos e adaptadores de modelos | [Intelligence Router](src/elo/cognitive/routing/intelligence_router.py) implementado; requer provider configurado |
 | **Core compartilhado** | Oferece mecanismos cognitivos gerais reutilizáveis | [`src/elo/core/`](src/elo/core/) |
 | **Forge e especialistas** | Mantém skills, experiências e técnicas contextuais | [Forge](forge/) e [engenharia do conhecimento](06-knowledge-engineering/); maturidade por especialista |
+| **Simbionte** | Observa capacidades, identifica lacunas e avalia candidatos sem autoridade de promoção | [Visibilidade governada](src/elo/cognitive/symbiont_capability_governance.py), [runtime de skills](src/elo/cognitive/symbiont_skill_runtime.py) e [Evolution Gate](.github/workflows/elo-evolution-gate.yml); ativada por chamadas ou eventos |
 | **Consulta MCP** | Expõe consultas e read-models sob autorização | [`elo-mcp`](supabase/functions/elo-mcp/) ativo no Supabase; acesso depende da sessão |
 | **Autorização e auditoria** | Verifica identidade, sessão, escopo e grants | [`elo-authz`](supabase/functions/elo-authz/) ativo; nem toda evolução em PR está implantada |
 | **Gateway de dados** | Disponibiliza fronteira de integração com dados | [`elo-data-gateway`](supabase/functions/elo-data-gateway/) ativo; fontes dependem de contrato e permissão |
@@ -36,6 +37,33 @@ A tabela apresenta capacidades ou componentes encontrados no repositório e no r
 | **Conhecimento e aprendizado** | Organiza referências, experiências e candidatos a aprendizado | [Plataforma cognitiva](05-cognitive-platform/) e [memória](memory/); promoção automática universal não comprovada |
 
 **Estados:** *implementado/testado* = código e evidência de testes; *serviço ativo* = componente implantado; *operacional comprovado* = comportamento observado na aplicação real; *em validação* = PR ou prévia; *planejado* = proposta sem implementação suficiente.
+
+### Orquestrador e Simbionte — operação interna e acionamento
+
+**Não é necessário mencionar esses componentes no pedido para que um fluxo programado os utilize.** Entretanto, não existe evidência suficiente para afirmar que os dois participem de todas as respostas ou estejam executando continuamente em segundo plano.
+
+| Mecanismo | Responsabilidade | Como é acionado | Limite comprovado |
+| --- | --- | --- | --- |
+| **Orquestrador** | Coordena capacidades, consulta dados do Forge e decide sobre encaminhamentos conforme evidências e autorizações | Métodos do [`GovernedOrchestrator`](src/elo/application/use_cases/orchestrator.py) são chamados pelo [`CognitiveCore`](src/elo/cognitive/_core.py) em rotas específicas, como consulta ao Forge quando habilitada | O código do fluxo padrão do ELO Web não mostra uma chamada direta ao Orquestrador Python |
+| **Simbionte** | Observa estado das capacidades, lacunas e candidatos; produz avaliações sem promover por conta própria | Chamadas de componentes internos Python e execução automática do filtro no [Evolution Gate](.github/workflows/elo-evolution-gate.yml) após eventos GitHub | Não está comprovada observação contínua de cada conversa |
+| **Evolution Gate** | Consolida testes e avaliações para encaminhar mudanças à revisão | `pull_request`, `push` e execução manual conforme workflow | `READY_FOR_ELO_REVIEW` não é autorização de merge |
+| **ELO Web** | Recebe consultas autenticadas e as processa na aplicação | A rota [`/api/cognitive`](apps/elo-web/src/app/api/cognitive/route.ts) aciona [`processLocalCognitiveMission`](apps/elo-web/src/lib/elo-cognitive-core.ts) | O caminho examinado é em TypeScript e não demonstra participação direta dos dois componentes Python |
+
+```mermaid
+flowchart TD
+    W[Solicitação ao ELO Web] --> API[API cognitiva Web]
+    API --> TS[Núcleo local TypeScript]
+    TS --> OUT[Resposta local ou execução Hermes delimitada]
+    P[Requisição recebida pelo CognitiveCore Python] --> C{Rota Forge habilitada?}
+    C -->|Sim| O[GovernedOrchestrator]
+    O --> F[Forge e evidências]
+    C -->|Não| N[Outro processamento cognitivo]
+    PR[Evento de PR no GitHub] --> G[Evolution Gate]
+    G --> S[Filtro da Simbionte]
+    S --> REV[Resultado para revisão governada]
+```
+
+*As três entradas representam caminhos distintos, não uma única cadeia automaticamente executada em cada solicitação.* **Acionamento automático por evento** não é a mesma coisa que **execução contínua**, e **chamada sob demanda por outro componente** não exige que o usuário peça pelo nome.
 
 ## 3. Como o ELO se comporta
 
@@ -258,6 +286,8 @@ Cada tecnologia possui um papel específico. Nenhuma delas substitui a autoridad
 | --- | --- | --- |
 | Core e orquestração | Código na `main` | Nem todo fluxo do modelo está comprovado end-to-end |
 | Roteamento de IA | Implementação e contratos | Depende de providers e configuração |
+| Orquestrador Python | Chamado por rotas do CognitiveCore | Acionamento geral no ELO Web não comprovado |
+| Simbionte | Avaliação de capacidades e filtro automático do Evolution Gate | Não comprovada monitoração contínua de conversas |
 | Forge | Mecanismos e especialistas por domínio | Maturidade variável; promoção governada |
 | `elo-mcp` | Edge Function ativa no Supabase | Leitura sob autorização; conexão do cliente não presumida |
 | `elo-authz` | Edge Function ativa, versão 15 | Novas ações em PR podem não estar implantadas |
@@ -294,12 +324,12 @@ O ELO busca aperfeiçoar a continuidade entre solicitações, resultados e apren
 
 | Fluxos | Fonte principal | Limite |
 | --- | --- | --- |
-| **1–3**: intenção, análise e especialistas | Orquestrador, Intelligence Router, Core e Forge | Integração variável por rota |
+| **1–3**: intenção, análise e especialistas | Orquestrador Python, Intelligence Router, Core e Forge | Invocação depende da rota; não presumir presença na Web |
 | **4**: ChatGPT e plataformas | Mapa MCP, adaptadores e Web | Conexão do cliente deve ser verificada |
 | **5**: dados empresariais | `elo-mcp` e `elo-data-gateway` | Fontes sob escopo |
 | **6**: execução | `elo-authz` e contratos | Autorização técnica obrigatória |
 | **7**: memória | Plataforma cognitiva e `memory/` | Promoção governada |
-| **8**: evolução | ADR-0020, CI e Evolution Gate | Teste não equivale a merge |
+| **8**: evolução | Simbionte, ADR-0020, CI e Evolution Gate | Avaliação por evento não autoriza merge |
 | **9**: GAPs | Contratos de evidência e governança | Depende do mecanismo disponível |
 | **10**: continuidade | Orquestração e contratos de ciclo | Executor e persistência condicionais |
 
