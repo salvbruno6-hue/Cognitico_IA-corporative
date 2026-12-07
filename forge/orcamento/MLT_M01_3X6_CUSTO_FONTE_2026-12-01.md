@@ -1,4 +1,21 @@
-# Leitura canônica atual — M01 padrão (05/12/2026)
+# Leitura canônica atual — M01 padrão (07/12/2026)
+
+Decisão do Analista: reconciliar MON002 (3200900003) com a Lista-Mãe ativa. R$127,67/m² × 2,50 × 1,20 = R$383,01/placa. Cinco placas = R$1.915,05; acréscimo R$311,85/módulo. KIT-M01 legado e KIT-MONTAGEM-M01 ativos vinculados ao MON002; PEND-M01-021 inativo e variantes históricas preservados. Não somar o agregador legado.
+
+| Grupo canônico | Linhas | Custo R$ |
+|---|---:|---:|
+| Estrutura/fabricação | 34 | 6.842,73 |
+| Montagem/fechamento | 24 | 18.062,03 |
+| Elétrica | 31 | 1.035,17 |
+| **Total M01 padrão** | **89** | **25.939,93** |
+
+Fonte viva: Supabase, public.vw_elo_m01_bom_reconciliada; modelos M01 = 25939.93. Controle public.vw_elo_m01_bom_controle: 89 linhas, total e M.O. alinhados; status_lista_mae = GAP_LISTA_MAE, 74 conformes na comparação de preço/unidade e 15 GAPs em 07/12/2026. Consultar detalhes_conformidade antes de apresentar qualquer tabela de modelo padrão. O status de totalização ALINHADO não equivale a conformidade integral com a Lista-Mãe. MON002 conforme; não copiar preços de conjuntos, unidades incompatíveis, zeros, fontes faltantes ou composições sem validação. A auditoria atual é do M01; demais modelos precisam de regras de equivalência próprias, sem promoção ao Core. Preço de aquisição vem da Lista-Mãe, consumo da BOM e conversão documentada. Em caso de mudança, recalcular e reconciliar fontes ativas sob governança; nunca reescrever históricos. SO 258.26 já usa R$383,01/placa, sem novo acréscimo.
+
+Migration aplicada 20261207181436_reconcilia_m01_mon002_controle_lista_mae; SQL de rastreabilidade em forge/orcamento/RECONCILIACAO_M01_MON002_CONTROLE_LISTA_MAE_2026-12-07.sql.
+
+---
+
+# Histórico — M01 padrão (05/12/2026)
 
 **Decisão do Analista:** o custo-base integral do **M01 padrão** é **R$ 25.628,08**, reconciliado em `public.vw_elo_m01_bom_reconciliada`, com **89 linhas**. A versão de 03/12/2026 abaixo é **histórico** e não substitui o estado atual. Toda consulta a kit, BOM e modelo deve identificar o **escopo** do preço antes de comparar, somar ou responder.
 
