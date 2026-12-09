@@ -144,3 +144,19 @@ Este marco complementa as seções anteriores. Referências a "orçamento em abe
 - **Conclusão administrativa/comercial da SO:** não declarada.
 
 O estado operacional é independente do marco de elaboração do orçamento. A mudança foi registrada no Supabase em `public.elo_orcamentos.status='EM_ANDAMENTO'`, preservando `contexto.orcamento_elaborado=true` e o histórico anterior.
+
+
+## 8. Aprendizado por equipamento — vínculo normativo e catálogo
+
+O elaborador solicitou que o ELO **sempre aprenda quantos trabalhadores cada conjunto de equipamentos realmente atende**, vinculando NR-24 aos códigos de módulo existentes, nunca atribuindo capacidade fixa pelo nome do módulo.
+
+Cadeia cognitiva: população por sexo e turno → atividade/exposição → requisito de vaso/lavatório/chuveiro/mictório independente → ficha real de cada produto → quantidade de cada equipamento instalada → déficit por equipamento → reavaliação do arranjo e validação de engenharia.
+
+- MLT.M05: sanitário coletivo misto; conferir vasos, lavatórios, chuveiros e calha.
+- MLT.M09: sanitário de chuveiros sem vasos; possui lavatórios e calha.
+- MLT.M14: sanitário de vasos sem chuveiros; possui lavatórios e calha.
+- M01: módulo amplo usado como vestiário; sua área/armários/circulação são validados conforme 24.4, e não converte automaticamente em equipamento sanitário.
+
+NR-24 24.2.2.1 pode elevar necessidade de lavatórios para 1/10 em certas exposições, ainda que vasos sigam 1/20. NR-24 24.3.5 pode exigir 1 chuveiro por 10 ou por 20, conforme exposição. Portanto, uma planilha que confere apenas vasos e chuveiros é insuficiente; lavatórios e mictórios têm aferição independente.
+
+Ver a seção especializada no ROUTING_RULE_ELO_APRENDER.md neste mesmo diretório. Memória quantitativa vinculada no Supabase, SO 260.26, com conceito NR24_MODEL_EQUIP_* e cenários condicionais. Nenhuma reprecificação ou alteração automática da revisão 0 decorre desse aprendizado.
