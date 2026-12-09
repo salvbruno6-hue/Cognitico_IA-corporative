@@ -110,3 +110,25 @@ Cadeias de raciocínio cadastradas:
 - **Git:** este registro de precedente no diretório canônico `08-ai/ELO/ESPECIALISTAS/ORCAMENTO/APRENDIZADOS/`.
 - **Supabase:** memórias de cálculo adicionais `NR24_*` vinculadas a `SO 260.26` e à varredura `ELO-APRENDER-SO-260.26-20261209`. Os IDs numéricos são gerados pela base e não são inventados.
 - **Gate:** aprendizado da lógica e memórias registrados; a **solução comercial de 16 módulos não obteve homologação NR-24**. Mantêm-se GAPs de área M01, mictórios equivalentes, enquadramento de chuveiro, acessibilidade, planta e materiais de esquadria.
+
+
+## 6. Atualização de estado do orçamento — confirmação do elaborador em 09/12/2026
+
+**Marco operacional confirmado pelo usuário:** o orçamento **JÁ FOI REALIZADO / ELABORADO**, na revisão 0 da PTS POS da **SO 260.26 — ILHA PURA**. Portanto, não o descrever como ainda não iniciado ou não elaborado.
+
+**Distinção de estados a preservar:**
+
+| Dimensão | Estado correto | Evidência |
+|---|---|---|
+| Orçamento / planilha de composição | **ELABORADO — revisão 0, 09/12/2026** | Tabela da planilha de orçamento fornecida pelo elaborador |
+| Quantitativo | **DEFINIDO na planilha** | 1 M05 + 8 M01 + 3 M09 + 4 M14 = 16 módulos |
+| Serviços e mão de obra de adequação | **COMPOSTOS / PRECIFICADOS** | 8 interligações, MDO interna; subtotal com BDI por linha R$ 17.536,14 |
+| Preços de locação dos módulos | **PENDENTES DE INSERÇÃO PELO COMERCIAL** | Declaração explícita do elaborador; não substituir ausência por zero real |
+| Aprovação/homologação NR-24 | **PENDENTE DE VALIDAÇÃO TÉCNICA** | Área dos vestiários M01, equivalência dos mictórios, configuração física e enquadramento aplicável |
+| Orçamento integral final / aprovação comercial | **NÃO COMPROVADO** | Não foram fornecidos os preços unitários de locação dos 16 módulos |
+
+**Interpretação canônica:** **orçamento elaborado** não significa **orçamento completamente precificado, aprovado ou homologado**. O trabalho do orçamentista já foi realizado e não deve ser reapresentado como tarefa a executar. O que resta é complementação de preços pelo Comercial e validações aplicáveis.
+
+Este marco complementa as seções anteriores. Referências a "orçamento em aberto", "não fechado" ou "parcial" devem ser lidas exclusivamente como **pendência de precificação comercial dos módulos**, jamais como ausência do orçamento elaborado.
+
+**Ação de governança:** manter o registro cognitivo como experiência/precedente da SO; não promover o status de elaboração a conformidade normativa ou conclusão de contrato.
