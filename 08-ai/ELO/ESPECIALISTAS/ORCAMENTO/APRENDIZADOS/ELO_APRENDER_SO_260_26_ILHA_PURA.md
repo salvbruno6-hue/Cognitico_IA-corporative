@@ -132,3 +132,15 @@ Cadeias de raciocínio cadastradas:
 Este marco complementa as seções anteriores. Referências a "orçamento em aberto", "não fechado" ou "parcial" devem ser lidas exclusivamente como **pendência de precificação comercial dos módulos**, jamais como ausência do orçamento elaborado.
 
 **Ação de governança:** manter o registro cognitivo como experiência/precedente da SO; não promover o status de elaboração a conformidade normativa ou conclusão de contrato.
+
+## 7. Estado operacional da SO — atualização solicitada em 09/12/2026
+
+**Status operacional vigente: EM ANDAMENTO.** O elaborador determinou manter a SO 260.26 em andamento, ainda que a planilha de orçamento (revisão 0) já tenha sido elaborada.
+
+- **Orçamento:** ELABORADO, sem retroceder o marco concluído.
+- **SO / fluxo operacional:** EM ANDAMENTO.
+- **Preços de locação dos módulos:** PENDENTE DO COMERCIAL.
+- **Validação NR-24 / engenharia:** PENDENTE.
+- **Conclusão administrativa/comercial da SO:** não declarada.
+
+O estado operacional é independente do marco de elaboração do orçamento. A mudança foi registrada no Supabase em `public.elo_orcamentos.status='EM_ANDAMENTO'`, preservando `contexto.orcamento_elaborado=true` e o histórico anterior.
