@@ -75,3 +75,34 @@ ELE052/ELE051/ELE053: 12,87 m cada, R$2,43/m, R$31,27 cada, total R$93,81 com ar
 ## Governança
 
 Persistência em public.elo_orcamento_memoria, conceito LEITURA_PLANTA_PERCURSO_CABOS_M01_R01. Reutilização como candidato de metodologia, não como metragem fixa ou conhecimento validado do Core. Consultar Lista-Mãe a cada orçamento. Validação em novos casos e Evolution Gate antes de promover. Preservar BOM e EXCs vigentes.
+
+## Evolução R02 — EXC parametrizado como base, não multiplicador cego
+
+Decisão do Analista em 09/12/2026: para orçar múltiplos pontos, o EXC unitário pode ser usado como **referência inicial de composição e produtividade**, mas a multiplicação direta pelo número de pontos só é válida quando o escopo unitário se repete integralmente sem compartilhamento de circuito, infraestrutura ou percurso.
+
+### Regra de decisão
+
+| Parcela | Tratamento |
+|---|---|
+| Tomada, caixa, espelho | multiplicar pela quantidade de pontos |
+| Disjuntor/proteção | quantificar por circuito/projeto, não por tomada |
+| Cabos | medir percurso e multiplicar pelos condutores de cada trecho |
+| Dutopop/canaleta | medir somente a infraestrutura efetivamente nova/necessária |
+| Mão de obra | usar produtividade do EXC como referência e ajustar por complexidade/escopo |
+| Itens compartilhados | lançar uma vez; evitar multiplicação e dupla contagem |
+
+### Teste no caso M01
+
+EXC-011 cadastrado: R$95,65/un. Multiplicação simples: 3 × 95,65 = **R$286,95**. Orçamento analítico adotado: **R$363,25**. Diferença: **R$76,30**, equivalente a 21,00% abaixo do analítico.
+
+A causa é estrutural: 3 × EXC-011 pressupõe apenas 11,70 m de cabos (3 pontos × 1,30 m × 3 condutores), enquanto o caso adotou 38,61 m; por outro lado, multiplicaria o Dutopop para 6 m, quando o orçamento adotou 4 m; e não inclui o disjuntor do novo circuito. Portanto, a composição parametrizada deve ser **decomposta em parcelas fixas, variáveis por ponto, variáveis por metragem e compartilhadas por circuito**.
+
+### GAP do EXC-011
+
+O valor cadastrado do EXC-011 é R$95,65 e a memória validada 45 preserva materiais R$44,48 + M.O. R$51,17. Porém, as linhas atualmente detalhadas do EXC-011 totalizam R$42,98 em materiais + R$51,17 de M.O. = R$94,15. Há diferença de R$1,50 a reconciliar antes de tratar o EXC como composição fechada canônica. Isso não invalida seu uso como referência de estrutura e produtividade.
+
+### Fórmula de orçamento híbrido
+
+**Custo = custos fixos por circuito + Σ custos por ponto + Σ (metragem × custo unitário) + mão de obra ajustada − parcelas compartilhadas duplicadas.**
+
+Critério ELO: primeiro procurar EXC existente; depois decompor a composição; substituir quantitativos sensíveis ao projeto por leitura do desenho/memória; preservar preços da Lista-Mãe; reconciliar diferenças; somente então fechar o custo. Multiplicação direta permanece permitida apenas quando a equivalência integral do escopo for comprovada.
