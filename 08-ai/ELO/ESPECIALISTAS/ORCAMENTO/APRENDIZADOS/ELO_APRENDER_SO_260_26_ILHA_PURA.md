@@ -61,3 +61,52 @@ Cadeias de raciocínio cadastradas:
 - BDI corrigido por referência de abrangência de célula; divergência centesimal do arredondamento preservada como observação.
 - Os valores de locação dos módulos aguardam o Comercial, logo o orçamento não está fechado.
 - **Status de aprendizado:** experiência documentada; memórias quantitativas persistidas; regras generalizáveis não promovidas ao Core; validação técnica/precificação permanecem pendentes. Laboratório Virtual não acionado.
+
+
+## 5. Aprendizado aprofundado — COMO a solução modular foi pensada para NR-24 (complemento 2026-12-09)
+
+**Demanda expressa do analista:** registrar a lógica de concepção e de adequação dos modelos para servir de método em novas SOs, e não copiar o número final de módulos. **Situação:** precedente governado, sem certificação de conformidade.
+
+### 5.1 Árvore de raciocínio: requisito → equipamento → produto → complemento → validação
+
+1. **Identificar a população dimensionadora e seu contexto:** SO informa cerca de 400 colaboradores, cerca de 30 mulheres; o maior turno real não foi documentado. O Analista adotou, para o cenário orçamentário conservador, 370 homens e 30 mulheres em um mesmo turno. Essa hipótese não é regra da NR-24.
+2. **Classificar os ambientes por função:** (a) sanitários: bacias **e** lavatórios, mictórios masculinos; (b) banho: chuveiros quando a atividade se enquadrar na NR-24 24.3.5; (c) vestiário: troca de roupas, armários, assentos e **área útil**. Um equipamento atender a seu quociente não significa que o complexo inteiro esteja conforme.
+3. **Calcular a necessidade por sexo e por equipamento, separadamente**, antes de selecionar módulos. Na hipótese 1/20: mulheres `ceil(30/20)=2` instalações sanitárias e 2 chuveiros; homens `ceil(370/20)=19` instalações sanitárias e 19 chuveiros. Para homens, mictórios conforme condição de data `ceil(100/20)+ceil(270/50)=11` equivalentes. Quantidades normativas e condicionantes constam na NR-24; dados matemáticos deste caso estão nas memórias Supabase `NR24_*`.
+4. **Consultar composição interna real por código**, sem presumir pelo título: M05=3 vasos+3 lavatórios+4 chuveiros+1 calha de mictório; M09=7 chuveiros+3 lavatórios+1 calha; M14=7 vasos+3 lavatórios+1 calha; M01=ambiente amplo destinado ao vestiário nesta SO, sem computar como instalação sanitária. Quadro físico não substitui análise geométrica dos pontos e equipamentos.
+5. **Setor feminino: aproveitar multifunção antes de duplicar módulos.** O M05 tem 3 conjuntos possíveis vaso+lavatório para 2 instalações exigidas e 4 chuveiros para 2, na hipótese 1/20; portanto é suficiente **quantitativamente** para as 30 mulheres, sem exigir M14 nem M09 adicionais no feminino. O M01 feminino tem função distinta: armários e troca.
+6. **Setor masculino: especializar por função e conferir o componente limitante.** Três M14 fornecem 21 vasos, e três M09 fornecem 21 chuveiros; mas estes **seis módulos** oferecem somente 18 lavatórios (3 por módulo), abaixo das 19 instalações sanitárias por 20 homens. Um **quarto M14** foi adotado no orçamento: quatro M14 + três M09 = 28 vasos, 21 chuveiros e 21 lavatórios, cobrindo as necessidades quantitativas consideradas, mesmo com excedente de vasos. **Aprendizado:** não usar 7 vasos ×20 para dar capacidade normativa automática a cada M14; o cálculo deve considerar lavatórios do conjunto e sua disposição/acesso.
+7. **Mictórios são uma verificação independente:** as sete calhas masculinas de 1,20 m NÃO provam, sozinhas, 11 posições equivalentes. Com anteparos, 0,60 m por posição → até 14 equivalentes se medidas livres forem comprovadas; sem anteparos, 0,80 m por posição → 7 equivalentes. Verificar desenho, anteparos, critérios normativos e data de construção antes de homologar.
+8. **Associar vestiário com função própria:** Analista decidiu acrescentar 1 M01 junto a cada um dos 8 sanitários (1 M05 +3 M09+4 M14) → 8 M01 e 16 módulos; esta é **decisão de arranjo/acoplamento**, não exigência de que a NR-24 mande '1 vestiário por sanitário'.
+9. **GATE DE ÁREA / CONFORTO:** conferir número de usuários que realmente necessitam de troca e respectivos turnos; norma 24.4.2 para até 750 exige `A_unit = 1,5-N/1000` m²/usuário. Se todos os 370 homens e 30 mulheres forem usuários em grupos separados, a área derivada é 418,10 m² (masculino) +44,10 m² (feminino)=462,20 m². A área útil dos M01 **não foi validada**; 8 M01 NÃO podem ser declarados suficientes. A área 13,63 m² foi informada para os módulos sanitários, não comprovada para M01. **Portanto, escolha 1:1 permanece preliminar e exige revisão de solução antes da conformidade.**
+10. **Adequação versus equipamento incorporado:** M05/M09/M14 já possuem básculas; o M01 tem janelas e o Analista determinou substituí-las por básculas para o arranjo. Verificar número de esquadrias, vãos, reforços e custos, sem duplicar adaptação nos sanitários.
+11. **Separar engenharia, quantidade e preço:** 8 pares sanitário+M01 motivaram 8 serviços de interligação na planilha; equipe de adequação é contabilizada separadamente. Potência elétrica de chuveiros é 5.500 W/unidade no M05/M09, com alimentação trifásica, quadro IP65, DR e DPS como dados de referência, não projeto homologado. BDI locação 65% e preços dos 16 módulos dependem do orçamento Comercial.
+12. **Validar transição normativa:** a versão oficial NR-24 com alterações de 2026 e Anexo IV (módulos pré-fabricados) deve ser consultada quanto a vigência e transição; NR-24 e NR-18 podem ter exigências simultâneas, mas uma norma não deve ser inventada como substituta da outra.
+
+### 5.2 Distinção central aprendida
+
+**Três perguntas diferentes, três resultados diferentes:**
+
+- **Consegue atender pela contagem de equipamentos?** Comparar demanda normativa × equipamentos acessíveis por sexo. **Neste cenário:** análise preliminar positiva para bacias/lavatórios/chuveiros, condicionada ao enquadramento de 1/20 e layout.
+- **Consegue operar no pico real?** Validar fluxos, simultaneidade, acesso, privacidade, água, efluentes e elétrica. **Situação:** pendente.
+- **É conforme a NR-24 como vestiário completo?** Validar área, assentos, armários, conforto, Anexo IV e aplicabilidade do texto vigente. **Situação:** NÃO comprovada; área de vestiário é GAP crítico.
+
+### 5.3 Regra de decisão para novas SOs — CANDIDATA, não promovida ao Core
+
+`SO + turno de maior contingente + população por sexo + risco/atividade`
+→ `matriz de necessidades por equipamento e área`
+→ `catálogo de módulos por componentes reais`
+→ `combinação funcional e componente limitante`
+→ `verificação de mictórios, vestiários, acesso e capacidade dos sistemas`
+→ `seleção/acoplamento de módulos; diferença padrão/adaptação`
+→ `memória de cálculo, MDO, serviços, BDI, preço comercial separado`
+→ `engenharia valida → Evolution Gate → liberar uso`.
+
+**Anti-padrões proibidos:** (i) '7 vasos = 140 pessoas' sem lavatórios; (ii) somar chuveiros e vasos como se fossem um mesmo tipo de capacidade; (iii) '8 M01 = vestiário NR-24 aprovado'; (iv) repetir 1:1 como solução genérica; (v) chamar preço parcial de total global definitivo; (vi) promover o resultado de Forge à inteligência normativa Core.
+
+### 5.4 Fontes e persistência
+
+- **Origem documental específica:** `260_LHA PURA_D.pdf`, `PTS_TEC_SO_260_26_ILHA_PURA.docx`, fichas M05/M09/M14 e tabela PTS POS compartilhadas no diálogo em 09/12/2026.
+- **Norma de autoridade externa:** Ministério do Trabalho e Emprego, NR-24 atualizada com Portarias MTE 1.590 e 1.591/2026, incluindo Anexo IV e respectivas transições.
+- **Git:** este registro de precedente no diretório canônico `08-ai/ELO/ESPECIALISTAS/ORCAMENTO/APRENDIZADOS/`.
+- **Supabase:** memórias de cálculo adicionais `NR24_*` vinculadas a `SO 260.26` e à varredura `ELO-APRENDER-SO-260.26-20261209`. Os IDs numéricos são gerados pela base e não são inventados.
+- **Gate:** aprendizado da lógica e memórias registrados; a **solução comercial de 16 módulos não obteve homologação NR-24**. Mantêm-se GAPs de área M01, mictórios equivalentes, enquadramento de chuveiro, acessibilidade, planta e materiais de esquadria.
