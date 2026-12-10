@@ -179,3 +179,50 @@ Ver a seção especializada no ROUTING_RULE_ELO_APRENDER.md neste mesmo diretór
 **Retificação de quantidade, 10/12/2026 — EXC-060:** por solicitação do elaborador, o consumo do **GEL NORPOL COLTE** foi alterado de **3,00 L para 2,00 L**, com preço-fonte mantido em R$ 31,46/L, subtotal corrigido para R$ 62,92. **Catalisador M50 permanece 0,055 L**, sem alteração. A redução é R$ 31,46 por conjunto. O custo histórico atualizado do EXC-060 passou de R$ 463,80 para **R$ 432,34 por conjunto, sem BDI**; na hipótese de quatro conjuntos, R$ 1.729,36 sem BDI. As divergências anteriores de centavos e as validações hidráulicas continuam registradas. Valores de memória, itens e cabeçalho conferidos em Supabase; EXC-060 continua **inativo**, sem alteração da Rev. 0.
 
 **Revisão de custo por Lista-Mãe (10/12/2026):** para o EXC-060, confirmou-se equivalência de unidade **FRP010 RESINA POLIÉSTER PARA LAMINAÇÃO**, 5 KG, preço corrente cadastrado **R$ 16,50/KG**, total R$ 82,50 (ante R$ 90,75). A alteração foi feita diretamente na linha de material e seu vínculo ao código FRP010; gatilho do Supabase recalculou o EXC para **R$ 424,09 sem BDI** (menos R$ 8,25), preservando quantidade de gel NORPOL de **2 L**. Quatro conjuntos como cenário: **R$ 1.696,36 sem BDI**. Os demais materiais continuam com preço histórico da composição pois os cadastros existentes usam unidades/embalagens sem fator de conversão validado (FRP008 RL vs KG, FRP003 PÇ vs L, FRP004 LT vs G e FRP007 BL vs L). Sifão HID060 e torneira HID059 são similares, mas equivalência técnica do componente não foi confirmada; não substituir por mera semelhança. **GAP: preço total é misto (Lista-Mãe + composição histórica), não valor integralmente atualizado pela Lista-Mãe.** Estado do EXC-060 continua INATIVO/PENDENTE; a Rev.0 permanece inalterada.
+
+
+## 10. ELO APRENDER — Rev. 0 de 10/12/2026: 44 módulos, 3 lavatórios triplos e auditoria de fechamento
+
+**Documento-fonte:** PLANILHA DE ORÇAMENTO LOCAÇÃO, SO 260.26 ILHA PURA, Rio de Janeiro Centro, Rev. 0 de 10/12/2026, elaborador Bruno Salvador, revisor Tiago Taboza. **Não modificar a planilha comercial sem nova revisão aprovada.** A presente seção reconstrói a decisão, não declara projeto conforme nem preço fechado. Liga aos aprendizados existentes de NR-24 / M01 / EXC-060, evitando regra cognitiva paralela.
+
+### 10.1 Premissas e decisão comercial observada
+
+- População do cenário: **370 homens e 30 mulheres**. Equipamentos simulados separadamente por sexo e natureza: vaso **1/20**, chuveiro **1/10**, lavatório **1/10**. Os parâmetros de 1/10 são **condicionais** à classificação da atividade/exposição NR-24; não foram homologados para este empreendimento. NR-24 vigente à data da SO, inclusive alterações 2026 e Anexo IV, exige conferência de vigência por subitem. Documento `Normas_NR24_Refeitorios.docx` trata de refeitórios e não dimensiona vestiários.
+- Modelos comerciais: **1 MLT.M05** (feminino); **34 MLT.M01**, distribuídos em 30 masculino + 4 feminino; **5 MLT.M09** (masculino, 7 chuveiros + 3 lavatórios cada); **4 MLT.M14** (masculino, 7 vasos + 3 lavatórios cada). Total **44 módulos**, **39 masculinos e 5 femininos**. Equipamentos do M05: 3 vasos, 4 chuveiros, 3 lavatórios. M01 não contém equipamentos sanitários cadastrais.
+- Equipamentos masculinos físicos: **28 vasos**, **35 chuveiros**, **27 lavatórios**; exigidos condicionalmente 19 vasos, 37 chuveiros, 37 lavatórios. **GAP de 2 chuveiros** e **10 lavatórios antes da adaptação**. Feminino M05: 3 vasos para 2, 4 chuveiros para 3, 3 lavatórios para 3 (cenário).
+- Vestiário M01 com área útil cadastral **13,62 m²/un**. Masculino **30 × 13,62 = 408,60 m²**, mínimo teórico **370 × (1,5 − 370/1000) = 418,10 m²**, déficit **9,50 m²**, mínimo 31 M01. Feminino **4 × 13,62 = 54,48 m²**, mínimo **30 × (1,5 − 30/1000) = 44,10 m²**, suficiente em área nominal. Setores separados, não compensar déficits. Área total não equivale a circulação livre; conferir armários, bancos, portas e layout.
+
+### 10.2 Adaptação EXC-060 incluída na Rev.0
+
+- Linha **2.2.2**: **3 conjuntos de lavatório triplo** × **R$ 424,09** = **R$ 1.272,27** sem BDI, **R$ 2.099,25** com BDI 65%, utilizando referência do EXC-060. Na memória EXC-060 o gel NORPOL permanece 2 L e a resina 5 kg × R$ 16,50/kg da Lista-Mãe; demais insumos com GAPS de equivalência/unidade, estado **inativo**.
+- Três conjuntos de *três posições teóricas* equivalem a 9 lavatórios: **27 + 9 = 36**, contra **37** exigidos no cenário masculino 1/10. **Déficit remanescente de uma posição**. A fonte menciona **uma bica por conjunto**; sem comprovar três torneiras/posições normativamente válidas, nem essas nove posições podem ser dadas por atendidas. O cálculo matemático necessário seria teto(10/3)=**4 conjuntos**, mas esta Rev.0 inclui **3**, decisão comercial preservada para auditoria; nenhuma substituição silenciosa.
+- Incluir fabricação+acessórios+instalação do EXC-060 **uma única vez**; não duplicar MDO incluída no EXC com MDO geral da SO. A MDO interna de quatro dias deve ser examinada pelo escopo distinto.
+
+### 10.3 Composição financeira e duplicidade apurada
+
+| Componente | Sem BDI informado (R$) | Com BDI 65%, planilha (R$) |
+| --- | ---: | ---: |
+| 22 interligações × 1.200 | 26.400,00 | 43.560,00 |
+| 2 kits de portas × 900 | 1.800,00 | 2.970,00 |
+| 3 EXC-060 × 424,09 | 1.272,27 | 2.099,25 |
+| MDO interna, subtotal declarado | 4.111,84 | 6.784,54 |
+| **Soma das linhas** | **33.584,11** | **55.413,79** |
+| **Subtotal geral publicado Rev.0** | **59.984,11** | **98.973,79** |
+| **Duplicação das interligações** | **26.400,00** | **43.560,00** |
+
+- O subtotal publicado inclui exatamente **uma segunda vez** o valor das interligações (sem BDI e com BDI). O BDI agregado de R$ 38.989,67 reflete o subtotal base errado de R$ 59.984,11. Não denominar **R$ 98.973,79** de total validado.
+- A soma dos valores *com BDI* já arredondados da planilha resulta em **R$ 55.413,79**; aplicar 65% ao agregado *sem BDI declarado* **R$ 33.584,11** e arredondar uma única vez dá **R$ 55.413,78**. **GAP de R$ 0,01 por método de arredondamento**, a definir na planilha. MDO declarada sem BDI R$ 4.111,84, mas soma das três parcelas lançadas R$ 4.111,85. Corrigir fórmulas/critério antes da próxima revisão.
+- Quantidade de interligações **22 = 44/2** é premissa aritmética do orçamento, não validação do arranjo físico; verificar pares, interfaces e setor masculino/feminino. São **39 módulos masculinos e 5 femininos**, ambos grupos ímpares.
+- Os **44 módulos de locação têm preço unitário em branco e R$ 0,00 no comercial**; administração local não quantificada. Logo o orçamento não possui fechamento comercial integral, mesmo corrigindo o subtotal financeiro.
+- Não misturar orçamento contratual (versão Rev.0) com custo corrigido da auditoria; exigir revisão formal antes de mudar condições/linhas e validar engenharia/NR-24/EXC-060.
+
+### 10.4 Rastreabilidade e regras candidatas
+
+Registros quantitativos persistentes em `public.elo_orcamento_memoria`:
+- `SO26026_REV0_DIMENSIONAMENTO_44_MODULOS` (ID Supabase **210**).
+- `SO26026_REV0_LAVATORIOS_TRIPLOS_TRES` (ID **211**).
+- `SO26026_REV0_FECHAMENTO_BDI_DUPLICIDADE` (ID **212**).
+
+Cálculos com memória vinculada em `public.elo_orcamento_calculos_aprendidos`: IDs **182**, **183** e **184**, respectivamente. Esses IDs foram retornados pelo banco, não fabricados.
+
+**Fluxo cognitivo reutilizável restrito ao Forge/Orçamento:** população por sexo e turno → parametrização condicional por equipamento → ficha real de cada modelo → demanda mínima independente por vasos, chuveiros, lavatórios, mictórios → vestiário/área/circulação/armários → seleção quantitativa por modelo → adaptações compostas com precedentes EXC, verificando posições funcionais e evitando dupla contagem de MDO → interligações reais por layout → soma linha a linha sem e com BDI → verificação de arredondamento, duplicidades e preços comerciais → GAP + evolução governada. **Cenário matemático não equivale a compliance ou fechamento financeiro.** Aplicações futuras precisam de validação da nova SO; promoção ao Core depende de generalização, testes e Evolution Gate.
