@@ -9,14 +9,14 @@
 | Aplicação | Escritório, alojamento, apoio operacional ou uso geral |
 | Comprimento externo | 6000 mm |
 | Largura externa | 2440 mm |
-| Altura externa específica do MLT.M01 | **2985 mm** |
+| Altura externa do chassi atual sem bolsa | **3010 mm** |
 | Área externa/nominal | **14,64 m²** |
-| Área útil interna de referência para 20 pés | **13,62 m²** |
+| Área útil interna do chassi atual sem bolsa | **13,63 m²** |
 
 ### Regra de área
 O valor de **14,64 m²** corresponde à área nominal externa obtida pelas dimensões 6000 × 2440 mm. Portanto, **não deve ser apresentado como área útil interna**.
 
-Para o MLT.M01, a área útil deve ser tratada como **13,62 m²**, conforme regra corporativa de área útil dos módulos de 20 pés, até existir uma ficha dimensional interna específica que substitua esse valor.
+Para o MLT.M01 no **chassi atual sem bolsa**, a área útil interna vigente é **13,63 m²** e a dimensão externa é **6000 × 2440 × 3010 mm**, conforme correção do Analista de 10/12/2026. Os valores 13,62 m² e altura 2985 mm permanecem apenas como referências históricas substituídas.
 
 ## 2. Componentes construtivos
 
@@ -43,7 +43,7 @@ Para o MLT.M01, a área útil deve ser tratada como **13,62 m²**, conforme regr
 | Item | Quantidade / dimensão |
 |---|---|
 | Porta de acesso | 01 unidade — 800 × 2100 mm — painel PIR |
-| Janelas | 02 unidades — correr, alumínio branco, 800 × 1200 mm, vidro 4 mm, com grade metálica externa (ESQ004; revisão do Analista de 05/12/2026) |
+| Janelas | 02 unidades — correr, alumínio branco, **790 × 1200 mm**, vidro 4 mm, com grade metálica externa — padrão físico vigente confirmado em 10/12/2026. O vínculo de custo com ESQ004/PEND-M01-019 permanece GAP até reconciliação com ESQ005/ESQ018. |
 | Abertura para ar-condicionado de janela | 01 unidade — 410 × 690 mm |
 
 A abertura de 410 × 690 mm é infraestrutura para equipamento de janela. O equipamento de ar-condicionado não deve ser considerado padrão salvo se expressamente previsto na composição/orçamento do modelo.
@@ -79,15 +79,15 @@ A descrição geral **127/220 V – 2F + N + T** não deve ser atribuída automa
 |---|---|
 | Modelo | MLT.M01 |
 | Tipo | Módulo Amplo 20 pés |
-| Dimensão externa | 6000 × 2440 × 2985 mm |
+| Dimensão externa | 6000 × 2440 × 3010 mm |
 | Área nominal externa | 14,64 m² |
-| Área útil de referência | 13,62 m² |
+| Área útil interna | 13,63 m² |
 | Parede | PIR 40 mm |
 | Forro | PIR 32 mm |
 | Piso estrutural | Painel Wall 30 mm |
 | Piso de acabamento | LVT 2 mm |
 | Porta | 800 × 2100 mm |
-| Janelas | 2 unidades |
+| Janelas | 2 unidades — 790 × 1200 mm |
 | Abertura AC | 410 × 690 mm |
 | Alimentação elétrica | 220 V monofásico |
 | Luminárias | 3 × LED 36 W |
@@ -102,3 +102,7 @@ Esta ficha é a fonte específica do MLT.M01 para atributos próprios do modelo.
 Não usar 14,64 m² como área útil. Não importar automaticamente a alimentação 127/220 V – 2F + N + T do catálogo geral. Não importar DR/DPS do padrão sanitário. Não assumir instalação de equipamento de ar-condicionado apenas pela existência da abertura.
 
 Se surgir outro documento com valor diferente para qualquer atributo acima, registrar a divergência e encaminhar ao **Setor de Planejamento** antes de atualizar esta ficha.
+
+
+### Revisão dimensional R02 — 10/12/2026
+Correção explícita do Analista: o chassi atual **sem bolsa** possui área interna de **13,63 m²**, dimensões externas **6000 × 2440 × 3010 mm**, porta padrão com **800 mm de largura** e janela padrão **790 × 1200 mm** quando aplicável. Para o M01, a especificação física de janela foi atualizada; o custo/BOM associado à antiga referência 800 × 1200 permanece GAP separado e não foi alterado nesta revisão.
