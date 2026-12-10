@@ -1,6 +1,6 @@
 # ELO — Fichas técnicas consolidadas MLT.M04, MLT.M20 e MLT.M27
 
-**Revisão vigente:** R01 — 10/12/2026  
+**Revisão vigente:** R02 — 10/12/2026  
 **Autoridade:** atualização explícita do Analista + associação de fontes existentes somente quando compatíveis.  
 **Regra:** a ficha específica do modelo prevalece sobre dimensões genéricas de 20 pés. Fontes históricas divergentes permanecem rastreadas como GAP e não são apagadas.
 
@@ -17,7 +17,7 @@
 |---|---|
 | Classe | Módulos 20 pés — Atendimento ao Público |
 | Área útil interna | **13,63 m²** |
-| Dimensões externas | **6000 × 2440 × 2985 mm** |
+| Dimensões externas | **6000 × 2440 × 3010 mm** |
 | Uso | Atendimento / venda |
 | Complexidade | Simples |
 | Estrutura | Estrutura modular galvanizada, perfis UDC, colunas conformadas, travamentos e conectores de içamento |
@@ -41,7 +41,7 @@ M04 permanece modelo padrão oficial conforme regra canônica existente.
 |---|---|
 | Classe | Módulos 20 pés — Uso Misto |
 | Área útil interna | **13,63 m²** |
-| Dimensões externas | **6000 × 2440 × 2985 mm** |
+| Dimensões externas | **6000 × 2440 × 3010 mm** |
 | Uso | Dois ambientes independentes |
 | Complexidade | Médio |
 | Estrutura | Aço galvanizado AISI 1020 — chassi 2,7 mm / colunas 1,95 mm |
@@ -52,7 +52,7 @@ M04 permanece modelo padrão oficial conforme regra canônica existente.
 | Revestimento | LVT 2 mm, classe T, 9 dB |
 | Divisão interna | Parede PIR |
 | Portas | 2 × 800 × 2100 mm |
-| Janelas | 2 de correr com grades — **dimensão pendente** |
+| Janelas | 2 de correr com grades — **790 × 1200 mm** |
 | Janela AC | 2 × 410 × 690 mm |
 | Carga admissível | 150 kgf/m² |
 | Elétrica associada | Dutopop; 2 luminárias 2×18 W; 3 TUG 127 V; 2 pontos de telefonia; 2 TUE 220 V para AC; instalações até a saída do módulo |
@@ -64,7 +64,7 @@ A prancha ARQ de 13/03/2025 possui inconsistências internas:
 - planta: janelas **900 × 1200 mm**; descrição: **790 × 1200 mm**;
 - altura externa histórica: **2910 mm**.
 
-A revisão vigente confirma porta 800 × 2100 e altura 2985 mm. A dimensão das janelas fica **PENDENTE**; não escolher 790 ou 900 mm sem nova evidência.
+A revisão R02 confirma porta **800 × 2100 mm**, altura externa **3010 mm** e janela padrão **790 × 1200 mm**. O valor 900 × 1200 mm da planta histórica permanece divergente; a descrição histórica de 790 × 1200 mm passa a corroborar a revisão atual.
 
 ## MLT.M27 — Módulo Almoxarifado 20 pés
 
@@ -72,7 +72,7 @@ A revisão vigente confirma porta 800 × 2100 e altura 2985 mm. A dimensão das 
 |---|---|
 | Classe | Módulos 20 pés — Apoio |
 | Área útil interna | **13,63 m²** |
-| Dimensões externas | **6000 × 2440 × 2985 mm** |
+| Dimensões externas | **6000 × 2440 × 3010 mm** |
 | Uso | Armazenamento com prateleiras |
 | Complexidade | Médio |
 | Estrutura | Estrutura modular galvanizada, perfis UDC, colunas conformadas, travamentos e conectores de içamento |
@@ -92,16 +92,16 @@ Prateleiras metálicas são padrão exclusivo do MLT.M27; fora do M27 são exced
 
 ### GAP histórico M27
 
-A prancha ARQ de 2025 informa altura externa 2910 mm e porta 850 × 2100 mm. A revisão vigente informa **2985 mm** e **800 × 2100 mm**. Os valores históricos são preservados como divergentes, não vigentes.
+A prancha ARQ de 2025 informa altura externa 2910 mm e porta 850 × 2100 mm. A revisão R01 chegou a registrar 2985 mm; a correção R02 do Analista estabelece **3010 mm** e **800 × 2100 mm**. Os valores 2910/2985 e a porta 850 mm são preservados apenas como histórico divergente/substituído.
 
 ## Dimensional e área
 
 Para estes três modelos:
 - área útil específica vigente: **13,63 m²**;
 - área bruta de implantação pela dimensão externa 6000 × 2440: **14,64 m²**;
-- altura externa específica: **2985 mm**.
+- altura externa vigente do chassi sem bolsa: **3010 mm**.
 
-A regra genérica de 13,62 m² para módulos de 20 pés permanece apenas como referência de fallback e não substitui ficha específica.
+A área útil interna vigente do novo chassi sem bolsa é **13,63 m²**. Os registros anteriores de 13,62 m² e 2985 mm são históricos/substituídos.
 
 ## Fontes associadas
 
@@ -115,3 +115,7 @@ A regra genérica de 13,62 m² para módulos de 20 pés permanece apenas como re
 ## Limite de interpretação
 
 Não transferir automaticamente carga admissível, prateleiras, quantidade elétrica, dimensões de esquadrias ou configuração interna para outros modelos. Componentes e custos devem ser reconciliados com BOM/Lista-Mãe quando o orçamento exigir quantidade ou preço.
+
+
+## Correção R02 — chassi sem bolsa
+O Analista confirmou em 10/12/2026 que o **novo chassi sem bolsa** tem **13,63 m² internos** e **6000 × 2440 × 3010 mm externos**. Porta padrão: **800 mm de largura**. Janela padrão: **790 × 1200 mm** quando aplicável. Esta correção substitui a altura 2985 mm registrada na R01. Para M20, 790 × 1200 mm resolve o GAP dimensional da janela; 900 × 1200 mm permanece evidência histórica divergente.
