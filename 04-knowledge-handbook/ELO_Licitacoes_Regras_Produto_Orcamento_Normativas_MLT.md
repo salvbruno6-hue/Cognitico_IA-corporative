@@ -15,7 +15,8 @@ Quando uma regra normativa for utilizada em resposta externa e houver necessidad
 | ORÇAMENTO | Split é classificado como excedente | Orçamento |
 | ORÇAMENTO | Porta dupla é classificada como excedente | Orçamento |
 | PRODUTO | Piso cimentício ou Painel Wall conforme especificação do modelo | Produto/modelo |
-| PRODUTO | Área útil oficial do módulo 20 pés = **13,62 m²** | Dimensional |
+| PRODUTO | Área útil genérica de referência do módulo 20 pés = **13,62 m²**; quando houver ficha específica do modelo, ela prevalece | Dimensional |
+| PRODUTO | MLT.M04, MLT.M20 e MLT.M27: área útil específica vigente = **13,63 m²** e dimensões externas = **6000 × 2440 × 2985 mm** (rev. 10/12/2026) | Produto/modelo |
 | PRODUTO | Ar-condicionado de janela é padrão apenas quando previsto no modelo padrão | Produto/modelo |
 | PRODUTO | Estrutura galvanizada dispensa aplicação de Shop Primer | Processo/acabamento |
 | PRODUTO | Pintura PU W-Thane aplicada diretamente em estruturas galvanizadas | Pintura |
@@ -61,7 +62,7 @@ A regra de produto informa que o piso pode ser **cimentício ou Painel Wall**, c
 
 ### Área útil
 
-Para o módulo de 20 pés, o cadastro fornecido estabelece **13,62 m² de área útil oficial**. Para cálculos de ocupação e climatização, a regra fornecida determina que a área útil prevalece sobre a área bruta.
+Para módulos de 20 pés sem ficha específica, o cadastro genérico mantém **13,62 m²** como referência. Para **MLT.M04, MLT.M20 e MLT.M27**, a revisão específica de 10/12/2026 estabelece **13,63 m²** de área útil e **6000 × 2440 × 2985 mm** externos. A ficha específica prevalece sobre o valor genérico. Para cálculos de ocupação e climatização, a área útil prevalece sobre a área bruta.
 
 ### Estrutura galvanizada e pintura
 
