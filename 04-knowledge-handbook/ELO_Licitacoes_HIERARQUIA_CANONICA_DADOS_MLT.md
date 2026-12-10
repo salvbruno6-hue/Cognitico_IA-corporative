@@ -14,10 +14,15 @@ Impedir que o GPT misture padrões gerais, fichas específicas, composições e 
 
 ### Dimensões e áreas
 - Área nominal externa de um módulo 20 pés de 6000 × 2440 mm: **14,64 m²**.
-- Área útil oficial de referência para módulo 20 pés: **13,62 m²**.
-- Portanto, **14,64 m² nunca deve ser descrito como área útil interna**.
-- Altura de 3010 mm é uma dimensão de referência da família.
-- MLT.M01 possui altura externa específica de **2985 mm** e esta prevalece para o M01.
+- Área útil interna vigente do **novo chassi MLT.M de 20 pés sem bolsa: 13,63 m²**.
+- Portanto, **14,64 m² nunca deve ser descrito como área útil interna**; é a área externa nominal 6000 × 2440 mm.
+- Dimensões externas vigentes do chassi sem bolsa: **6000 × 2440 × 3010 mm**.
+- Os valores anteriores de **13,62 m²** e **2985 mm** ficam classificados como históricos/substituídos para o chassi atual.
+
+### Esquadrias dimensionais
+- Porta padrão, quando prevista: **800 mm de largura** (altura conforme ficha, tipicamente 2100 mm).
+- Janela padrão de correr, quando prevista: **790 × 1200 mm**.
+- Dimensões específicas de guichês, básculas, portas internas e outras esquadrias permanecem vinculadas ao modelo.
 
 ### Isolamento
 - Paredes: **PIR 40 mm** como padrão cadastrado.
