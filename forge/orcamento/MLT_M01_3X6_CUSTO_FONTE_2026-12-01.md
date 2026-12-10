@@ -1,4 +1,35 @@
-# Leitura canônica atual — M01 padrão (07/12/2026)
+# Leitura canônica atual — M01 padrão (10/12/2026)
+
+Decisão expressa do Analista, SO 262.26 — SAF BOTAFOGO: atualizar os nove preços unitários de insumos elétricos por COD_PRODUT na Lista-Mãe ativa e nas composições de custo dependentes. A BOM mantém 89 linhas. Base anterior de 07/12/2026: R$25.939,93; acréscimo de R$36,69 exclusivamente na elétrica. Não somar o agregador legado aos subconjuntos.
+
+| Grupo canônico | Linhas | Custo R$ |
+|---|---:|---:|
+| Estrutura/fabricação | 34 | 6.842,73 |
+| Montagem/fechamento | 24 | 18.062,03 |
+| Elétrica | 31 | 1.071,86 |
+| **Total M01 padrão** | **89** | **25.976,62** |
+
+Elétrica: materiais R$943,92; M.O. R$127,94. M.O. integral R$1.511,79 (6 códigos, sem alteração). Fonte viva: `public.vw_elo_m01_bom_reconciliada`; `public.modelos` M01 = 25976.62. Controle `public.vw_elo_m01_bom_controle`: total e M.O. ALINHADO; status_lista_mae = GAP_LISTA_MAE, 75 conformes e 14 GAPs. A conformidade de preço dos nove produtos foi verificada por COD_PRODUT; ELE078 (kit) corresponde a PEND-M01-008 (mestre), sem criação de cadastro. Não promover o conjunto ao Core nem declarar conformidade integral.
+
+| COD_PRODUT | COD_ITEM BOM | Preço anterior BOM | Preço anterior mestre | Preço aprovado |
+|---|---|---:|---:|---:|
+| 3301100011 | ELE002 | 7,87 | 7,87 | 8,23 |
+| 2700100339 | ELE005 | 19,11 | 19,11 | 21,98 |
+| 3301100009 | ELE124 | 1,46 | 1,46 | 1,93 |
+| 3300300032 | ELE139 | 32,63 | 32,63 | 3,50 |
+| 3300700008 | ELE131 | 4,85 | 4,85 | 5,65 |
+| 3300900029 | ELE078 | 23,68 | 23,68 | 27,58 |
+| 3300900005 | PEND-M01-007 | 34,52 | 34,52 | 27,58 |
+| 3300300002 | ELE025 | 15,00 | 216,26 | 26,45 |
+| 3300300058 | ELE027 | 15,00 | 15,00 | 35,80 |
+
+Propagação verificada: EXC-001 164,23 → 150,85; EXC-008 87,26 → 146,75; EXC-011 95,65 → 98,18; EXC-021 390,39 → 405,46; EXC-044 584,01 → 587,24. Os três primeiros tiveram variação de totalização além do delta dos preços informados, por recálculo de componentes e M.O. pelos triggers existentes; GAP para investigação, não alterar quantidades automaticamente. Seis linhas de SO 233.26 e SO 249.26 em análise atualizadas: três materiais diretos e três ocorrências de EXC-011. Linha não aplicável e linha EXC-021 sem medição/preço preservadas. Nenhuma revisão de históricos comerciais, cotações, pedidos ou compras; nenhuma nova autoridade de preços.
+
+Migração aplicada e verificada: `supabase/migrations/20261210172730_atualiza_precos_eletrica_m01_so262_20261210.sql`. Evento de governança ATUALIZACAO_PRECOS_ELETRICA_M01, SO 262.26 / 2026-12-10. O trigger de auditoria da Lista-Mãe registra antes/depois; o evento guarda preços anteriores e totais de excedentes.
+
+---
+
+# Histórico — M01 padrão (07/12/2026)
 
 Decisão do Analista: reconciliar MON002 (3200900003) com a Lista-Mãe ativa. R$127,67/m² × 2,50 × 1,20 = R$383,01/placa. Cinco placas = R$1.915,05; acréscimo R$311,85/módulo. KIT-M01 legado e KIT-MONTAGEM-M01 ativos vinculados ao MON002; PEND-M01-021 inativo e variantes históricas preservados. Não somar o agregador legado.
 
