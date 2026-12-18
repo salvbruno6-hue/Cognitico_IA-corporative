@@ -336,6 +336,34 @@ Deno.serve(async(req:Request)=>{
     });
   }
 
+  if(action==="get_merge_authorization_context") {
+    if(!auth.roles.includes("CANONICAL_ADMIN"))
+      return json({authorized:false,reason:"canonical_authority_required",request_id:requestId},403);
+    if(!repository)
+      return json({authorized:false,reason:"repository_required",request_id:requestId},400);
+    const issuerScopes=await getScopes(auth.identity.identity_id);
+    if(!issuerScopes.ok)
+      return json({authorized:false,reason:issuerScopes.reason,request_id:requestId},503);
+    if(!issuerScopes.scopes.some((s:any)=>s.scope_key===repository))
+      return json({authorized:false,reason:"repository_out_of_scope",request_id:requestId},403);
+    const {data:bindings,error:bindingError}=await supabase.from("elo_operator_github_bindings")
+      .select("binding_id,github_login,repository_full_name,operation_class")
+      .eq("identity_id",auth.identity.identity_id)
+      .eq("repository_full_name",repository).eq("active",true).limit(2);
+    if(bindingError)
+      return json({authorized:false,reason:"operator_binding_lookup_failed",request_id:requestId},503);
+    // Only expose the authenticated admin's unique, existing repository binding.
+    if(!bindings||bindings.length!==1)
+      return json({authorized:false,reason:"canonical_admin_binding_not_unique_or_missing",request_id:requestId},403);
+    try{await audit(auth.identity.identity_id,session.session.session_id,action,repository,"ALLOW","canonical_admin_self_binding_verified",requestId);}
+    catch{return json({authorized:false,reason:"authorization_audit_write_failed",request_id:requestId},503);}
+    return json({authorized:true,action,authorization_authority:"elo-authz",
+      identity_id:auth.identity.identity_id,session_id:session.session.session_id,
+      repository:bindings[0].repository_full_name,binding_id:bindings[0].binding_id,
+      github_login:bindings[0].github_login,operation_class:bindings[0].operation_class,
+      request_id:requestId});
+  }
+
   if(action==="create_operator_binding" || action==="issue_authorization_grant") {
     if(!auth.roles.includes("CANONICAL_ADMIN"))
       return json({authorized:false,reason:"canonical_authority_required",request_id:requestId},403);

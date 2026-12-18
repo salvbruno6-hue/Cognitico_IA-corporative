@@ -64,7 +64,7 @@ jobs:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
         run: |
           set -euo pipefail
-          gh pr view "$PR_NUMBER" --repo "$REPOSITORY"             --json number,state,isDraft,baseRefName,headRefName,headRefOid,mergeable,mergeStateStatus,reviewDecision,reviews,comments,statusCheckRollup > /tmp/pr.json
+          gh pr view "$PR_NUMBER" --repo "$REPOSITORY"             --json number,state,isDraft,baseRefName,headRefName,headRefOid,mergeable,mergeStateStatus,reviewDecision,reviews,author,comments,statusCheckRollup > /tmp/pr.json
           cat /tmp/pr.json
 
           jq -e '.state == "OPEN" and .isDraft == false and .baseRefName == "main"' /tmp/pr.json >/dev/null
@@ -85,6 +85,17 @@ jobs:
             exit 1
           fi
 
+          pr_author="$(jq -r '.author.login // empty' /tmp/pr.json)"
+          [[ -n "$pr_author" ]] || { echo "PR author unavailable."; exit 1; }
+          jq -e --arg author "$pr_author" --arg sha "${{ steps.pr.outputs.sha }}" '
+            .reviewDecision == "APPROVED" and
+            ([.reviews[]? | select(
+              .state == "APPROVED" and
+              .author.login != null and .author.login != $author and
+              .commit.oid == $sha
+            )] | length > 0)
+          ' /tmp/pr.json >/dev/null
+
       - name: Verify PR-ready evidence
         if: steps.pr.outputs.number != ''
         shell: bash
@@ -94,7 +105,7 @@ jobs:
         run: |
           set -euo pipefail
           comments="$(gh pr view "$PR_NUMBER" --repo "$REPOSITORY" --json comments)"
-          jq -e '[.comments[]? | select(.body | contains("ELO execution cycle reached PR-ready state."))] | length > 0' <<<"$comments" >/dev/null
+          jq -e --arg sha "${{ steps.pr.outputs.sha }}" '[.comments[]? | select(.author.login == "github-actions[bot]" and (.body | contains("ELO execution cycle reached PR-ready state. Commit " + $sha + " ")))] | length > 0' <<<"$comments" >/dev/null
 
       - name: Verify required GitHub checks
         if: steps.pr.outputs.number != ''
@@ -128,6 +139,7 @@ jobs:
         shell: bash
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
+          HEAD_SHA: ${{ steps.pr.outputs.sha }}
         run: |
           set -euo pipefail
           : "${SUPABASE_URL:?SUPABASE_URL secret is required}"
@@ -135,9 +147,20 @@ jobs:
 
           authz_url="${SUPABASE_URL%/}/rest/v1/elo_authorization_grants"
           headers=(-H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}")
-          repo_encoded="$(python -c 'import os,urllib.parse; print(urllib.parse.quote(os.environ["REPOSITORY"], safe=""))')"
-
-          grants="$(curl --fail-with-body --silent --show-error "${headers[@]}"             "${authz_url}?select=grant_id,binding_id,identity_id,authorization_state,operation,repository_full_name,issued_by_identity_id,issued_at,expires_at,revoked_at,metadata&authorization_state=eq.elo-merge-authorized&repository_full_name=eq.${repo_encoded}&revoked_at=is.null&limit=20")"
+          now_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          grants="$(curl --fail-with-body --silent --show-error "${headers[@]}" \
+            --get "${authz_url}" \
+            --data-urlencode "select=grant_id,binding_id,identity_id,authorization_state,operation,repository_full_name,issued_by_identity_id,issued_at,expires_at,revoked_at,metadata" \
+            --data-urlencode "authorization_state=eq.elo-merge-authorized" \
+            --data-urlencode "repository_full_name=eq.${REPOSITORY}" \
+            --data-urlencode "operation=eq.merge_pr:${PR_NUMBER}:${HEAD_SHA}" \
+            --data-urlencode "metadata->>resource_id=eq.${HEAD_SHA}" \
+            --data-urlencode "metadata->>issuer_role=eq.CANONICAL_ADMIN" \
+            --data-urlencode "revoked_at=is.null" \
+            --data-urlencode "expires_at=gt.${now_iso}" \
+            --data-urlencode "issued_at=lte.${now_iso}" \
+            --data-urlencode "order=issued_at.desc" \
+            --data-urlencode "limit=100")"
 
           valid_grant=""
           while IFS= read -r row; do
@@ -147,7 +170,7 @@ jobs:
             expires_epoch="$(date -u -d "$expires" +%s 2>/dev/null || true)"
             now_epoch="$(date -u +%s)"
             if [[ -n "$issued_epoch" && -n "$expires_epoch" ]] &&                (( issued_epoch <= now_epoch && now_epoch < expires_epoch )); then
-              if [[ "$(jq -r '.metadata.issuer_role // ""' <<<"$row")" == "CANONICAL_ADMIN" ]]; then
+              if jq -e --arg op "merge_pr:${PR_NUMBER}:${HEAD_SHA}" --arg resource "${HEAD_SHA}" '.metadata.issuer_role == "CANONICAL_ADMIN" and .operation == $op and .metadata.resource_id == $resource' <<<"$row" >/dev/null; then
                 valid_grant="$row"
                 break
               fi
@@ -164,7 +187,13 @@ jobs:
           issuer="$(jq -r '.issued_by_identity_id' /tmp/grant.json)"
           binding_id="$(jq -r '.binding_id' /tmp/grant.json)"
           binding_url="${SUPABASE_URL%/}/rest/v1/elo_operator_github_bindings"
-          binding="$(curl --fail-with-body --silent --show-error "${headers[@]}"             "${binding_url}?select=binding_id,identity_id,github_user_id,github_login,repository_full_name,active&binding_id=eq.${binding_id}&repository_full_name=eq.${repo_encoded}&active=eq.true&limit=1")"
+          binding="$(curl --fail-with-body --silent --show-error "${headers[@]}" \
+            --get "${binding_url}" \
+            --data-urlencode "select=binding_id,identity_id,github_user_id,github_login,repository_full_name,active" \
+            --data-urlencode "binding_id=eq.${binding_id}" \
+            --data-urlencode "repository_full_name=eq.${REPOSITORY}" \
+            --data-urlencode "active=eq.true" \
+            --data-urlencode "limit=1")"
           jq -e 'length == 1' <<<"$binding" >/dev/null
 
           role_url="${SUPABASE_URL%/}/rest/v1/elo_identity_roles"
@@ -181,7 +210,7 @@ jobs:
           set -euo pipefail
           pr_json="$(gh pr view "$PR_NUMBER" --repo "$REPOSITORY" --json state,mergeable,mergeStateStatus,headRefOid,baseRefName)"
           jq -e '.state == "OPEN" and .mergeable == "MERGEABLE" and (.mergeStateStatus == "CLEAN" or .mergeStateStatus == "HAS_HOOKS") and .baseRefName == "main"' <<<"$pr_json" >/dev/null
-          gh pr merge "$PR_NUMBER" --repo "$REPOSITORY" --squash --delete-branch=false
+          gh pr merge "$PR_NUMBER" --repo "$REPOSITORY" --squash --delete-branch=false --match-head-commit "${{ steps.pr.outputs.sha }}"
 
       - name: Verify merge result
         if: steps.pr.outputs.number != ''
