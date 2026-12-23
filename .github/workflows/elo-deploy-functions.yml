@@ -1,3 +1,4 @@
+
 name: ELO Deploy Functions
 
 on:
@@ -27,10 +28,21 @@ jobs:
 
     steps:
       - name: Guard confirmation
-        if: inputs.confirm != 'DEPLOY'
+        env:
+          DEPLOY_CONFIRM: ${{ inputs.confirm }}
+          DEPLOY_TARGET: ${{ inputs.function_name }}
         run: |
-          echo "Confirmação inválida. Digite DEPLOY exatamente."
-          exit 1
+          set -euo pipefail
+
+          if [ "$GITHUB_REF" != 'refs/heads/main' ] || [ "$DEPLOY_CONFIRM" != 'DEPLOY' ]; then
+            echo "Implantação exige main e confirmação DEPLOY."
+            exit 1
+          fi
+
+          case "$DEPLOY_TARGET" in
+            elo-data-gateway|elo-authz|elo-mcp|all) ;;
+            *) echo "Função não autorizada."; exit 1 ;;
+          esac
 
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,16 +50,18 @@ jobs:
           fetch-depth: 1
 
       - name: Show deploy context
+        env:
+          DEPLOY_TARGET: ${{ inputs.function_name }}
         run: |
-          echo "Commit em main: ${{ github.sha }}"
-          echo "Função alvo: ${{ inputs.function_name }}"
-          echo "Operador: ${{ github.actor }}"
-          echo "Run ID: ${{ github.run_id }}"
+          echo "Commit em main: $GITHUB_SHA"
+          echo "Função alvo: $DEPLOY_TARGET"
+          echo "Operador: $GITHUB_ACTOR"
+          echo "Run ID: $GITHUB_RUN_ID"
 
       - name: Setup Supabase CLI
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: '3.0.0'
 
       - name: Verify token
         env:
@@ -64,10 +78,11 @@ jobs:
         if: inputs.function_name != 'all'
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          DEPLOY_TARGET: ${{ inputs.function_name }}
         run: |
-          supabase functions deploy ${{ inputs.function_name }} \
+          supabase functions deploy "$DEPLOY_TARGET" \
             --project-ref fxbpevjrkwhbicpmecow \
-            --use-api
+            --use-api --yes
 
       - name: Deploy all functions
         if: inputs.function_name == 'all'
@@ -76,18 +91,20 @@ jobs:
         run: |
           for fn in elo-data-gateway elo-authz elo-mcp; do
             echo "===== Deploying $fn ====="
-            supabase functions deploy $fn \
+            supabase functions deploy "$fn" \
               --project-ref fxbpevjrkwhbicpmecow \
-              --use-api
+              --use-api --yes
           done
 
       - name: Summary
         if: always()
+        env:
+          DEPLOY_TARGET: ${{ inputs.function_name }}
         run: |
           echo "## ELO Deploy Functions"
           echo ""
-          echo "**Função:** ${{ inputs.function_name }}"
-          echo "**Operador:** ${{ github.actor }}"
-          echo "**Commit main:** ${{ github.sha }}"
-          echo "**Run ID:** ${{ github.run_id }}"
+          echo "**Função:** $DEPLOY_TARGET"
+          echo "**Operador:** $GITHUB_ACTOR"
+          echo "**Commit main:** $GITHUB_SHA"
+          echo "**Run ID:** $GITHUB_RUN_ID"
           echo "**Data:** $(date -u +%Y-%m-%dT%H:%M:%SZ)"
