@@ -16,6 +16,21 @@
 7. **Gate de transferência:** Orçamento recebe a SO, PTS Técnica, matriz de apontamentos, consultas com estados reais, documentos e premissas explícitas. `PRONTA_COM_RESSALVAS` admite trabalho condicionado *apenas se houver premissas e riscos registrados*. `PRONTA_PARA_ORCAR` requer bloqueios materiais resolvidos. O orçamento continua sujeito ao comando `ORÇAR` e à autoridade do especialista.
 8. **Ciclo pós:** PTS Pós audita o orçamento feito, não a triagem; aprendizagem percorre ELO APRENDER e `src/elo/core/learning_governance.py` com arbitragem, aprovação humana e Evolution Gate antes de qualquer promoção.
 
+## Separação de evidência documental e observação consultiva
+
+A análise documental deve apresentar fatos expressos com referência à SO/TR/anexo, quantitativos derivados com memória de cálculo e GAPs vinculados a um requisito documental específico cuja informação esteja ausente, contraditória ou insuficiente.
+
+Inferências e recomendações complementares da IA devem permanecer em seção independente, após o parecer, intitulada **Observações pessoais da IA — não vinculantes ao orçamento**. Cada observação identifica natureza, fundamentação, limite da evidência e eventual encaminhamento. Não recebe criticidade documental nem integra a lista de GAPs, consultas documentais ou bloqueios por si só. Não transfere automaticamente itens, quantidades, materiais, serviços, mão de obra ou custos ao orçamento. Uma eventual obrigação legal aplicável deve ser verificada separadamente e encaminhada à autoridade competente; esta separação não dispensa cumprimento de obrigação confirmada. A incorporação exige validação, evidência e autorização conforme a governança vigente.
+
+### Casos de regressão para validação no Forge
+
+| Entrada | Resultado esperado |
+| --- | --- |
+| TR exige um equipamento e omite dado necessário ao seu dimensionamento | GAP documental referenciado; não inventar dimensão |
+| TR contém referência genérica à segurança; IA sugere equipamento adicional sem requisito específico verificado | Observação consultiva separada; nenhum custo ou bloqueio automático |
+| TR exige explicitamente equipamento de segurança | Fato documental; considerar na composição conforme comando ORÇAR e gates existentes |
+| Observação posteriormente validada como obrigação aplicável | Registrar fonte, validação e autorização antes de alterar composição |
+
 ## Relacionamento físico mínimo
 
 ```text
