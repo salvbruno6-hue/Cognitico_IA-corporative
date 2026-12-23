@@ -207,11 +207,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ steps.pr.outputs.number }}
+          HEAD_SHA: ${{ steps.pr.outputs.sha }}
         run: |
           set -euo pipefail
           pr_json="$(gh pr view "$PR_NUMBER" --repo "$REPOSITORY" --json state,mergeable,mergeStateStatus,headRefOid,baseRefName)"
-          jq -e '.state == "OPEN" and .mergeable == "MERGEABLE" and (.mergeStateStatus == "CLEAN" or .mergeStateStatus == "HAS_HOOKS") and .baseRefName == "main"' <<<"$pr_json" >/dev/null
-          gh pr merge "$PR_NUMBER" --repo "$REPOSITORY" --squash --delete-branch=false --match-head-commit "${{ steps.pr.outputs.sha }}"
+          jq -e --arg sha "$HEAD_SHA" '.state == "OPEN" and .headRefOid == $sha and .mergeable == "MERGEABLE" and (.mergeStateStatus == "CLEAN" or .mergeStateStatus == "HAS_HOOKS") and .baseRefName == "main"' <<<"$pr_json" >/dev/null
+          gh pr merge "$PR_NUMBER" --repo "$REPOSITORY" --squash --delete-branch=false --match-head-commit "$HEAD_SHA"
 
       - name: Verify merge result
         if: steps.pr.outputs.number != ''
