@@ -134,9 +134,9 @@ def test_merge_coordinator_refuses_generic_grant_for_wrong_pr_or_sha():
     assert 'HEAD_SHA: ${{ steps.pr.outputs.sha }}' in COORDINATOR
     assert '--arg resource "$required_resource"' in COORDINATOR
     assert '.operation == "merge" and .metadata.resource_id == $resource' in COORDINATOR
-    assert '--arg resource "${HEAD_SHA}"' in COORDINATOR
-    assert '.operation == $op and .metadata.resource_id == $resource' in COORDINATOR
-    assert '--match-head-commit "${{ steps.pr.outputs.sha }}"' in COORDINATOR
+    assert '--arg sha "$HEAD_SHA"' in COORDINATOR
+    assert '.headRefOid == $sha' in COORDINATOR
+    assert '--match-head-commit "$HEAD_SHA"' in COORDINATOR
 
 
 def test_merge_requires_independent_review_and_head_scoped_bot_pr_ready():
