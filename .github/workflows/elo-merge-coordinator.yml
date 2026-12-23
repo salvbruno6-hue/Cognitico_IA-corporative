@@ -148,13 +148,14 @@ jobs:
           authz_url="${SUPABASE_URL%/}/rest/v1/elo_authorization_grants"
           headers=(-H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}")
           now_iso="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          required_resource="pr:${PR_NUMBER}@${HEAD_SHA}"
           grants="$(curl --fail-with-body --silent --show-error "${headers[@]}" \
             --get "${authz_url}" \
             --data-urlencode "select=grant_id,binding_id,identity_id,authorization_state,operation,repository_full_name,issued_by_identity_id,issued_at,expires_at,revoked_at,metadata" \
             --data-urlencode "authorization_state=eq.elo-merge-authorized" \
             --data-urlencode "repository_full_name=eq.${REPOSITORY}" \
-            --data-urlencode "operation=eq.merge_pr:${PR_NUMBER}:${HEAD_SHA}" \
-            --data-urlencode "metadata->>resource_id=eq.${HEAD_SHA}" \
+            --data-urlencode "operation=eq.merge" \
+            --data-urlencode "metadata->>resource_id=eq.${required_resource}" \
             --data-urlencode "metadata->>issuer_role=eq.CANONICAL_ADMIN" \
             --data-urlencode "revoked_at=is.null" \
             --data-urlencode "expires_at=gt.${now_iso}" \
@@ -170,12 +171,12 @@ jobs:
             expires_epoch="$(date -u -d "$expires" +%s 2>/dev/null || true)"
             now_epoch="$(date -u +%s)"
             if [[ -n "$issued_epoch" && -n "$expires_epoch" ]] &&                (( issued_epoch <= now_epoch && now_epoch < expires_epoch )); then
-              if jq -e --arg op "merge_pr:${PR_NUMBER}:${HEAD_SHA}" --arg resource "${HEAD_SHA}" '.metadata.issuer_role == "CANONICAL_ADMIN" and .operation == $op and .metadata.resource_id == $resource' <<<"$row" >/dev/null; then
+              if jq -e --arg resource "$required_resource" '.metadata.issuer_role == "CANONICAL_ADMIN" and .operation == "merge" and .metadata.resource_id == $resource' <<<"$row" >/dev/null; then
                 valid_grant="$row"
                 break
               fi
             fi
-          done < <(jq -c '.[] | select(.revoked_at == null and .metadata.issuer_role == "CANONICAL_ADMIN")' <<<"$grants")
+          done < <(jq -c --arg resource "$required_resource" '.[] | select(.revoked_at == null and .operation == "merge" and .metadata.issuer_role == "CANONICAL_ADMIN" and .metadata.resource_id == $resource and .session_id != null)' <<<"$grants")
 
           if [[ -z "$valid_grant" ]]; then
             echo "No valid elo-merge-authorized grant found."
