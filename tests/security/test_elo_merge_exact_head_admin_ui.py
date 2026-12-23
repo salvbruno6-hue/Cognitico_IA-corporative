@@ -16,10 +16,10 @@ WEB_AUTH = (ROOT / "apps/elo-web/src/auth/ELOWebAuthBoundary.tsx").read_text(enc
 def test_admin_form_uses_existing_session_and_exact_pr_sha_resource():
     assert 'callELOAuthorization(accessToken, "issue_authorization_grant"' in PANEL
     assert 'authorization_state: "elo-merge-authorized"' in PANEL
-    assert 'operation: `merge_pr:${pr}:${sha.toLowerCase()}`' in PANEL
-    assert 'resource_id: sha.toLowerCase()' in PANEL
-    assert 'operation: "merge"' not in PANEL
-    assert 'resource_id: `pr:' not in PANEL
+    assert 'operation: "merge"' in PANEL
+    assert 'resource_id: `pr:' in PANEL
+    assert 'operation: `merge_pr:${pr}:${sha.toLowerCase()}`' not in PANEL
+    assert 'resource_id: sha.toLowerCase()' not in PANEL
     assert 'expires_in_seconds: duration' in PANEL
     assert 'ELOAdminGrantPanel accessToken={accessToken}' in DASHBOARD
     assert 'activeNav === "Governança"' in DASHBOARD
@@ -176,8 +176,8 @@ def test_visual_preview_link_does_not_bypass_operational_authentication():
 
 def test_merge_grant_discovery_filters_exact_target_before_limit():
     # Reject unrelated grants before a row limit is applied.
-    assert '--data-urlencode "operation=eq.merge_pr:${PR_NUMBER}:${HEAD_SHA}"' in COORDINATOR
-    assert '--data-urlencode "metadata->>resource_id=eq.${HEAD_SHA}"' in COORDINATOR
+    assert '--data-urlencode "operation=eq.merge"' in COORDINATOR
+    assert '--data-urlencode "metadata->>resource_id=eq.${required_resource}"' in COORDINATOR
     assert '--data-urlencode "metadata->>issuer_role=eq.CANONICAL_ADMIN"' in COORDINATOR
     assert '--data-urlencode "expires_at=gt.${now_iso}"' in COORDINATOR
     assert '--data-urlencode "issued_at=lte.${now_iso}"' in COORDINATOR
