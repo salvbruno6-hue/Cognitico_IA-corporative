@@ -1,7 +1,10 @@
-
 name: ELO Deploy Functions
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/elo-deploy-functions.yml"
   workflow_dispatch:
     inputs:
       function_name:
@@ -22,7 +25,29 @@ permissions:
   contents: read
 
 jobs:
+  validate-cli-v3:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Setup Supabase CLI v3
+        uses: supabase/setup-cli@v3
+        with:
+          version: '3.8.0'
+      - name: Verify deploy flags without deploying
+        run: |
+          set -euo pipefail
+          help="$(supabase functions deploy --help)"
+          for flag in --remote --use-api --yes; do
+            if ! grep -F -- "$flag" <<< "$help" >/dev/null; then
+              echo "CLI v3 deploy flag missing: $flag"
+              exit 1
+            fi
+          done
+          echo "CLI v3 deploy flags verified; no deployment was run."
+
   deploy:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -58,10 +83,10 @@ jobs:
           echo "Operador: $GITHUB_ACTOR"
           echo "Run ID: $GITHUB_RUN_ID"
 
-      - name: Setup Supabase CLI
-        uses: supabase/setup-cli@v1
+      - name: Setup Supabase CLI v3
+        uses: supabase/setup-cli@v3
         with:
-          version: '3.0.0'
+          version: '3.8.0'
 
       - name: Verify token
         env:
@@ -81,7 +106,7 @@ jobs:
           DEPLOY_TARGET: ${{ inputs.function_name }}
         run: |
           supabase functions deploy "$DEPLOY_TARGET" \
-            --project-ref fxbpevjrkwhbicpmecow \
+            --remote=fxbpevjrkwhbicpmecow \
             --use-api --yes
 
       - name: Deploy all functions
@@ -92,7 +117,7 @@ jobs:
           for fn in elo-data-gateway elo-authz elo-mcp; do
             echo "===== Deploying $fn ====="
             supabase functions deploy "$fn" \
-              --project-ref fxbpevjrkwhbicpmecow \
+              --remote=fxbpevjrkwhbicpmecow \
               --use-api --yes
           done
 
@@ -105,6 +130,6 @@ jobs:
           echo ""
           echo "**Função:** $DEPLOY_TARGET"
           echo "**Operador:** $GITHUB_ACTOR"
-          echo "**Commit main:** $GITHUB_SHA"
+          echo "**Commit em main:** $GITHUB_SHA"
           echo "**Run ID:** $GITHUB_RUN_ID"
           echo "**Data:** $(date -u +%Y-%m-%dT%H:%M:%SZ)"
