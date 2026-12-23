@@ -25,13 +25,17 @@ function GoogleIcon() {
 
 export function ELOWebAuthBoundary({ visualPreviewAvailable = false }: { visualPreviewAvailable?: boolean }) {
   const [session, setSession] = useState<Session | null>(null);
-  const [authorized, setAuthorized] = useState(false);
+  const [authorizedToken, setAuthorizedToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [sessionRevision, setSessionRevision] = useState(0);
+  const revision = useRef(0);
   const [error, setError] = useState<string | null>(null);
   const [signingIn, setSigningIn] = useState(false);
   const [workspaceOpen, setWorkspaceOpen] = useState(false);
   const autoStartConsumed = useRef(false);
   const oauthFlow = useRef<ReturnType<typeof createOAuthFlow> | null>(null);
+  const currentSession = useRef<Session | null>(null);
+  const established = useRef<{ userId: string; identityId: string; sessionId: string } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -42,44 +46,44 @@ export function ELOWebAuthBoundary({ visualPreviewAvailable = false }: { visualP
       return () => { active = false; };
     }
 
-    const { data: authState } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    let observedEvent = false;
+    function applySession(nextSession: Session | null) {
       if (!active) return;
-      setSession(nextSession);
-      if (!nextSession) {
-        setAuthorized(false);
+      const previous = currentSession.current;
+      currentSession.current = nextSession;
+      if (previous?.user.id !== nextSession?.user.id || !nextSession) {
+        established.current = null;
         setWorkspaceOpen(false);
       }
+      if (previous?.access_token !== nextSession?.access_token || previous?.user.id !== nextSession?.user.id) {
+        revision.current += 1;
+        setSessionRevision(revision.current);
+        setAuthorizedToken(null);
+        setError(null);
+        setLoading(Boolean(nextSession));
+      }
+      setSession(nextSession);
+      if (!nextSession) setLoading(false);
+    }
+
+    const { data: authState } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      observedEvent = true;
+      applySession(nextSession);
     });
 
-    void supabase.auth.getSession().then(async ({ data, error: sessionError }) => {
-      if (!active) return;
+    // A newer auth event takes precedence over an older getSession response.
+    void supabase.auth.getSession().then(({ data, error: sessionError }) => {
+      if (!active || observedEvent) return;
       if (sessionError) {
         setError(friendlyAuthError(sessionError.message));
         setLoading(false);
         return;
       }
-      if (!data.session) {
-        setSession(null);
-        setAuthorized(false);
-        setWorkspaceOpen(false);
-        setLoading(false);
-        return;
-      }
-
-      setSession(data.session);
-      try {
-        await callELOAuthorization(data.session.access_token, "establish_session");
-        if (!active) return;
-        setError(null);
-        setAuthorized(true);
-        setWorkspaceOpen(false);
-      } catch (authorizationError) {
-        if (!active) return;
-        setAuthorized(false);
-        setError(authorizationError instanceof Error ? friendlyAuthError(authorizationError.message) : "Não foi possível autorizar o ELO.");
-      } finally {
-        if (active) setLoading(false);
-      }
+      applySession(data.session);
+    }).catch(error => {
+      if (!active || observedEvent) return;
+      setError(friendlyAuthError(error instanceof Error ? error.message : "Não foi possível consultar a sessão."));
+      setLoading(false);
     });
 
     return () => {
@@ -87,6 +91,52 @@ export function ELOWebAuthBoundary({ visualPreviewAvailable = false }: { visualP
       authState.subscription.unsubscribe();
     };
   }, []);
+
+  const token = session?.access_token;
+  const userId = session?.user.id;
+  useEffect(() => {
+    if (!token || !userId) return;
+    let active = true;
+    const isCurrent = () => active && revision.current === sessionRevision && currentSession.current?.access_token === token &&
+      currentSession.current?.user.id === userId;
+    setLoading(true);
+    setAuthorizedToken(null);
+
+    void (async () => {
+      try {
+        // Only a new authenticated identity establishes a session. Refreshes
+        // must validate the existing ELO session and never recreate a revoked one.
+        let binding = established.current;
+        if (!binding || binding.userId !== userId) {
+          const receipt = await callELOAuthorization(token, "establish_session");
+          if (!isCurrent()) return;
+          if (receipt.authorization_authority !== "elo-authz" ||
+              typeof receipt.identity_id !== "string" || !receipt.identity_id ||
+              typeof receipt.session_id !== "string" || !receipt.session_id) {
+            throw new Error("Sessão ELO não comprovada.");
+          }
+          binding = { userId, identityId: receipt.identity_id, sessionId: receipt.session_id };
+          established.current = binding;
+        }
+        const permission = await callELOAuthorization(token, "portal_access");
+        if (!isCurrent()) return;
+        if (permission.authorization_authority !== "elo-authz" ||
+            permission.identity_id !== binding.identityId || permission.session_id !== binding.sessionId) {
+          throw new Error("A sessão ELO ou a permissão do portal mudou. Faça login novamente.");
+        }
+        setError(null);
+        setAuthorizedToken(token);
+      } catch (authorizationError) {
+        if (!isCurrent()) return;
+        setAuthorizedToken(null);
+        setWorkspaceOpen(false);
+        setError(authorizationError instanceof Error ? friendlyAuthError(authorizationError.message) : "Não foi possível autorizar o ELO.");
+      } finally {
+        if (isCurrent()) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
+  }, [token, userId, sessionRevision]);
 
   const beginGoogleOAuth = useCallback(async () => {
     if (signingIn) return;
@@ -124,9 +174,13 @@ export function ELOWebAuthBoundary({ visualPreviewAvailable = false }: { visualP
     if (!supabase) return;
     try {
       if (session) await callELOAuthorization(session.access_token, "revoke_session");
+      setAuthorizedToken(null);
+      setWorkspaceOpen(false);
       const { error: signOutError } = await supabase.auth.signOut();
       if (signOutError) throw signOutError;
-      setAuthorized(false);
+      setAuthorizedToken(null);
+      established.current = null;
+      currentSession.current = null;
       setWorkspaceOpen(false);
       setSession(null);
       window.location.assign("/");
@@ -146,7 +200,7 @@ export function ELOWebAuthBoundary({ visualPreviewAvailable = false }: { visualP
     </a>
   ) : null;
 
-  if (!session || !authorized) {
+  if (!session || authorizedToken !== session.access_token) {
     return <main className="grid min-h-screen place-items-center bg-[var(--elo-bg)] p-6 text-[var(--elo-ink)]"><section className="w-full max-w-md rounded-[2rem] border border-slate-200 bg-white p-8 text-center shadow-sm"><div className="mx-auto grid size-14 place-items-center rounded-2xl bg-slate-950 text-xl font-bold text-white">E</div><div className="mt-5 text-[10px] font-bold uppercase tracking-[.22em] text-slate-400">ELO · Inteligência corporativa</div><h1 className="mt-2 text-2xl font-semibold tracking-tight">Acesso ao ELO</h1><p className="mt-3 text-sm leading-6 text-slate-500">Entre com sua conta Google. Depois, o ELO Authorization valida sua identidade e permissões.</p>{error && <div className="mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-left text-sm text-red-700" role="alert"><div className="font-semibold">Não foi possível continuar</div><div className="mt-1 leading-5">{error}</div></div>}<button type="button" onClick={() => session ? window.location.reload() : void beginGoogleOAuth()} disabled={signingIn} className="mt-6 flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60"><GoogleIcon />{signingIn ? "Abrindo Google…" : session ? "Tentar autorização ELO novamente" : "Continuar com Google"}</button>{visualPreviewLink}</section></main>;
   }
 

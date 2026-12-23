@@ -171,7 +171,8 @@ def test_visual_preview_link_does_not_bypass_operational_authentication():
     assert 'visualPreviewAvailable = false' in WEB_AUTH
     assert 'href="/preview/governanca"' in WEB_AUTH
     assert '{visualPreviewLink}' in WEB_AUTH
-    assert 'await callELOAuthorization(data.session.access_token, "establish_session");' in WEB_AUTH
+    assert 'await callELOAuthorization(token, "establish_session");' in WEB_AUTH
+    assert 'await callELOAuthorization(token, "portal_access");' in WEB_AUTH
     assert 'return <EloDashboard accessToken={session.access_token}' in WEB_AUTH
 
 
@@ -201,3 +202,23 @@ def test_merge_binding_lookup_preserves_encoded_repository_after_grant_query():
     assert '--data-urlencode "repository_full_name=eq.${REPOSITORY}"' in COORDINATOR
     assert '--data-urlencode "active=eq.true"' in COORDINATOR
     assert 'repo_encoded' not in COORDINATOR
+
+
+def test_workspace_requires_current_token_and_canonical_portal_permission():
+    assert 'authorizedToken !== session.access_token' in WEB_AUTH
+    assert 'permission.authorization_authority !== "elo-authz"' in WEB_AUTH
+    assert 'permission.identity_id !== binding.identityId || permission.session_id !== binding.sessionId' in WEB_AUTH
+    assert WEB_AUTH.index('const permission = await callELOAuthorization(token, "portal_access");') < WEB_AUTH.index('setAuthorizedToken(token);')
+    assert 'revision.current === sessionRevision' in WEB_AUTH
+    assert 'currentSession.current?.access_token === token' in WEB_AUTH
+    assert 'if (!isCurrent()) return;' in WEB_AUTH
+
+
+def test_refresh_validates_existing_session_and_does_not_establish_again():
+    assert 'if (!binding || binding.userId !== userId)' in WEB_AUTH
+    assert WEB_AUTH.index('if (!binding || binding.userId !== userId)') < WEB_AUTH.index('await callELOAuthorization(token, "establish_session");') < WEB_AUTH.index('const permission = await callELOAuthorization(token, "portal_access");')
+    assert 'previous?.user.id !== nextSession?.user.id || !nextSession' in WEB_AUTH
+    assert 'established.current = null;' in WEB_AUTH
+    assert 'if (!active || observedEvent) return;' in WEB_AUTH
+    assert 'revision.current += 1;' in WEB_AUTH
+    assert 'setAuthorizedToken(null);' in WEB_AUTH
