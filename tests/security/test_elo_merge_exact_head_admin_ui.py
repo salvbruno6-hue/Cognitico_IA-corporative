@@ -132,7 +132,8 @@ def test_github_discovery_adapter_enforces_canonical_admin_session_and_no_write(
 
 def test_merge_coordinator_refuses_generic_grant_for_wrong_pr_or_sha():
     assert 'HEAD_SHA: ${{ steps.pr.outputs.sha }}' in COORDINATOR
-    assert '--arg op "merge_pr:${PR_NUMBER}:${HEAD_SHA}"' in COORDINATOR
+    assert '--arg resource "$required_resource"' in COORDINATOR
+    assert '.operation == "merge" and .metadata.resource_id == $resource' in COORDINATOR
     assert '--arg resource "${HEAD_SHA}"' in COORDINATOR
     assert '.operation == $op and .metadata.resource_id == $resource' in COORDINATOR
     assert '--match-head-commit "${{ steps.pr.outputs.sha }}"' in COORDINATOR
@@ -184,7 +185,7 @@ def test_merge_grant_discovery_filters_exact_target_before_limit():
     assert '--data-urlencode "revoked_at=is.null"' in COORDINATOR
     assert '--data-urlencode "order=issued_at.desc"' in COORDINATOR
     assert '--data-urlencode "limit=100"' in COORDINATOR
-    assert COORDINATOR.index('--data-urlencode "metadata->>resource_id=eq.${HEAD_SHA}"') < COORDINATOR.index('--data-urlencode "limit=100"')
+    assert COORDINATOR.index('--data-urlencode "metadata->>resource_id=eq.${required_resource}"') < COORDINATOR.index('--data-urlencode "limit=100"')
     assert 'limit=20' not in COORDINATOR
 
 
