@@ -175,3 +175,32 @@ Quando não houver cálculo aplicável, não criar registro artificial no Supaba
 ### Regra de não regressão
 
 O fluxo existente de `ELO APRENDER` permanece a autoridade de execução. Esta seção não deve ser interpretada como novo fluxo concorrente, novo gatilho ou nova origem de dados.
+
+
+## Regra especializada NR-24: atendimento por equipamento e modelo (candidata)
+
+Ao analisar qualquer SO de sanitários ou vestiários, o Especialista de Orçamento deve obrigatoriamente consultar a NR-24 oficial vigente na data de uso, o enquadramento real da atividade e a ficha efetiva dos modelos antes de atribuir capacidade de atendimento. O raciocínio é:
+
+1. Obter população que efetivamente utiliza as instalações no turno com maior contingente, separada por sexo e atividade.
+2. Apurar separadamente as necessidades de bacia + lavatório, lavatórios adicionais por exposição, chuveiros, mictórios e área/armários de vestiário.
+3. Consultar a configuração do produto pelo código canônico no Supabase: MLT.M05, MLT.M09, MLT.M14; o M01 não oferece equipamento sanitário por si.
+4. Para cada item: INSTALADO = soma(quantidade de módulos × unidades físicas do equipamento); GAP = max(0, EXIGIDO - INSTALADO). Comprovar se lavatórios coletivos e calhas equivalem às unidades normativas.
+5. Comparar equipamentos separadamente; nunca inferir que ter 7 vasos faz um módulo atender 140 trabalhadores se possui apenas 3 lavatórios. Não somar banheiro e chuveiro como unidades equivalentes.
+6. Verificar uso, geometria, privacidade, acesso, ventilação, elétrica, hidráulica, circulação, armários e área; conferir Anexo IV NR-24 para pré-fabricados.
+7. Apresentar cenário atendido/não atendido/pendente, recomendar adaptação somente depois de conferir itens incorporados, e preservar aprovação técnica e orçamento existente.
+
+**Proporções normativas condicionais (fonte Ministério do Trabalho e Emprego, NR-24 atualizada com portarias 1.590/1.591 de 2026):**
+- 24.1.1: número de trabalhadores usuários no turno de maior contingente.
+- 24.2.1 e 24.2.2: instalação sanitária = vaso + lavatório, mínimo 1/20 ou fração, por sexo.
+- 24.2.2.1: 1 lavatório/10 nas atividades descritas no dispositivo (exposição/manuseio de agentes, poeiras que impregnem pele/roupa); não atribuir automaticamente a todas as atividades.
+- 24.3.5: chuveiro 1/10 nas exposições da alínea (a); 1/20 nas situações da alínea (b), quando exigido; 24.3.5.1: chuveiros integrados/anexos a vestiários.
+- 24.2.1.1: mictórios masculinos sob regra temporal da construção; 24.3.2.1 e 24.3.2.2: calhas com anteparo 0,60 m por posição, sem anteparo 0,80 m por posição.
+- 24.3.3: lavatórios coletivos devem ser avaliados por posições de torneiras/cubas e segmentos de 0,60 m quando aplicável.
+- 24.4: área e condições dos vestiários não se deduzem da quantidade de sanitários; regras de refeitórios 24.5 não servem para certificar circulação de vestiário.
+- Anexo IV vigente desde 12/11/2026 com regras transitórias para certas instalações anteriores; Portaria 1.590 tem dispositivos com vigência diferida até 12/01/2027; verificar vigência por subitem.
+
+**Fonte primária oficial consultada 09/12/2026:** https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-24-atualizada-2022.pdf/@@download/file
+
+**Vínculo produto ↔ cálculo:** os códigos dos produtos existentes em elo_produtos_conhecimento são identidades oficiais da configuração física; os registros NR24_MODEL_EQUIP_* no Supabase correspondem às evidências numéricas da SO 260.26. Essa ligação exige recalcular com o enquadramento de cada nova SO. Não promover números históricos a capacidade universal nem inserir alterações automáticas no orçamento.
+
+**Governança:** metodologia candidata restrita à camada de Especialista de Orçamento; validar externamente e via Evolution Gate antes de qualquer promoção ao Core. Documento do usuário Normas_NR24_Refeitorios.docx trata de refeitórios e NÃO é fonte de dimensionamento de sanitários e vestiários.

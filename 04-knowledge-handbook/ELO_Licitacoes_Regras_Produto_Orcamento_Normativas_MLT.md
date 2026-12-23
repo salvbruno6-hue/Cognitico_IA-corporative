@@ -15,7 +15,10 @@ Quando uma regra normativa for utilizada em resposta externa e houver necessidad
 | ORÇAMENTO | Split é classificado como excedente | Orçamento |
 | ORÇAMENTO | Porta dupla é classificada como excedente | Orçamento |
 | PRODUTO | Piso cimentício ou Painel Wall conforme especificação do modelo | Produto/modelo |
-| PRODUTO | Área útil oficial do módulo 20 pés = **13,62 m²** | Dimensional |
+| PRODUTO | Novo chassi MLT.M de 20 pés **sem bolsa**: área útil interna vigente = **13,63 m²** e dimensões externas = **6000 × 2440 × 3010 mm** | Dimensional |
+| PRODUTO | Porta padrão do chassi atual, quando aplicável ao modelo: **800 mm de largura** | Produto/modelo |
+| PRODUTO | Janela padrão de correr do chassi atual, quando aplicável ao modelo: **790 × 1200 mm** | Produto/modelo |
+| PRODUTO | MLT.M04, MLT.M20 e MLT.M27 seguem a dimensão externa vigente **6000 × 2440 × 3010 mm** (correção de 10/12/2026) | Produto/modelo |
 | PRODUTO | Ar-condicionado de janela é padrão apenas quando previsto no modelo padrão | Produto/modelo |
 | PRODUTO | Estrutura galvanizada dispensa aplicação de Shop Primer | Processo/acabamento |
 | PRODUTO | Pintura PU W-Thane aplicada diretamente em estruturas galvanizadas | Pintura |
@@ -61,7 +64,7 @@ A regra de produto informa que o piso pode ser **cimentício ou Painel Wall**, c
 
 ### Área útil
 
-Para o módulo de 20 pés, o cadastro fornecido estabelece **13,62 m² de área útil oficial**. Para cálculos de ocupação e climatização, a regra fornecida determina que a área útil prevalece sobre a área bruta.
+Para o **novo chassi MLT.M de 20 pés sem bolsa**, a referência vigente é **13,63 m² de área útil interna** e **6000 × 2440 × 3010 mm externos**. Registros anteriores de 13,62 m² e/ou 2985 mm devem ser tratados como históricos quando se referirem ao chassi anterior. A ficha específica do modelo continua prevalecendo para exceções. Para cálculos de ocupação e climatização, a área útil prevalece sobre a área bruta.
 
 ### Estrutura galvanizada e pintura
 

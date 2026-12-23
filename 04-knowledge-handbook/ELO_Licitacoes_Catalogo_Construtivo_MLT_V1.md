@@ -23,9 +23,9 @@ Não duplicar uma informação específica do modelo como se fosse regra geral.
 ### Área útil
 Para os módulos de 20 pés, a regra corporativa registrada no cadastro é:
 
-**Área útil oficial de referência: 13,62 m².**
+**Área útil interna vigente do novo chassi de 20 pés sem bolsa: 13,63 m².**
 
-Quando uma ficha específica de modelo possuir área útil própria validada, usar a área específica do modelo. Não utilizar a área externa de 14,64 m² como área útil.
+A dimensão externa vigente do novo chassi sem bolsa é **6000 × 2440 × 3010 mm**. Não utilizar a área externa de 14,64 m² como área útil. Registros de 13,62 m² ou altura 2985 mm devem ser tratados como revisão histórica quando se referirem ao chassi anterior.
 
 ## 3. Conceito construtivo geral
 
@@ -84,7 +84,8 @@ Condutividade térmica aproximada informada: **0,022 W/m·K**, aplicada como ref
 
 ## 10. Portas e janelas
 - Porta de acesso PIR: referência **800 × 2100 mm** quando aplicável.
-- Janelas de correr em alumínio anodizado com grade metálica externa quando previstas no modelo.
+- Janela padrão de correr: **790 × 1200 mm**, em alumínio com grade externa quando prevista no modelo.
+- Não aplicar a dimensão da janela padrão a guichês, básculas ou outras esquadrias específicas.
 - Abertura para equipamento de ar-condicionado de janela: **410 × 690 mm** quando prevista no modelo.
 
 ## 11. Instalação elétrica — regra geral
