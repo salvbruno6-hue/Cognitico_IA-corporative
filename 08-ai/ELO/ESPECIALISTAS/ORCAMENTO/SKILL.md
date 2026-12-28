@@ -449,6 +449,22 @@ Esse confronto é obrigatório na **PTS Técnica** e deve ser repetido na **PTS 
 
 **Seleção:** apresentar as **duas alternativas**, pedir/especificar `COM_PIR` ou `SEM_PIR` pelo projeto, sem somá-las; não substituir silenciosamente o valor da EXC-018 pelo valor sem PIR. Para a opção com PIR, a necessidade da instalação e outros componentes deve ser reconciliada separadamente; **não aplicar automaticamente R$ 118,15** sem verificar sobreposição. **Abertura de vão em chapa marítima e reforços estruturais são custos distintos**, não presumidos nesses valores. A experiência da SO 263.26 explica o caso de uso, mas não homologa a porta sem PIR para todas as instalações.
 
+### 20.3.2 Separar M.O. já embutida no EXC-018 sem somar novamente (28/12/2026)
+
+A consulta por **EXC-018 — porta metálica 800×2100 com PIR 32 mm** deve **sempre apresentar o valor da mão de obra de fabricação** de forma separada do restante do custo-base, sem alterar o valor do EXC nem realizar uma segunda cobrança. A consulta à tabela `public.vw_excedentes_memoria_completa` agora retorna `total_mao_obra = R$ 137,91`, `total_materiais = R$ 798,57` (este campo inclui **serviços agregados de corte, dobra e pintura**, não apenas materiais), `diferenca_custo_composicao = R$ 0,00`, custo-base `R$ 936,48`, status `COMPOSICAO_DETALHADA`. A composição registra **grupos de custos**, não uma nova Lista-Mãe nem novos preços.
+
+| Parcela interna do EXC-018 | Valor já incluso | Fonte/escopo |
+|---|---:|---|
+| Material e consumíveis da porta | R$ 391,85 | Soma de componentes materiais na memória `MC-PORTA-EXTERNA-CORTEN-800X2100` (`elo_orcamento_memoria.id=36`) |
+| Corte, dobra, primer e pintura | R$ 70,46 | Componentes classificados como serviço/acabamento; podem embutir trabalho não segregado |
+| **Mão de obra DIRETA de fabricação** | **R$ 137,91** | **Soldador/montador 0,5 dia × R$ 275,82/dia**, memória `id=36` |
+| Painel PIR 32 mm | R$ 336,26 | Componente declarado na observação original do EXC-018; não há discriminação interna deste valor |
+| **TOTAL EXC-018** | **R$ 936,48** | `391,85 + 70,46 + 137,91 + 336,26` |
+
+**Atenção às colunas:** consultar `excedente_mao_obra.valor_parcial`, **não** interpretar `valor_total` da linha como o parcial consumido, pois `valor_parcial` considera a fração de dia e `valor_total` do banco é gerado pela multiplicação quantidade × valor diário (sem tempo). Os valores de `excedente_itens` foram agregados em três linhas de consulta, com memória original detalhada preservada em `elo_orcamento_memoria.id=36`. **R$137,91 é apenas a M.O. diretamente identificada; os serviços de corte/dobra/pintura e o preço de painel PIR não comprovam exclusão de quaisquer outras parcelas de trabalho incorporadas.**
+
+**Fora dos R$ 936,48:** `MC-INSTALACAO-PORTA-METALICA` (`id=117`) R$118,15 de mão de obra de instalação, **somente quando necessária e sem sobreposição**, resultando em referência condicional de `R$1.054,63` para porta com PIR + instalação. Guia U, 2 h projetista/2 h ajudante citadas no cadastro original e abertura do vão/reforço marítimo não estão incluídas no custo-base; **não inventar seus valores**. O item sem PIR permanece alternativa distinta vinculada (`R$600,22` incluindo M.O. de fabricação R$137,91; eventual instalação R$118,15); nunca somar opções COM_PIR + SEM_PIR.
+
 ## 21. Visualização e gates da cadência ORÇAR — RNF/RF
 
 A Skill deve **orquestrar** o quadro de etapas `CAD-01..CAD-13` definido no `PROMPT.md`, §18, e detalhado em `03-process-library/ORCAR_ELO_GPT_ESPECIALISTA.md`, seção «Cadência RNF/RF do ORÇAR». **Não duplicar** as treze definições na Skill nem instaurar um motor concorrente.
