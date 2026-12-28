@@ -198,3 +198,22 @@ Os registros foram associados em `public.excedentes.observacao` e `public.elo_or
 **Para a SO 263.26:** a decisão Tiago mantém porta metálica para os contêineres marítimos; optar entre PIR e sem PIR conforme projeto e acabamento. A abertura em chapa metálica, os reforços, guia U se aplicável, a instalação de campo e a possível sobreposição de M.O. com o EXC-018 requerem conciliação. **Nenhuma opção foi lançada como preço final do orçamento.**
 
 **Instrução de busca ao ELO Orçamentista:** a consulta por EXC-018 deverá trazer **(1) EXC-018 — com PIR, R$936,48** e **(2) MC-PORTA-EXTERNA-CORTEN-800X2100 — sem PIR, R$600,22 + eventual instalação R$118,15**, mantendo as fontes identificadas e sem inventar código alternativo.
+
+
+## 15. Memória de custo do EXC-018 — destaque da mão de obra já inclusa (28/12/2026)
+
+**Solicitação:** a opção **porta metálica com PIR 32 mm** vinculada ao EXC-018 deve demonstrar claramente a **mão de obra de fabricação que já integra os R$936,48**, sem somá-la novamente ao orçamento da SO 263.26.
+
+| Parcela do custo unitário EXC-018 | Valor | Status no custo |
+|---|---:|---|
+| Materiais e consumíveis da porta metálica | R$ 391,85 | Incluso |
+| Corte, dobra, primer e pintura — componentes de serviço | R$ 70,46 | Incluso |
+| **Mão de obra direta fabricação, soldador/montador** | **R$ 137,91** | **Inclusa; não relançar** |
+| Painel PIR 32 mm | R$ 336,26 | Incluso |
+| **CUSTO-BASE EXC-018 COM PIR** | **R$ 936,48** | Inalterado |
+
+A mão de obra interna comprovada é `0,5 dia × R$ 275,82/dia = R$ 137,91`, fonte `MC-PORTA-EXTERNA-CORTEN-800X2100` (Supabase `elo_orcamento_memoria.id=36`), que é a parte porta metálica de `R$600,22` do EXC-018. A linha complementar de instalação de campo `MC-INSTALACAO-PORTA-METALICA` (`id=117`) custa **R$ 118,15** quando comprovadamente aplicável, **fora do custo-base**. Total ilustrativo se incluída essa instalação: **R$ 1.054,63 por porta**, ainda sem abertura de vão metálico, reforços, guia U e horas adicionais pendentes da composição original.
+
+**Evidência operacional:** o cadastro `public.excedentes.EXC-018` manteve `custo_total=936.48` e passou a apresentar três grupos na tabela `excedente_itens` e a linha de M.O. explícita em `excedente_mao_obra`; a view `vw_excedentes_memoria_completa` agora reconcilia `total_materiais=798.57` (inclui parcela de serviços) + `total_mao_obra=137.91` = `936.48`, diferença zero. O detalhamento item a item original fica na memória `id=36`, sem recadastrar materiais na Lista-Mãe. O valor de R$137,91 não deve ser interpretado como prova de que nenhuma outra parcela de trabalho esteja embutida nos custos agregados de serviços, pintura ou PIR.
+
+**Duas opções permanecem associadas:** EXC-018 **com PIR** R$936,48 (fabricação e componentes) e memória porta **sem PIR** R$600,22 (com M.O. de fabricação já inclusa em R$137,91). Para ambas, avaliar instalação R$118,15 à parte quando necessária e sem dupla cobrança. As opções não são cumulativas e a PTS continua sem orçamento final emitido.
