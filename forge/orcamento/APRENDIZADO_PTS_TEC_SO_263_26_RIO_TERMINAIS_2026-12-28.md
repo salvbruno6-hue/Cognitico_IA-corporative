@@ -191,3 +191,57 @@ Para **140 homens por turno**, conforme a proporção geral da NR-24, devem exis
 **Decisão para a PTS:** dimensionar o M14 com **140 homens por turno pelos vasos**, sem declarar que o conjunto M14+M15 já atende automaticamente a 140 pessoas ou à NR-24 integralmente. Dimensionar M05 com capacidade referencial de 60 mulheres por turno pelos vasos; verificar os usuários reais por sexo, acessibilidade, condições ocupacionais, acoplamento e aprovação do cliente antes de fechar equivalência.
 
 **Persistência cognitiva:** experiência Supabase existente `d0562700-4943-40d4-8f21-a430b6d236bb`, decisão `D10`, validação `V10`, status `OBSERVADA`. Corrige interpretação da apresentação anterior, sem apagar evidência de lacuna dos lavatórios e sem promover regra ao Core.
+
+
+## 11. ELO APRENDER — revisão de aprendizado sem promoção (28/12/2026)
+
+**Comando do Analista:** `ELO APRENDER`. **Owner:** `FORGE-BUDGETING-001`, sob `ELO_ORCAMENTISTA_APRENDIZADO_CONTINUO.md`, `prompts/ELO_ORCAMENTO_EXECUTION_CONTRACT.yaml`, `src/elo/core/learning_governance.py` e `ADR-0015-crl-learn-policy.md`.
+
+**Persistência:** atualização **da mesma experiência** Supabase `public.elo_aprendizado_experiencias.id=d0562700-4943-40d4-8f21-a430b6d236bb` em `resultado.revisao_aprendizado_so_263_26`, estado `OBSERVADA`. Este adendo é a projeção **operacional explicativa** do pacote cognitivo; não constitui conhecimento canônico separado.
+
+### 11.1. Raciocínio que deve ser reutilizado com ressalvas
+
+1. **Separar grandezas:** capacidade por bacias (M14: 7 × 20 = **140 homens/turno**) NÃO é automaticamente capacidade integral da instalação. A ficha M14 documenta 3 lavatórios, equivalentes a 3 × 20 = **60 homens/turno apenas pelo critério de lavatórios conhecidos**. Para cenário de 140 homens devem existir ao menos **7 lavatórios masculinos gerais**: confirmar 4 adicionais no M15 ou prever adequação. Lavatórios não detalhados no M15 são **desconhecidos**, não inexistentes.
+2. **Segregar por sexo e turno:** 140 homens/20 mulheres × 3 turnos = 420 homens e 60 mulheres **somente como distribuição hipotética**, não contingente sexual declarado. O máximo por vasos masculinos e femininos não é capacidade normativamente homologada, pois há demais requisitos NR-24, SST, acessibilidade e condições de exposição.
+3. **Não confundir módulo físico, conjunto funcional e geometria solicitada:** um conjunto masculino 2×20 pés (M14+M15) com M05 feminino soma 3 módulos físicos, mas não reproduz automaticamente a exigência de dois marítimos 40 pés masculinos; dois conjuntos 2×20 pés + M05 somam 5 módulos.
+4. **Orçamento de locação é custo de ciclo incremental:** comparar a transformação do 40 pés originalmente depósito com o reaproveitamento/acoplamento M14/M15/M05, considerando adequação, mobilização, manutenção, retorno, reversão **se** exigida, disponibilidade e destinação patrimonial. Sem preços reais/decisão de retorno, nenhuma alternativa é demonstradamente mais econômica.
+5. **Conhecimento já existente é referência:** o padrão cognitivo `modulacao_por_contexto` já existe em `public.elo_aprendizado_padroes_raciocinio` (`52697a29-23da-436d-a766-839e97d0ee3c`, status `CANDIDATA`). SO 162.26 e SO 178.26 fornecem precedentes consultivos. **Não criar regra ou tabela paralela**, não promover o exemplo ao Core.
+
+### 11.2. Classificação e escopo
+
+| Categoria | Conteúdo | Estado de integração |
+|---|---|---|
+| CASE | 7 vasos M14 = 140 homens/turno pelo critério isolado, uso M14+M15 e M05, condição de seis meses | Preservado **só como premissa e contexto desta SO** |
+| PRECEDENT consultivo | Seleção contextual do modelo; separar base, adequação, custo de reversibilidade | Referência cruzada às experiências existentes, sem afirmar generalização |
+| Proposta de LEARNING_CANDIDATE | Não confundir capacidade por dispositivo com capacidade sistêmica; comparar alternativas pelo ciclo completo da locação | **Não despachada para promoção** sem owner, evidências e Symbiont |
+| GAP | Lavatórios M15, distribuição de sexo, disponibilidade, projeto de acoplamento, aceite contratual, custos e PTS Pós | Abertos |
+| CONFLICT potencial | Dois contêineres masculinos marítimos 40 pés no escopo versus oferta de apenas um par masculino 2×20 pés | Não corrigir o escopo silenciosamente |
+
+### 11.3. REVISÃO DE APRENDIZADO DA SO — 10 perguntas aguardando owner
+
+Os campos completos de cada pergunta — `pergunta`, `porque_importa`, `evidencia_atual`, `proposta_integracao`, `status` — estão na experiência Supabase `resultado.revisao_aprendizado_so_263_26.perguntas`. A projeção resumida abaixo é somente um índice de revisão.
+
+| ID | Tema específico pendente de confirmação | Estado |
+|---|---|---|
+| Q01 | Um ou dois pares M14 + M15 masculinos frente a dois 40 pés contratados? | AGUARDANDO_OWNER |
+| Q02 | Distribuição real por sexo: 140/20 é cenário ou dado? | AGUARDANDO_OWNER |
+| Q03 | Quantidade física de lavatórios no M15 e complemento necessário? | AGUARDANDO_OWNER |
+| Q04 | Exposição ocupacional, chuveiros e critérios especiais de SST/acessibilidade? | AGUARDANDO_OWNER |
+| Q05 | M05 feminino: destino dos quatro chuveiros e mictório, intervenção reversível? | AGUARDANDO_OWNER |
+| Q06 | Engenharia aprovou planta, abertura de acoplamento, circulação e instalações? | AGUARDANDO_OWNER |
+| Q07 | Quais unidades M14/M15/M05 estão livres e aptas na data? | AGUARDANDO_OWNER |
+| Q08 | Estratégia patrimonial no fim da locação: reverter ou reusar? | AGUARDANDO_OWNER |
+| Q09 | Custos incrementais verificáveis das alternativas, sem dupla cobrança? | AGUARDANDO_OWNER |
+| Q10 | Cliente aceita formalmente mudança de tipologia, quantidade e distribuição? | AGUARDANDO_OWNER |
+
+### 11.4. Testes do pacote e Evolution Gate
+
+**Teste aritmético:** `7×20=140`; `3×20=60`; `ceil(140/20)-3=4`; `140+20=160`; `(140+20)×3=480`. Todos são cálculos **preliminares, condicionados** — não laudo NR-24.
+
+**Teste de conflito:** registrar `GAP` se qualquer um dos seguintes faltar: sexo real, lavatórios M15, estoque, engenharia/acessibilidade, aceite do cliente, composição de custo/reversão.
+
+**Condição de estágio:** experiência `OBSERVADA`; 10 perguntas `AGUARDANDO_OWNER`; orçamento não emitido; PTS Pós não realizada. **Revisão de aprendizado não concluída**, logo não há classificação arbitrada nem despacho governado. `SymbiontLabObservation` e execução/avaliação laboratorial não comprovadas; conforme ADR-0015, **não declarar `LEARNED` e não promover Core**.
+
+**Evolution Gate:** `RETER_NO_FORGE` com pendências, sem promoção cognitiva. O merge desta atualização documental apenas confirma a integração no ramo canônico GitHub; não comprova liberação de solução, orçamento, aptidão de unidades ou atendimento normativo.
+
+**Próximo gatilho de governança:** owner responde/revisa as 10 perguntas e apresenta evidências; então classificar `CASE`/`PRECEDENT`/`LEARNING_CANDIDATE`/`GAP`/`CONFLICT` e despachar automaticamente conforme contrato canônico, sem promover sem aprovação humana e Evolution Gate.
