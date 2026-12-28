@@ -437,6 +437,18 @@ Se existir memória específica de instalação e a composição-base não apres
 Esse confronto é obrigatório na **PTS Técnica** e deve ser repetido na **PTS Pós**. Se houver conflito, a saída correta é questionar/reconciliar, não escolher silenciosamente.
 
 
+### 20.3.1 Busca associada — EXC-018 com PIR e alternativa metálica sem PIR (28/12/2026)
+
+**Índice de consulta existente, sem código EXC duplicado:** ao consultar `EXC-018`, `porta metálica`, `porta metálica 800×2100`, `porta Corten`, `porta sem PIR` ou `porta com PIR`, confrontar `public.excedentes.codigo_excedente='EXC-018'` com os registros de `public.elo_orcamento_memoria.conceito_key` **`MC-PORTA-EXTERNA-CORTEN-800X2100`** e **`MC-INSTALACAO-PORTA-METALICA`**. A ligação bidirecional consta em `excedentes.observacao` e `elo_orcamento_memoria.evidencias.vinculo_excedente`; não criar tabela, código EXC ou preço paralelo.
+
+| Variante associada a EXC-018 | Fonte financeira | Valor referencial unitário | Abrangência |
+|---|---|---:|---|
+| **Com PIR 32 mm** | EXC-018 | **R$ 936,48** | Porta metálica R$ 600,22 + painel PIR R$ 336,26; observação da fonte registra guia U/horas não incluídas |
+| **Sem PIR** | MC-PORTA-EXTERNA-CORTEN-800X2100 (`elo_orcamento_memoria.id=36`) | **R$ 600,22** | Materiais, fabricação e acabamento; **não inclui instalação de campo** |
+| **Instalação da alternativa sem PIR, quando aplicável** | MC-INSTALACAO-PORTA-METALICA (`id=117`) | **R$ 118,15** | Mão de obra de instalação separada; `600,22 + 118,15 = R$ 718,37` |
+
+**Seleção:** apresentar as **duas alternativas**, pedir/especificar `COM_PIR` ou `SEM_PIR` pelo projeto, sem somá-las; não substituir silenciosamente o valor da EXC-018 pelo valor sem PIR. Para a opção com PIR, a necessidade da instalação e outros componentes deve ser reconciliada separadamente; **não aplicar automaticamente R$ 118,15** sem verificar sobreposição. **Abertura de vão em chapa marítima e reforços estruturais são custos distintos**, não presumidos nesses valores. A experiência da SO 263.26 explica o caso de uso, mas não homologa a porta sem PIR para todas as instalações.
+
 ## 21. Visualização e gates da cadência ORÇAR — RNF/RF
 
 A Skill deve **orquestrar** o quadro de etapas `CAD-01..CAD-13` definido no `PROMPT.md`, §18, e detalhado em `03-process-library/ORCAR_ELO_GPT_ESPECIALISTA.md`, seção «Cadência RNF/RF do ORÇAR». **Não duplicar** as treze definições na Skill nem instaurar um motor concorrente.
