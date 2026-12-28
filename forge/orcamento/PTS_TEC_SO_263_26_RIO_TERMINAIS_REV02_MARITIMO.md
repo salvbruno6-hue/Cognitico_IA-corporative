@@ -187,3 +187,14 @@ As linhas EXC são **comparações de custo de referência**, e não custos vali
 
 **Cadeia canônica:** DOCUMENTO → EVIDÊNCIA → REQUISITO → SOLUÇÃO → QUANTITATIVO → ORÇAMENTO (futuro) → PTS PÓS.  
 **Evolution Gate:** revisão de atendimento e conteúdo documental do Forge, não promoção de conhecimento global, nem arbitragem financeira.
+
+
+## 14. Associação de alternativas de porta metálica — EXC-018 × memória sem PIR (28/12/2026)
+
+**Decisão expressa do Analista:** ao procurar `EXC-018` / `porta metálica`, apresentar lado a lado as duas opções, **com PIR** (EXC-018, custo-base R$ 936,48) e **sem PIR** (memória `MC-PORTA-EXTERNA-CORTEN-800X2100`, R$ 600,22 de fabricação/acabamento, + `MC-INSTALACAO-PORTA-METALICA` R$ 118,15 se instalação aplicável, total referencial R$ 718,37). **São opções alternativas, nunca somar as duas portas.**
+
+Os registros foram associados em `public.excedentes.observacao` e `public.elo_orcamento_memoria.evidencias.vinculo_excedente`. EXC-018 permanece **com PIR 32mm** no cadastro, sem mudança de descrição, custo, valor ou status; a versão sem PIR continua **memória validada**, não novo EXC. O campo `excedentes.memoria_calculo_id` permanece inalterado para evitar vincular uma memória sem PIR a um custo EXC com PIR.
+
+**Para a SO 263.26:** a decisão Tiago mantém porta metálica para os contêineres marítimos; optar entre PIR e sem PIR conforme projeto e acabamento. A abertura em chapa metálica, os reforços, guia U se aplicável, a instalação de campo e a possível sobreposição de M.O. com o EXC-018 requerem conciliação. **Nenhuma opção foi lançada como preço final do orçamento.**
+
+**Instrução de busca ao ELO Orçamentista:** a consulta por EXC-018 deverá trazer **(1) EXC-018 — com PIR, R$936,48** e **(2) MC-PORTA-EXTERNA-CORTEN-800X2100 — sem PIR, R$600,22 + eventual instalação R$118,15**, mantendo as fontes identificadas e sem inventar código alternativo.
