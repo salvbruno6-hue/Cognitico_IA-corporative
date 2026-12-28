@@ -245,3 +245,51 @@ Os campos completos de cada pergunta — `pergunta`, `porque_importa`, `evidenci
 **Evolution Gate:** `RETER_NO_FORGE` com pendências, sem promoção cognitiva. O merge desta atualização documental apenas confirma a integração no ramo canônico GitHub; não comprova liberação de solução, orçamento, aptidão de unidades ou atendimento normativo.
 
 **Próximo gatilho de governança:** owner responde/revisa as 10 perguntas e apresenta evidências; então classificar `CASE`/`PRECEDENT`/`LEARNING_CANDIDATE`/`GAP`/`CONFLICT` e despachar automaticamente conforme contrato canônico, sem promover sem aprovação humana e Evolution Gate.
+
+
+## 12. Revisão operacional prevalente — Tiago Taboza — solução marítima e composição masculina (28/12/2026)
+
+**Origem:** orientação comunicada explicitamente pelo Analista: o responsável do setor **Tiago Taboza** determinou seguir o **tipo de produto que o cliente pediu**, ou seja, **contêiner marítimo adaptado para sanitário**. É uma decisão operacional relatada pelo Analista; não há documento de aprovação independente anexado. Não substituir por módulos M14/M15/M05 na proposta principal.
+
+**Estado anterior preservado:** propostas de M14+M15 e M05 foram alternativas estudadas; permanecem histórico **não selecionado** para a proposta principal, sem apagar cálculo, GAP ou experiência. **Diretriz vigente SO 263.26:** 2 contêineres masculinos marítimos de 40 pés e 1 feminino de 20 pés, modalidade locação 6 meses. Modelo específico canônico de 40 pés sanitário não foi localizado; **não assumir** que `MLT.C06` de depósito de 20 pés equivale ao de 40 pés.
+
+### Por CADA masculino 40 pés — solicitação supervisionada
+
+| Linha | Requisito / escolha | Quantidade por 40 pés | Quantidade para 2 unidades | Fonte | Estado |
+|---|---|---:|---:|---|---|
+| M01 | Abertura em chapa marítima para basculantes | 4 vãos | 8 vãos | Decisão Tiago/Analista | Medição de corte pendente |
+| M02 | Abertura em chapa marítima para porta | 1 vão | 2 vãos | Decisão Tiago/Analista | Corte/reforço pendentes |
+| M03 | Porta metálica EXC candidata | 1 un | 2 un | EXC-018 porta 800×2100 PIR32, R$ 936,48/un | Validar PIR32, M.O. e adequação |
+| M04 | Basculantes EXC candidatos | 4 un | 8 un | EXC-051 600×600 R$277,66/un; **ou** EXC-052 800×800 R$387,96/un | Dimensão não definida; **não somar opções** |
+| M05 | Instalação elétrica 40 pés **SEM TOMADAS** | 1 cj | 2 cj | Orientação do Analista | Projeto de iluminação, QDF, circuitos, DR/DPS/terra conforme necessidade; sem kit M01 completo |
+| M06 | Vasos sanitários, caixas, assentos e ligações | 4 un | 8 un | Lista-Mãe HID042, HID044, HID047 | Componentes referenciais; validar equivalência técnica |
+| M07 | Mictórios com descargas | 4 un | 8 un | Escopo cliente | Não localizados com correspondência inequívoca na Lista-Mãe |
+| M08 | Lavatórios completos | 4 un | 8 un | Escopo cliente | HID043 é lavatório com coluna para PNE; EXC-060 é triplo fibra; **nenhum automaticamente equivale a 4 lavatórios** |
+| M09 | Cabines internas, divisórias e portas de privacidade | 4 cabines por 40 pés, geometria a validar | 8 | Escopo cliente | Seleção/construção a definir |
+| M10 | Tubos, conexões, válvulas, drenagem, ralos, suportes, anticorrosão, instalação, fretes, manutenção e reversão condicional | Conforme projeto | Conforme projeto | Escopo cliente | Sem custo quantificado |
+
+### Referências de custo já verificadas, sem orçamento fechado
+
+| Fonte | Item e quantidade por 40 pés | Valor unitário referencial | Parcial aritmético de referência | Limite |
+|---|---|---:|---:|---|
+| LM HID042 | Vaso caixa acoplada ×4 | R$341,00 | **R$1.364,00** | Ficha aponta aplicação M05; verificar compatibilidade com solução marítima |
+| LM HID044 | Assento comum ×4 | R$33,63 | **R$134,52** | Conferir padrão e assento integrante do fornecimento |
+| LM HID047 | Anel vedação guia ×4 | R$6,87 | **R$27,48** | Selecionar **um** tipo de anel, não também HID048 |
+| LM HID059 | Torneira automática ×4 | R$55,90 | **R$223,60** | Apenas torneira; cuba, bancada e sifão conforme solução |
+| LM HID060 | Sifão flexível ×4 | R$5,46 | **R$21,84** | Conferir duplicidade com kit de lavatório |
+| **Subtotal apenas dessas 5 linhas LM** | — | — | **R$1.771,44 por 40 pés** | **R$3.542,88 para dois**; não é subtotal de equipamento hidrossanitário completo |
+| EXC-018 | Porta metálica PIR32 ×1 | R$936,48 | **R$936,48** | Custo-base de porta+PIR32; observação informa horas de projetista/ajudante não somadas, apesar do campo `inclui_mao_obra` |
+| EXC-051 | Basculante 600×600 ×4 | R$277,66 | **R$1.110,64** | **Inclui abertura em PIR**, não corte de chapa marítima; custo referencial a reconciliar |
+| EXC-052 (alternativa) | Basculante 800×800 ×4 | R$387,96 | **R$1.551,84** | **Alternativa**, não cumulativa com EXC-051; inclui abertura em PIR |
+
+**CRÍTICO — não somar EXC-051/052 integralmente ao corte marítimo como se fossem adequações equivalentes.** A decomposição na tabela `excedente_itens` mostra `PEND-SRV-VAO-ESQ-001` = **abertura em PIR** já incluída nos EXC-051/052, e perfis U próprios de painel PIR. Se o preço integral for usado como referência, discriminar/esclarecer sua parte inaplicável ao Dry; cortar aço, reforçar e instalar esquadria são outros escopos, cuja composição e M.O. podem se sobrepor.
+
+**EXC-016:** denominação de *abertura de cinco painéis de aço lateral de contêiner* (R$71,03/m² no título), mas cadastro exibe `custo_total=R$2.183,69`, observação histórica R$947,49 e produto de referência divergente; a experiência SO 233.26 já proibiu aplicação automática. Medir 4 vãos para janela +1 para porta **fisicamente**, calcular a área real por medidas aprovadas e reconciliar produtividade, gás, corte, reforço e mão de obra antes de atribuir qualquer valor unitário. Sem assumir EXC-016 como 5 aberturas equivalentes.
+
+**Elétrica:** usuário especificou **40 pés sem tomadas**; não reutilizar a composição M01 nem a elétrica da SO 233.26, que previa 3 tomadas. Contar iluminação, circuitos, quadro, proteções, aterramento, cabos, eletrodutos, interruptores e interfaces conforme projeto, com fontes LM verificadas e sem inserir `ELE131`/EXC-001/EXC-011 como pontos de tomada.
+
+**Orçamento:** sem cadastro de cabeçalho/composição da SO 263.26 previamente localizado, e sem pacote completo validado; **somente composição preliminar de referência, não custo total fechado, não preço de venda/locação, não BDI aplicado**. A Planilha Base Mestre contém BDI de locação 65%, aplicável **somente ao fechamento governado** com custos reconciliados; não inventar valores faltantes. O feminino 20 pés permanece no escopo do cliente e aguarda composição própria.
+
+**Governança:** Supabase `elo_aprendizado_experiencias.id=d0562700-4943-40d4-8f21-a430b6d236bb`, decisões D11/D12 e validações V11–V15, status `OBSERVADA`. Nada foi promovido ao Core ou à Lista-Mãe. A decisão de produto não elimina requisitos da NR-24, NR-29 quando aplicável, acessibilidade, documentação de origem/transformação, vistoria, projetos e aceite da ICTSI RIO.
+
+**Documento operacional de PTS Técnica Rev.02:** `forge/orcamento/PTS_TEC_SO_263_26_RIO_TERMINAIS_REV02_MARITIMO.md` (referenciar, sem criar outra autoridade).
