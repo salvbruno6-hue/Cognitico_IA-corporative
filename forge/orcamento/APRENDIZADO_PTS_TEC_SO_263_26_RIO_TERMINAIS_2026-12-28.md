@@ -139,3 +139,32 @@ A proposta de M05 para feminino requer analisar **remoção/isolamento do mictó
 **Selecionar módulos da linha existente não dispensa análise diferencial nem comprova menor custo.** O método aprendido pergunta: *a composição disponível realiza a função correta, na quantidade e distribuição correta, com as interfaces corretas, sem criar excedentes, retrabalho e custos de recuperação maiores?*
 
 **Persistência:** adendo à **mesma** experiência Supabase `d0562700-4943-40d4-8f21-a430b6d236bb` (D08/V08), estado `OBSERVADA`, sem nova experiência, novo conceito ou promoção ao Core. A adaptação para feminino continua alternativa condicionada às validações.
+
+
+## 9. Adendo de dimensionamento — desenho conceitual 3 módulos e 3 turnos (28/12/2026)
+
+**Origem:** solicitação explícita do Analista de representar o acoplamento de dois módulos masculinos (M14+M15) e um feminino (M05), com cálculo para 480 trabalhadores em 3 turnos de 160. **Natureza:** análise preliminar, não projeto executivo e não aprovação NR-24.
+
+### Configuração desenhada
+- **Masculino, um par acoplado:** MLT.M14 (20 pés; 7 vasos, 3 lavatórios, mictório de fibra) + MLT.M15 (20 pés; 9 mictórios por denominação do modelo; lavatórios não discriminados). O arranjo longitudinal 6m+6m≈12m é apenas conceitual; geometria exata, portas, vãos e acoplamento a projetar.
+- **Feminino independente:** MLT.M05 (20 pés; 3 vasos, 3 lavatórios, 4 chuveiros e 1 mictório existente). Destinação do mictório e dos chuveiros a analisar; não inventar remoção/abatimento.
+- **Três módulos físicos**, sendo dois masculinos + um feminino. Não confundir com cenário alternativo de **dois conjuntos masculinos completos** (2 M14 + 2 M15 + 1 M05 = cinco módulos).
+
+### Critérios legais consultados
+NR-24 vigente consultada no Ministério do Trabalho em 28/12/2026: item 24.1.1, turno com maior contingente; 24.2.1, instalação sanitária com bacia e lavatório; 24.2.2, mínimo de um conjunto para cada 20 trabalhadores ou fração, por sexo; 24.2.2.1, um lavatório para cada 10 em exposições especificadas; 24.2.1.1, mictórios, incluindo escalonamento após 100; 24.3.2.1/.2, comprimento mínimo por unidade de calha. Fonte oficial: https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-24-atualizada-2022.pdf/%40%40download/file . Anexo IV Portaria MTE 1.591/2026 requer validação de projeto modular.
+
+### Capacidade conservadora pelos lavatórios documentados
+
+| Setor | Vasos conhecidos | Lavatórios conhecidos | Teto teórico pela razão 1:20 | Limite |
+|---|---:|---:|---:|---|
+| M14 + M15 masculino | 7 | **3 confirmados no M14**; M15 a conferir | **60 homens por turno pelos 3 lavatórios conhecidos** | Vasos sozinhos suportariam referência de até 140 homens/turno, mas NÃO dispensam lavatórios |
+| M05 feminino | 3 | 3 | **60 mulheres por turno** | Com acessórios a adequar |
+| **Três módulos** | 10 | **6 confirmados** | **120 pessoas/turno, 360 trabalhadores distintos em 3 turnos sem sobreposição** | **Inferior à demanda 160/turno, 480 no total, enquanto M15 não é conferido** |
+
+Não interpretar `lavatórios M15 não informados` como `lavatórios M15 inexistentes`. Se a distribuição for de 120 homens/40 mulheres por turno, os 7 vasos masculinos + 3 femininos podem atender ao mínimo de vasos, mas a regra geral requer 6 lavatórios masculinos; confirmados no M14 apenas 3. Assim, **confirmar ou acrescentar três lavatórios masculinos** no M15 (ou solução equivalente validada), mais todas as verificações normativas pendentes. Outras distribuições mudam o número: 100 homens/60 mulheres => 5 masculinos, exigindo ao menos 2 adicionais; 140 homens/20 mulheres => 7 masculinos, exigindo ao menos 4 adicionais. Acima de 140 homens ou de 60 mulheres por turno, o número de vasos desse trio deixa de bastar segundo a razão geral. Atendimento especial com lavatório por 10 pode exigir redimensionamento completo.
+
+### Alternativa com dois pares masculinos, se a expressão “dois masculinos” significar dois conjuntos
+
+Com **2×(M14 + M15) + 1×M05**, são 5 módulos, 14 vasos masculinos, 3 femininos, 6 lavatórios masculinos documentados nos dois M14 e 3 femininos no M05, e 18 mictórios nominais dos M15. Pela regra geral e condicionantes, **120 homens + 60 mulheres por turno = até 180**, correspondendo até **540 trabalhadores distintos em três turnos** sem sobreposição. Exemplo 120 homens + 40 mulheres em cada turno (480 trabalhadores distintos no total) é compatível com esse quantitativo básico de peças, mas não garante conformidade de acessibilidade, implantação, chuveiros ou operação.
+
+**Resultado cognitivo:** a decisão pelo número de módulos deve ser governada pelo **elemento limitante** (vasos *e* lavatórios por sexo), e não por capacidade teórica dos vasos isolada. Há lacuna D09/V09 persistida na mesma experiência `d0562700-4943-40d4-8f21-a430b6d236bb` em status `OBSERVADA`.
