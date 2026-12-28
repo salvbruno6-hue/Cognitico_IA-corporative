@@ -94,3 +94,48 @@ A análise comercial deve considerar também a receita contratual de locação e
 - **Não afetados:** arquitetura canônica, taxonomia, Lista-Mãe, preços, BOM operacional, PTS Pós, contrato, aplicações e políticas de acesso.
 
 **Aprendizado reutilizável como método de pergunta, não como resposta automática:** «Qual a base existente, o custo incremental para atender, o custo potencial de retorno e o destino patrimonial do ativo, observados o prazo, a conformidade e a aprovação do cliente?»
+
+
+## 8. Adendo operacional 28/12/2026 — proposta de reaproveitar M14 + M15 e M05
+
+**Origem e natureza:** orientação explícita do Analista na conversa da SO 263.26, após a consolidação inicial: "oferecer os módulos 7 vasos acoplado com módulo 9 mictório" e "para feminino o módulo coletivo". Trata-se de **alternativa técnica consultiva em análise**, não revisão do escopo da contratante nem produto automaticamente aprovado.
+
+### 8.1 Referências reais do Supabase
+
+- `public.modelos` contém **MLT.M14 — Módulo Habitacional 20 pés Sanitário 7 Vasos**, ficha de referência de 09/12/2026: **7 vasos, 3 lavatórios e 1 mictório de fibra de 1.200 × 420 mm**, sem chuveiros informados; referência externa 6.000 × 2.440 × 2.985 mm; kit/BOM pendentes.
+- `public.modelos` contém **MLT.M15 — Módulo Habitacional 20 pés Sanitário 9 Mictórios**, registro ativo porém **sem descrição de lavatórios, geometria detalhada, kit/BOM e custo**. O numeral 9 é o nome do modelo; conferir elementos físicos.
+- `public.modelos`/`public.taxonomia` contém **MLT.M05 — Módulo Habitacional 20 pés Sanitário Coletivo**, ficha de referência de 09/12/2026: **3 vasos, 3 lavatórios, 4 chuveiros elétricos e 1 mictório de fibra**, configuração não exclusivamente feminina. Referência externa 6.000 × 2.440 mm, 13,63 m² úteis, kit/BOM pendentes.
+- Auditoria operacional em GitHub `docs/audits/ELO_MT_MODELS_M14_M15_VALIDATION_20261023.md`: registros históricos de **21 unidades distintas M14** e **5 unidades distintas M15** vinculadas a reparos; isso **não comprova disponibilidade hoje nem aptidão imediata para locação**.
+- GAP de cadastro: `taxonomia` consultada não espelha integralmente M14/M15 presentes em `modelos`; não corrigir automaticamente e não criar novos produtos sem governança.
+
+### 8.2 Comparação obrigatória com escopo original
+
+| Configuração | Vasos masculinos | Mictórios masculinos | Vasos femininos | Lavatórios (evidência) | Observação |
+|---|---:|---|---:|---|---|
+| Contratação original | 8 | 8 | 2 | 10 (8 masc. + 2 fem.) | 2 contêineres masc. 40 pés e 1 fem. 20 pés |
+| **1 M14 + 1 M15 + 1 M05** | **7** | **9 nominais no M15** + 1 peça tipo fibra no M14; equivalência não validada | **3** | **6 confirmados** (3 M14 + 3 M05); M15 sem ficha para somar | Uma dupla masculina substitui *em quantidade* apenas um conjunto de 40 pés, e faltaria 1 vaso masculino contra escopo |
+| **2 M14 + 2 M15 + 1 M05** | **14** | **18 nominais M15** + 2 peças tipo fibra M14; equivalência não validada | **3** | **9 confirmados** (6 M14 + 3 M05); M15 não detalhado | Preserva número de dois conjuntos masculinos equivalentes a 40 pés, mas supera vasos/mictórios e pode exigir mais instalações |
+  
+Não transformar o mictório de fibra `1200×420` em um número inventado de posições individuais. Lavatórios do M15 permanecem **desconhecidos**, não zero comprovado. A expressão *acoplamento* depende de desenho: lateral (aprox. 6 × 4,88 m), longitudinal (aprox. 12 × 2,44 m) ou outra configuração, sujeita a viabilidade estrutural, acesso e implantação. Geometrias são apenas ilustrações nominais de duas unidades de 6 × 2,44 m, **não projeto aprovado**.
+
+### 8.3 Censo, sexo, SST e norma
+
+O maior turno declarado possui 160 pessoas, mas a distribuição efetiva entre masculino/feminino não está informada. A proporção geral da NR-24 (24.2.2) de uma instalação por 20 trabalhadores ou fração, separadas por sexo, **não autoriza somar vasos masculinos e femininos indiferentemente**. Exemplo meramente hipotético de 120 homens/40 mulheres exigiria 6 instalações masculinas e 2 femininas; o atendimento global ainda depende dos lavatórios, mictórios, exposição ocupacional, acessibilidade, proximidade e aprovação de SST.
+
+A proposta de M05 para feminino requer analisar **remoção/isolamento do mictório de fibra, pertinência dos quatro chuveiros e adaptações internas**, incluindo custos de reversibilidade pós-locação. Não assumir que chuveiros devam ser retirados sem decisão de SST, nem que a manutenção dos equipamentos seja isenta de custo.
+
+### 8.4 Questões que impedem conclusão de equivalência/custo
+
+1. O cliente exige **duas unidades masculinas de 40 pés**, ou aceita um único conjunto M14+M15 se a capacidade comprovada atender? Formalizar a mudança de quantidade/tipologia.
+2. Como será o acoplamento e a circulação? Validar vista baixa/cortes/acessibilidade, vedações, estrutura, uso e saída.
+3. Quais são os lavatórios efetivamente instalados no M15 e a equivalência funcional do mictório de fibra do M14?
+4. O M05 poderá ser utilizado como sanitário feminino sem intervenções que prejudiquem sua recuperação e futura locação?
+5. Inventário real por unidade/estado/ocupação e custos de recuperação dos M14/M15/M05 estão disponíveis? Cadastro físico histórico não demonstra disponibilidade.
+6. Qual o custo incremental completo das opções em seis meses, inclusive acoplamento, interfaces sanitárias, manutenção, retorno e reversão?
+7. Onde estão aprovação de SST (usuários por sexo), ART/projeto e **aceite formal da ICTSI RIO** para substituição dos contêineres marítimos?
+
+### 8.5 Regra cognitiva preservada
+
+**Selecionar módulos da linha existente não dispensa análise diferencial nem comprova menor custo.** O método aprendido pergunta: *a composição disponível realiza a função correta, na quantidade e distribuição correta, com as interfaces corretas, sem criar excedentes, retrabalho e custos de recuperação maiores?*
+
+**Persistência:** adendo à **mesma** experiência Supabase `d0562700-4943-40d4-8f21-a430b6d236bb` (D08/V08), estado `OBSERVADA`, sem nova experiência, novo conceito ou promoção ao Core. A adaptação para feminino continua alternativa condicionada às validações.
