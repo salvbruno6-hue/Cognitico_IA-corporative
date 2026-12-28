@@ -168,3 +168,26 @@ Não interpretar `lavatórios M15 não informados` como `lavatórios M15 inexist
 Com **2×(M14 + M15) + 1×M05**, são 5 módulos, 14 vasos masculinos, 3 femininos, 6 lavatórios masculinos documentados nos dois M14 e 3 femininos no M05, e 18 mictórios nominais dos M15. Pela regra geral e condicionantes, **120 homens + 60 mulheres por turno = até 180**, correspondendo até **540 trabalhadores distintos em três turnos** sem sobreposição. Exemplo 120 homens + 40 mulheres em cada turno (480 trabalhadores distintos no total) é compatível com esse quantitativo básico de peças, mas não garante conformidade de acessibilidade, implantação, chuveiros ou operação.
 
 **Resultado cognitivo:** a decisão pelo número de módulos deve ser governada pelo **elemento limitante** (vasos *e* lavatórios por sexo), e não por capacidade teórica dos vasos isolada. Há lacuna D09/V09 persistida na mesma experiência `d0562700-4943-40d4-8f21-a430b6d236bb` em status `OBSERVADA`.
+
+
+## 10. Premissa expressa do Analista — M14 = 140 homens pelo critério de vasos (28/12/2026)
+
+**Orientação textual do Analista:** “SE TEMOS 7 VASOS SENDO 1/20 VAMOS CONSIDERAR 140 PESSOAS”. Aplicável exclusivamente à **SO 263.26**, não altera a composição cadastrada ou as exigências da NR-24.
+
+| Perspectiva | Quantitativo | Cálculo | Estado |
+|---|---:|---|---|
+| **M14 masculino — vasos** | **140 homens por turno** | 7 vasos × 20 = 140 | **PREMISSA DE DIMENSIONAMENTO ADOTADA** |
+| **M05 feminino — vasos** | 60 mulheres por turno | 3 vasos × 20 = 60 | Capacidade de referência por vasos |
+| Combinação por vasos | 200 pessoas por turno (limite somado, se distribuição e outras condições permitirem) | 140 + 60 = 200 | **NÃO É CAPACIDADE NORMATIVA VALIDADA** |
+| Demanda da SO | 160 pessoas por turno | 480 / 3 = 160 | Fato documental |
+| Exemplo de distribuição para atender a SO | **140 homens + 20 mulheres por turno** | 3 turnos = **420 homens + 60 mulheres = 480** trabalhadores distintos | **EXEMPLO DE PLANEJAMENTO, NÃO CENSO REAL** |
+
+### Diferença de critério: vaso versus lavatório
+
+O limite de **60 homens/turno** usado na análise anterior foi a capacidade **conservadora pelos três lavatórios comprovados no M14**, **não** a capacidade dos seus sete vasos. Assim, **ambas as contas são matematicamente corretas, mas respondem perguntas diferentes**.
+
+Para **140 homens por turno**, conforme a proporção geral da NR-24, devem existir **7 vasos e 7 lavatórios masculinos**. O M14 possui 7 vasos e 3 lavatórios na ficha técnica: **confirmar quatro lavatórios adicionais no M15 ou projetar seu complemento**. A ficha do M15 continua sem quantidade de lavatórios demonstrada. Se forem aplicáveis requisitos especiais de lavatórios (por exemplo proporção 1/10), a necessidade aumenta e deve ser verificada pela SST.
+
+**Decisão para a PTS:** dimensionar o M14 com **140 homens por turno pelos vasos**, sem declarar que o conjunto M14+M15 já atende automaticamente a 140 pessoas ou à NR-24 integralmente. Dimensionar M05 com capacidade referencial de 60 mulheres por turno pelos vasos; verificar os usuários reais por sexo, acessibilidade, condições ocupacionais, acoplamento e aprovação do cliente antes de fechar equivalência.
+
+**Persistência cognitiva:** experiência Supabase existente `d0562700-4943-40d4-8f21-a430b6d236bb`, decisão `D10`, validação `V10`, status `OBSERVADA`. Corrige interpretação da apresentação anterior, sem apagar evidência de lacuna dos lavatórios e sem promover regra ao Core.
